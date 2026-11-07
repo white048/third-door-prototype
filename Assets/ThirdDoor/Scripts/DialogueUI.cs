@@ -78,6 +78,7 @@ public class DialogueUI : MonoBehaviour
     public void RefreshOptions()
     {
         if (!IsChoosing) return;
+        ApplyStoryLayout();
         var run = GameStateManager.Instance.Run;
         for (int i = 0; i < 3; i++)
         {
@@ -112,6 +113,7 @@ public class DialogueUI : MonoBehaviour
     {ReflectionArtwork=artwork;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
     private void ShowReflection()
     {
+        ApplyStoryLayout();
         choosing = false; awaitingContinue = true;
         currentActor = DialogueActor.ExitDoor;
         player.SetControlsEnabled(false);
@@ -120,6 +122,19 @@ public class DialogueUI : MonoBehaviour
         if (deltaText != null) deltaText.text = "";
         foreach (var button in optionButtons) button.gameObject.SetActive(false);
         ShowContinue();
+    }
+    private void ApplyStoryLayout()
+    {
+        bool story=GameStateManager.Instance!=null&&GameStateManager.Instance.Run.StoryDeck;
+        lineText.fontSize=story?26:28;lineText.rectTransform.sizeDelta=new Vector2(920,story?160:120);
+        resultText.rectTransform.anchoredPosition=new Vector2(40,story?-285:-242);resultText.rectTransform.sizeDelta=new Vector2(920,story?210:240);
+        for(int i=0;i<optionButtons.Length;i++)
+        {
+            var rect=optionButtons[i].GetComponent<RectTransform>();rect.anchoredPosition=new Vector2(40,-(story?285+i*79:235+i*94));rect.sizeDelta=new Vector2(920,story?72:84);
+            optionLabels[i].fontSize=story?22:24;optionLabels[i].rectTransform.sizeDelta=new Vector2(872,story?72:84);
+        }
+        if(continueButton!=null)continueButton.GetComponent<RectTransform>().anchoredPosition=new Vector2(40,story?-550:-520);
+        if(deltaText!=null)deltaText.rectTransform.anchoredPosition=new Vector2(40,story?-520:-480);
     }
     private void Update()
     {

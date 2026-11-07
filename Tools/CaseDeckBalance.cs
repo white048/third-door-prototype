@@ -99,7 +99,7 @@ public static class CaseDeckBalance
     }
     static List<Fixture> Fixtures(bool previous)
     {
-        var result=new List<Fixture>();var r=previous?RelationshipRun.PreviousDeckCase():RelationshipRun.DeckCase();int mask=RelationshipRun.DeckPreset(0);r.PrepareDeck(mask);
+        var result=new List<Fixture>();var r=previous?RelationshipRun.PreviousDeckCase():RelationshipRun.PreviousTunedCase();int mask=RelationshipRun.DeckPreset(0);r.PrepareDeck(mask);
         for(int phase=0;phase<3;phase++)
         {
             r.Rest();r.Respond(0,phase==2?1:0);r.Respond(1,phase==2?2:0);

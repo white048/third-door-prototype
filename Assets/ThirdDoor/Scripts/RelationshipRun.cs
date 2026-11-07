@@ -17,6 +17,8 @@ public sealed class ConversationRecord
     public int CreatedMessageId = -1;
     public bool DispatchRules;
     public bool DeckRules;
+    public int Story;
+    public bool AtDesk;
     public int PriorReceipt;
 }
 
@@ -61,7 +63,7 @@ public sealed partial class RelationshipRun
         if (caseId != CaseId.Home && caseId != CaseId.Office) throw new ArgumentOutOfRangeException(nameof(caseId));
         Case = caseId;
         DispatchRules=dispatchRules;
-        if(deckRules){if(caseId!=CaseId.Office||!dispatchRules)throw new ArgumentException("Deck mode requires the office dispatch case.");caseDeck=new CaseDeckData{Edition=1};}
+        if(deckRules){if(caseId!=CaseId.Office||!dispatchRules)throw new ArgumentException("Deck mode requires the office dispatch case.");caseDeck=new CaseDeckData{Edition=2,StoryEvents=new[]{(int)StoryBeat.FirstPlan,0,0}};}
         Draw(ConversationCard.Pause);
         Draw(ConversationCard.Quote);
         Draw(ConversationCard.Boundary);
@@ -101,7 +103,7 @@ public sealed partial class RelationshipRun
         var record = new ConversationRecord
         {
             Phase = Phase, Voice = voice, Option = option,
-            DispatchRules=DispatchRules,DeckRules=DeckRules,PriorReceipt=ReceiptState(voice),
+            DispatchRules=DispatchRules,DeckRules=DeckRules,Story=(int)CurrentStory,AtDesk=StoryAtDesk,PriorReceipt=ReceiptState(voice),
             CapacityBefore = Capacity, LoadBefore = Load, BridgeBefore = Bridge,
             PriorManagedMessages = ManagedMessages, PriorAlliances = Alliances,
             VoiceTrustBefore = Trust(voice),

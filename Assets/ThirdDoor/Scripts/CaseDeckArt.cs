@@ -6,8 +6,10 @@ public sealed class CaseDeckArt : MonoBehaviour
 {
     private Image[] tabs=new Image[3];
     private ExhibitionText[] captions=new ExhibitionText[3];
+    private ExhibitionText sceneNote;
     public void Configure(Transform paper,Font body)
     {
+        sceneNote=Type(paper,"Story scene note","",new Vector2(1190,800),new Vector2(530,70),20,Red,body);
         for(int i=0;i<3;i++)
         {
             tabs[i]=Block(paper,"Deck scene tab / "+i,new Vector2(1190+i*180,145),new Vector2(166,55),Ink);
@@ -26,10 +28,11 @@ public sealed class CaseDeckArt : MonoBehaviour
     }
     public void Refresh(int phase)
     {
+        var run=GameStateManager.Instance.Run;sceneNote.gameObject.SetActive(run.StoryDeck);if(run.StoryDeck)sceneNote.text=StoryCaseText.Note(run);
         for(int i=0;i<3;i++)
         {
             tabs[i].color=i==phase?Red:Ink;
-            captions[i].text="0"+(i+1)+" / "+(i==0?NarrativeText.L("安排","PLAN"):i==1?NarrativeText.L("版本","EDITION"):NarrativeText.L("交接","HANDOFF"));
+            captions[i].text="0"+(i+1)+" / "+(i==0?NarrativeText.L("安排","PLAN"):i==1?(run.StoryDeck?NarrativeText.L("变更","CHANGE"):NarrativeText.L("版本","EDITION")):NarrativeText.L("交接","HANDOFF"));
         }
     }
 }

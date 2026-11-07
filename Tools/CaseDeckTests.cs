@@ -25,12 +25,12 @@ public static class CaseDeckTests
         Check(RelationshipRun.TryRestoreSave(inlineLegacy,out inlineRestored)&&!inlineRestored.DeckRules,"Unity inline default deck object cannot opt a home save into deck mode");
         inlineLegacy.Version=2;
         Check(RelationshipRun.TryRestoreSave(inlineLegacy,out inlineRestored)&&!inlineRestored.DeckRules,"old saves keep their rules even when the serializer allocates the missing class");
-        var missingDeck=RelationshipRun.DeckCase().ExportSave();missingDeck.Deck=null;
+        var missingDeck=RelationshipRun.PreviousTunedCase().ExportSave();missingDeck.Deck=null;
         Check(!RelationshipRun.TryRestoreSave(missingDeck,out inlineRestored),"explicit deck mode requires its deck data");
         RelationshipSaveData rushedPaper=null,rushedTask=null;
         for(int preset=0;preset<3;preset++)
         {
-            var r=RelationshipRun.DeckCase();Save(r);
+            var r=RelationshipRun.PreviousTunedCase();Save(r);
             Check(!r.CanTalk(0)&&!r.PrepareDeck(0),"choose exactly five before starting");
             int mask=RelationshipRun.DeckPreset(preset);Check(r.PrepareDeck(mask)&&r.DeckReady,"preset locks five cards");Save(r);
             Check(!r.PrepareDeck(mask)&&!r.CanEquip(ConversationCard.Pause,0),"cannot refill or use the old deck in a conversation");
@@ -83,10 +83,10 @@ public static class CaseDeckTests
             }
             Check(r.Messages.Count==6&&r.History.Count==6,"all three authored encounters remain in history");
         }
-        var swap=RelationshipRun.DeckCase();int initial=RelationshipRun.DeckPreset(0);swap.PrepareDeck(initial);swap.Rest();swap.Respond(0,1);swap.Respond(1,2);
+        var swap=RelationshipRun.PreviousTunedCase();int initial=RelationshipRun.DeckPreset(0);swap.PrepareDeck(initial);swap.Rest();swap.Respond(0,1);swap.Respond(1,2);
         Send(swap,0,DispatchFragment.Request,DispatchFragment.Fact,DispatchTool.Pause);Send(swap,1,DispatchFragment.Fact,DispatchFragment.Request,DispatchTool.Quote);swap.Decide(1);
         int remove=1<<((int)DispatchTool.Quote-1),add=1<<((int)DispatchTool.Reframe-1);Check(swap.PrepareDeck((initial&~remove)|add),"a single replacement is accepted");Save(swap);
-        var fifth=RelationshipRun.DeckCase();fifth.PrepareDeck(RelationshipRun.DeckPreset(2));fifth.Respond(0,0);fifth.Respond(1,0);
+        var fifth=RelationshipRun.PreviousTunedCase();fifth.PrepareDeck(RelationshipRun.DeckPreset(2));fifth.Respond(0,0);fifth.Respond(1,0);
         var fifthData=fifth.ExportSave();fifthData.State.Capacity=8;fifthData.State.BlueTrust=0;RelationshipRun fifthRestored;
         Check(RelationshipRun.TryRestoreSave(fifthData,out fifthRestored),"fifth-attempt fixture is valid");fifth=fifthRestored;
         for(int i=0;i<4;i++)Send(fifth,0,DispatchFragment.Request);
@@ -94,7 +94,7 @@ public static class CaseDeckTests
         Check(fifth.MessageFrom(0).DispatchAttempts==5,"taking a task permits the fifth hearing");
         Send(fifth,0,DispatchFragment.None,DispatchFragment.None,DispatchTool.Handoff);
         Check(fifth.MessageFrom(0).DispatchAttempts==5&&!fifth.MessageFrom(0).TaskActive,"handoff remains possible after the last hearing without corrupting the attempt limit");Save(fifth);
-        var basic=RelationshipRun.DeckCase();basic.PrepareDeck(RelationshipRun.DeckPreset(0));
+        var basic=RelationshipRun.PreviousTunedCase();basic.PrepareDeck(RelationshipRun.DeckPreset(0));
         for(int phase=0;phase<3;phase++)
         {
             basic.Rest();
@@ -135,7 +135,7 @@ public static class CaseDeckTests
         var random=new Random(9116);
         for(int test=0;test<250;test++)
         {
-            var r=RelationshipRun.DeckCase();r.PrepareDeck(RelationshipRun.DeckPreset(test%3));r.Rest();
+            var r=RelationshipRun.PreviousTunedCase();r.PrepareDeck(RelationshipRun.DeckPreset(test%3));r.Rest();
             for(int step=0;step<24&&!r.Ended;step++)
             {
                 if(random.Next(4)==0)r.Rest();

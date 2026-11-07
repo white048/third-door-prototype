@@ -2,21 +2,21 @@
 
 一款关于传话的第一人称叙事策略试玩。你替两个人带话，要决定带哪两段、先说哪段，是否用掉一张卡，以及愿意替谁的安排担保。Unity 2022.3 URP，中文 / English。
 
-![第十版九选五牌组实机画面](Documentation/Preview/DeckBuilder-v10.png)
+![第十一版人物事件实机画面](Documentation/Preview/StoryContact-v11.png)
 
-第十版继续完善工作案例的九选五：三场条件不同的传话，场间最多换一张。先商量交稿与评审，再核对改过的通知，最后交清下一步由谁来做。每场真正送完两封话，再去 03 收场；门前的两句回应不会直接跳到下一场。
+第十一版给工作案例加入了会留下后续的传话。方岚要赶三点送印，何川还在写第一段。核对后带回回执，下一场会拿到夹着回执的原件；留出接话工夫，评审可能移到清出来的工位；交还代办后，还会遇到前台没更新的联系人表。人物会因此改问不同的问题，实际地点与最后的回信也会跟着变。
 
-停顿与回执现在各自处理余力，不再同时延长接话窗口；停顿接翻译才会留两段工夫。已核对的代办不重复支付核对余力；交接可一并询问对方已等候的那一项确认，实际问题会写在校样里。基本传达、核对和交接仍可不用卡。
+事件根据真正做过的动作决定。装备同一副五张牌，也能因为用法不同走到不同的下一场。场间换牌后，已经借来的椅子、送过的原话和纸角的保证都会保留。[事件路线图](Documentation/Story-Route-Map-v11.txt)列出触发、传话顺序与后记变化，含剧透。
 
-本轮对 126 副手牌、七个局面和两版规则作了 1,764 个输入的有界搜索，保留了完整行动记录。[交互对照](Documentation/BalanceStudy/index.html)可筛选手牌、切换规则与查看路线；[方法与限制](Documentation/Balance-v10.txt)说明它为何不能当作玩家胜率或最优证明。
+仍然是九选五、三场，每张每场一次，场间最多换一张。基础核对、准确传达和交接继续可以不用卡。V10 的[牌组对照](Documentation/BalanceStudy/index.html)作为历史搜索记录保留，其结果不代表 V11 的人物事件平衡或玩家胜率。
 
 ## 本地游玩
 
-运行 [PlayDemo.cmd](Builds/Constructivist-v10/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v10_Preview.zip`。V9 目录与压缩包保留。
+运行 [PlayDemo.cmd](Builds/Constructivist-v11/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v11_Preview.zip`。V9、V10 目录与压缩包保留。
 
-[包记录](Documentation/Package-v10.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
+[包记录](Documentation/Package-v11.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
 
-**体验新版请选择工作案例《事由的空白》，开始新局。** 继续 V9 存档会保留 V9 的牌效；家人案例与更早存档也沿用各自规则。
+**体验新版请选择工作案例《事由的空白》，开始新局。** 继续 V9、V10 存档会保留各自规则，不会在半局加入新事件；家人案例与更早存档也沿用各自规则。
 
 | 操作 | 按键 |
 | --- | --- |
@@ -41,13 +41,13 @@
 - **承重 0–8**：没说完的安排和替人担保会增加负担；完整交付会减轻它。达到 6 后，门前承接和追问还会额外消耗余力。
 - **直连 0–6**：实际信息到达和对话的准备程度。它不代替任何人的同意。
 
-01 先要知道事情能否做到，02 先要知道怎么安排。有的人当下只能听一件；另一些时候会放下手里的事，让你说完。读人物的反应，决定分两趟说、换个开头，还是用掉一张卡。
+开始时，方岚先问能否交稿，何川先问评审安排。到了工位、联系人或公告变化的场景，先问的问题也会变。有的人当下只能听一件；另一些时候会放下手里的事，让你说完。读人物的反应，决定分两趟说、换个开头，还是用掉一张卡。
 
 每封话通常最多四次接话，工作新局的代办可以换第五次。已经听进去的项会保留，不能重复刷取效果。**把公开安排送到，同样能增加理解，不必问出所有私事。**
 
 工作新局的九张牌是原话、停顿、追问、翻译、界限、代办、核对、回执、交接。五张手牌全可见，每张每场一次，在组句中使用。已核对的原话不加额外承重；停顿之后的翻译省余力并留出两段工夫；实际回执能节省回程余力。代办承重 +3，未核对时额外花 1 余力，送到后交回任务。
 
-没有核对牌，可回说话人门前按 F 做基本核对；没有交接牌，可在收信人门前按 F 交回清单。基本动作需要余力。第二场必须核对版本，第三场对方赶时间，开头顺序和分次送达会更重要。
+没有核对牌，可回说话人门前按 F 做基本核对；没有交接牌，可在收信人门前按 F 交回清单。基本动作需要余力。第二场要核对版本；第三场是否留出工夫，取决于之前实际做了什么。开头顺序和分次送达仍然重要。
 
 家人和旧规则存档仍使用原有七张分轮获得的牌，门前回应与传话共用，每种整局一次。
 
@@ -61,9 +61,9 @@
 
 这是一个可从选牌走到结局的三场实验，尚需通过真人试玩判断选牌与遭遇变化是否带来重玩价值。没有随机抽牌、商店、职业树或地图成长。
 
-[本版设计](Documentation/Design-Iteration-v10.txt)解释规则与参考边界；[规则与验证范围](Documentation/Balance-v10.txt)区分模型搜索、窗口检查与真人试玩；[试玩记录单](Documentation/Playtest-v10.txt)用于观察选牌、改计划和重玩的原因。
+[人物事件设计](Documentation/Story-Route-Map-v11.txt)解释同一主题内的分支与组合；[试玩记录单](Documentation/Playtest-v11.txt)用于观察人物是否被记住、事件是否改变下一句选择，以及第二趟是否值得玩。
 
-[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[九版报告](Documentation/QA-results-v9.json)和[八版报告](Documentation/QA-results-v8.json)保留此前矩阵。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
+[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[九版报告](Documentation/QA-results-v9.json)、[十版报告](Documentation/QA-results-v10.json)和[八版报告](Documentation/QA-results-v8.json)保留此前矩阵。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
 
 ## 视觉与声音
 
@@ -89,24 +89,27 @@
 
 ```powershell
 # 重新编译预览，并检查编辑器代码
-./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v10
+./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v11
 
 # 独立关系模型的随机、穷举与边界检查
 ./Tools/Test-Model.ps1
 
-# 第十版预设、混搭、看板、换牌、零卡、续玩及旧版兼容
-./Tools/Test-CaseDeck-v10.ps1
+# 实际模型路线对应的双语地点、联系人、保证与六种后记
+./Tools/Test-Story-Text.ps1
 
-# 重跑两版牌组搜索，再生成离线报告
+# 第十一版人物事件、混合传法、逐页双语长卷、续玩及旧版兼容
+./Tools/Test-Story-v11.ps1
+
+# 重跑历史 V9/V10 牌组搜索，再生成离线报告；不含 V11 人物事件
 ./Tools/Explore-CaseDeck.ps1 -Output Documentation/BalanceStudy/V9-baseline -Width 192 -PreviousEdition
 ./Tools/Explore-CaseDeck.ps1 -Output Documentation/BalanceStudy/V10-tuned -Width 192
 python ./Tools/Build-Balance-Review.py
 
 # 仅在当前程序集的实机验收全部通过后生成预览包
-./Tools/Package-CaseDeck-v10.ps1
+./Tools/Package-Story-v11.ps1
 ```
 
-构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。结果和截图在 `Builds/Constructivist/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
+构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十一版结果和截图在 `Builds/Constructivist-v11/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
 
 运行时目标限帧 60，并关闭本机窗口模式中导致长等待的垂直同步。界面启动时从本机字体烘焙完整双语 SDF 字库，避免出现新句子时丢失首字；两套不可变字库在本次应用会话中复用，重玩不会反复分配。程序化场景材质、纹理、字体和网格有明确的清理流程。
 
@@ -120,6 +123,7 @@ python ./Tools/Build-Balance-Review.py
 
 | 文件 | 职责 |
 | --- | --- |
+| `StoryRun.cs` / `StoryCaseText.cs` | 实际行动触发的场景变化、冻结的事件与地点、两位人物的双语反应和后记 |
 | `CaseDeckRun.cs` / `CaseDeckSave.cs` | 九选五、场间换牌、连携、具体任务与新版存档校验 |
 | `CaseDeckPanel.cs` / `CaseDeckUIBuilder.cs` / `CaseDeckText.cs` | 选牌入口、五张手牌、三场对白与双语反馈 |
 | `DispatchRun.cs` / `DispatchSave.cs` | 有序片段、接话长度、共享卡牌、暂定承诺、补送确认与新存档字段 |

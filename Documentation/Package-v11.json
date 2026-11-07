@@ -1,0 +1,22 @@
+{
+  "version": "11.0",
+  "sourceBaseCommit": "84c6cf0414f38a633b9774514e66e45347ac2bb2",
+  "sourceBranch": "codex/story-echoes-v11",
+  "archive": "TheThirdDoor_Constructivist_v11_Preview.zip",
+  "sha256": "C120CEA1738F5B7BA7EA31315D7DC1C913CBFE74D7A56D032A83574607A77C3D",
+  "assemblySHA256": "71FAA81B57F328E1CAE9FFB9907CA9EB7CD6D3CB75C7AC86C4A24C781544464E",
+  "bytes": 43790993,
+  "zipEntryChecksumsVerified": true,
+  "nativePassed": 5904,
+  "modelPassed": 555506,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v11-office-turn-en",
+    "passed": 493,
+    "assemblySHA256": "71FAA81B57F328E1CAE9FFB9907CA9EB7CD6D3CB75C7AC86C4A24C781544464E",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v11-C120CEA1",
+    "cleanMachine": false
+  },
+  "previousV10ArchivePreserved": true
+}

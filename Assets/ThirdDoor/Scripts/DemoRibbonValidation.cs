@@ -34,6 +34,16 @@ public partial class DemoValidation
         LocalizationManager.ToggleLanguage();yield return null;yield return new WaitForEndOfFrame();
         Check(Mathf.Abs(reading-ribbon.ReadingPosition)<.015f,"live translation keeps the reader's place in the strip");
         CheckTextLayout("translated collage strip");LocalizationManager.ToggleLanguage();yield return null;
+        if(state.Run.StoryDeck)
+        {
+            // Visit every paper, including the virtualized pages between chapter buttons.
+            for(int page=0;page<=100;page++)
+            {
+                ribbon.SetReadingPosition(page/100f);yield return null;CheckTextLayout("story strip page "+page);
+                LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated story strip page "+page);LocalizationManager.ToggleLanguage();yield return null;
+            }
+            ribbon.SetReadingPosition(reading);yield return null;
+        }
         if(state.Run.Phase>0){Click("Ribbon chapter / 1");yield return null;Check(ribbon.ReadingPosition>0,"chapter button jumps within the actual long strip");}
         if(name.Contains("ending")){Click("Ribbon chapter / 3");yield return Shot(name+"-last-page");CheckTextLayout("strip ending");}
         var eventPointer=new PointerEventData(EventSystem.current){position=new Vector2(Screen.width*.65f,Screen.height*.45f),scrollDelta=new Vector2(0,-3)};

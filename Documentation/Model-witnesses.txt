@@ -7,6 +7,7 @@ Checks: 404533
 Random journeys: 3000
 Exhaustive choice/rest/final combinations: 17496
 Random correspondence journeys: 900
+Story V11 checks: 42906 / journeys: 247
 Office random journeys: 600 / exhaustive combinations: 69984 / endings: 7
 Random save roundtrips: 250 across two cases
 Dispatch V8 ending route combinations: 8678

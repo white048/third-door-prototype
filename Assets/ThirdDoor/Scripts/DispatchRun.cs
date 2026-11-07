@@ -20,9 +20,10 @@ public sealed partial class RelationshipRun
     }
     public int ReceiptState(int recipient)
     {var m=MessageFrom(1-recipient);return m==null?0:m.Assumed?3:m.PublicProgress==3?2:m.PublicProgress!=0?1:0;}
-    public DispatchFragment PriorityAt(int recipient)=>recipient==0?DispatchFragment.Fact:DispatchFragment.Request;
+    public DispatchFragment PriorityAt(int recipient)=>StoryDeck?StoryPriority(recipient):recipient==0?DispatchFragment.Fact:DispatchFragment.Request;
     public int HearingRoom(int recipient,MessageEnvelope item)
     {
+        if(StoryDeck&&Phase==2)return StoryHearingRoom(recipient);
         if(DeckRules&&Phase==2)return 1;
         if(DeckRules&&Phase==1)return 2;
         int room=Case==CaseId.Home?(recipient==0?(Phase==0?2:1):(Phase==1?2:1)):(recipient==0?(Phase==1?2:1):(Phase==0?2:1));
@@ -91,7 +92,7 @@ public sealed partial class RelationshipRun
         var m=Message(id);int source=m.Source,target=1-source;
         int breath=Capacity,load=Load,bridge=Bridge,sourceTrust=Trust(source),targetTrust=Trust(target),oldProgress=m.PublicProgress;
         bool wasAssumed=m.Assumed;
-        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Action=MessageAction.Deliver,
+        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Story=m.Story,AtDesk=m.AtDesk,Action=MessageAction.Deliver,
             Payload=first==DispatchFragment.Need&&second==DispatchFragment.None?MessagePayload.Need:MessagePayload.Request,
             Packet=true,First=first,Second=second,Tool=tool,WasPromise=m.Promised,RecipientReady=Trust(target)>=2,
             PrefersOwnVoice=m.Sharing==SharingPreference.OwnVoice,PublicBefore=oldProgress};

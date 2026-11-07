@@ -1,0 +1,19 @@
+@{
+    Cases = @(
+        @{Name='v11-office-paper-art-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-room-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-task-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-correction-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-turn-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-basic-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-mixed-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-resume-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v11-office-room-aspect-cn';Width=1280;Height=960;Fallback=$false}
+        @{Name='v11-office-task-store-en';Width=1920;Height=1080;Fallback=$false}
+        @{Name='v11-office-paper-fallback-en';Width=1600;Height=900;Fallback=$true}
+        @{Name='v10-office-room-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v9-office-paper-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v8-dispatch-home-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v4-save-resume-en';Width=1600;Height=900;Fallback=$false}
+    )
+}

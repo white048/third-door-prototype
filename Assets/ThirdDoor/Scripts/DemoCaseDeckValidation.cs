@@ -29,6 +29,11 @@ public partial class DemoValidation
                 Click("Deck choice / Pause");Click("Deck choice / Listen");yield return null;
                 Check(RelationshipRun.BitCount(panel.DraftMask^state.Run.DeckMask)==2,"between scenes the player replaces one selected card");
             }
+            else if(scenario.Contains("turn")&&state.Run.Phase==1)
+            {
+                Click("Deck choice / Listen");Click("Deck choice / TakeOver");yield return null;
+                Check(RelationshipRun.BitCount(panel.DraftMask^state.Run.DeckMask)==2,"one swap lets the courier change approach without erasing the desk event");
+            }
             int draft=panel.DraftMask;LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated case deck");LocalizationManager.ToggleLanguage();yield return null;
             Check(panel.DraftMask==draft&&JsonUtility.ToJson(state.Run.ExportSave())==before,"translation keeps the draft without preparing or refilling it");
             Check(FindObjectsOfType<ToolMark>().Length>=9,"every candidate has a scalable print mark without covering its button");
@@ -39,6 +44,7 @@ public partial class DemoValidation
             if(scenario.Contains("swap")&&state.Run.Phase==1)Check(state.Run.InDeck(DispatchTool.Listen)&&!state.Run.InDeck(DispatchTool.Pause),"the chosen replacement is used by the new scene");
         }
         Check(ui.IsChoosing,"deck character offers real responses");CheckTextLayout("deck dialogue");
+        if(state.Run.StoryDeck){yield return Shot("42-person-"+state.Run.Phase+"-"+voice);LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated character dialogue");LocalizationManager.ToggleLanguage();yield return null;}
         Click("Option "+(option+1));yield return null;yield return new WaitForEndOfFrame();Check(ui.AwaitingContinue,"character feedback waits for the reader");CheckTextLayout("deck character response");Click("Continue feedback");yield return null;
     }
     private IEnumerator DeckOpen(int source)

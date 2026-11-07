@@ -11,7 +11,7 @@ $csc=Join-Path $EditorRoot 'Data/MonoBleedingEdge/lib/mono/4.5/csc.exe'
 $scratch=Join-Path $PSScriptRoot '.build'
 New-Item -ItemType Directory -Force -Path $scratch | Out-Null
 $program=Join-Path $scratch 'CaseDeckBalance.exe'
-$model=@('RelationshipRun','CorrespondenceRun','OfficeRun','RelationshipSave','DispatchRun','DispatchSave','CaseDeckRun','CaseDeckSave') | ForEach-Object {Join-Path $projectRoot ('Assets/ThirdDoor/Scripts/'+$_+'.cs')}
+$model=@('RelationshipRun','CorrespondenceRun','OfficeRun','RelationshipSave','DispatchRun','DispatchSave','CaseDeckRun','CaseDeckSave','StoryRun') | ForEach-Object {Join-Path $projectRoot ('Assets/ThirdDoor/Scripts/'+$_+'.cs')}
 & $mono $csc -nologo ('-out:'+$program) (Join-Path $PSScriptRoot 'CaseDeckBalance.cs') @model
 if($LASTEXITCODE -ne 0){throw 'Deck planner compilation failed.'}
 & $mono $program (Join-Path $projectRoot $Output) $Width $(if($PreviousEdition){'previous'}else{'tuned'})

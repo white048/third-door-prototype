@@ -141,7 +141,7 @@ public sealed class NarrativeRibbon : MonoBehaviour
         if(record.Card==ConversationCard.Pause)Photo(root,8,new Vector2(175,475),new Vector2(240,240));
         Words(root,"Ribbon object note",record.TooExhaustedToListen?NarrativeText.L("这一次，已经听不进去了。","This time, you could not take in any more."):NarrativeText.L("回应后承重 ","LOAD AFTER THIS RESPONSE ")+record.LoadAfter+" / 8",70,760,440,135,27,ink);
         Words(root,"Ribbon source label",NarrativeText.L("对方说","THEY SAID"),600,80,680,40,19,muted);
-        Words(root,"Ribbon source",NarrativeText.RecordedLine(record),600,137,680,170,27,ink);
+        Words(root,"Ribbon source",NarrativeText.RecordedLine(record),600,137,680,record.Story>0?180:170,record.Story>0?25:27,ink);
         Words(root,"Ribbon reply label",NarrativeText.L("你说","YOU SAID"),600,336,680,40,19,dark?White:Red);
         Words(root,"Ribbon reply",NarrativeText.RecordReply(record),600,390,680,153,28,ink);
         Block(root,"Ribbon response rule",new Vector2(600,570),new Vector2(680,2),dark?White:Red);
@@ -160,7 +160,7 @@ public sealed class NarrativeRibbon : MonoBehaviour
         Photo(root,tile,new Vector2(65,135),new Vector2(440,440),receipt.Breach?12:-5);
         Caption(root,CorrespondenceText.Source(receipt.Source)+" / "+CorrespondenceText.ActionName(receipt.Action),70,27,Red);
         var item=run.Message(receipt.MessageId);
-        string words=receipt.Packet?DispatchText.Packet(run.Case,receipt.Source,receipt.First,receipt.Second,receipt.Tool,receipt.Phase,receipt.ConsentRenewed):receipt.Action==MessageAction.Deliver&&item!=null?(receipt.Payload==MessagePayload.Request?CorrespondenceText.Request(item):CorrespondenceText.Need(item)):NarrativeText.L("记录本人实际确认的内容，不代替另一人的答复。","Record what this person confirmed. It does not answer for anyone else.");
+        string words=receipt.Packet?DispatchText.Packet(run.Case,receipt.Source,receipt.First,receipt.Second,receipt.Tool,receipt.Phase,receipt.ConsentRenewed,receipt.Story,receipt.AtDesk):receipt.Action==MessageAction.Deliver&&item!=null?(receipt.Payload==MessagePayload.Request?CorrespondenceText.Request(item):CorrespondenceText.Need(item)):NarrativeText.L("记录本人实际确认的内容，不代替另一人的答复。","Record what this person confirmed. It does not answer for anyone else.");
         Words(root,"Ribbon delivered words",words,600,117,680,210,28,Ink);
         Words(root,"Ribbon receipt reply",CorrespondenceText.Outcome(receipt),600,376,680,270,25,Ink);
         Words(root,"Ribbon receipt costs",CorrespondenceText.Delta(receipt),70,688,1210,105,22,Muted);

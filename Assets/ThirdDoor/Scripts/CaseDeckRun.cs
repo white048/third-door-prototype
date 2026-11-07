@@ -5,7 +5,8 @@ public sealed class CaseDeckData
 {
     public int Mask,PreparedPhase=-1,Edition;
     public int[] Stock=new int[9],Loadouts=new int[3],Combos=new int[4];
-    public CaseDeckData Copy()=>new CaseDeckData{Mask=Mask,PreparedPhase=PreparedPhase,Edition=Edition,Stock=(int[])Stock.Clone(),Loadouts=(int[])Loadouts.Clone(),Combos=(int[])Combos.Clone()};
+    public int[] StoryEvents=new int[3];
+    public CaseDeckData Copy()=>new CaseDeckData{Mask=Mask,PreparedPhase=PreparedPhase,Edition=Edition,Stock=(int[])Stock.Clone(),Loadouts=(int[])Loadouts.Clone(),Combos=(int[])Combos.Clone(),StoryEvents=StoryEvents==null?new int[3]:(int[])StoryEvents.Clone()};
 }
 
 public enum DispatchCombo { None, CheckedQuote, PacedReframe, ReceiptChain, Handoff }
@@ -14,7 +15,7 @@ public sealed partial class RelationshipRun
 {
     private CaseDeckData caseDeck;
     public bool DeckRules=>caseDeck!=null;
-    public bool TunedDeck=>DeckRules&&caseDeck.Edition==1;
+    public bool TunedDeck=>DeckRules&&caseDeck.Edition>=1;
     public static RelationshipRun PreviousDeckCase(){var r=DeckCase();r.caseDeck.Edition=0;return r;}
     public bool DeckReady=>DeckRules&&caseDeck.PreparedPhase==Phase&&BitCount(caseDeck.Mask)==5;
     public int DeckMask=>caseDeck==null?0:caseDeck.Mask;
@@ -61,6 +62,7 @@ public sealed partial class RelationshipRun
     private bool AdvanceEncounter()
     {
         if(!CanAdvanceEncounter)return false;
+        FreezeNextStory(Phase+1);
         Phase++;RedDone=BlueDone=false;RedConsents=BlueConsents=false;SelectedCard=ConversationCard.None;beforeLastChoice=null;
         Capacity+=2;Load--;Normalize();
         if(Phase==1){Draw(ConversationCard.Listen);Draw(ConversationCard.Reframe);}

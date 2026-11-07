@@ -24,7 +24,7 @@ public partial class SceneBootstrapper
         Block(sheet.transform,"Deck side rule",new Vector2(1150,225),new Vector2(3,570),Red);
         var hand=Type(sheet.transform,"Deck selected hand","",new Vector2(1190,225),new Vector2(300,250),25,Ink,chineseUiFont);
         var hint=Type(sheet.transform,"Deck combinations","",new Vector2(1190,490),new Vector2(530,310),21,Muted,chineseUiFont);
-        var count=Type(sheet.transform,"Deck selected count","",new Vector2(35,825),new Vector2(1680,42),23,Red,chineseUiFont);
+        var count=Type(sheet.transform,"Deck selected count","",new Vector2(35,825),new Vector2(1090,42),23,Red,chineseUiFont);
         var back=Button(sheet.transform,"Close case deck","",new Vector2(35,895),new Vector2(590,62),Ink,Paper,chineseUiFont);
         var confirm=Button(sheet.transform,"Confirm case deck","",new Vector2(1190,895),new Vector2(530,62),Red,Paper,chineseUiFont);
         var artwork=veil.gameObject.AddComponent<CaseDeckArt>();artwork.Configure(sheet.transform,chineseUiFont);

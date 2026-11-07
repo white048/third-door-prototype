@@ -30,6 +30,7 @@ public sealed class DemoCaseDeckResumeValidation : MonoBehaviour
         Check(IntroSequence.IsActive&&CheckpointStore.HasCheckpoint,"suspended deck run appears at the real title");
         DemoValidation.Click("Continue saved journey");yield return new WaitForSecondsRealtime(.9f);
         r=GameStateManager.Instance.Run;Check(!IntroSequence.IsActive&&r.DeckRules&&JsonUtility.ToJson(r.ExportSave())==expected,"real Continue restores every deck, card, scene and envelope field");
+        if(r.StoryDeck)Check(r.CurrentStory==StoryBeat.DeskReview&&r.StoryAtDesk&&r.History[0].Story==(int)StoryBeat.FirstPlan&&!r.History[0].AtDesk,"Continue preserves the moved meeting without rewriting earlier speech");
         Check(FindObjectOfType<PlayerController>().ControlsEnabled,"continued deck run restores exploration");
         var m=r.MessageFrom(0);var result=r.SendPacket(m.Id,DispatchFragment.Fact,DispatchFragment.None,DispatchTool.Reframe,1);
         Check(result!=null&&result.Combo==DispatchCombo.PacedReframe&&result.Completed&&r.DeckStock(DispatchTool.Pause)==0&&r.DeckStock(DispatchTool.Reframe)==0,"the saved setup still powers reframe without refunding either card");

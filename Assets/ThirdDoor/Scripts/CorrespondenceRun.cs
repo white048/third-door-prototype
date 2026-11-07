@@ -19,6 +19,8 @@ public sealed class MessageEnvelope
     public bool Inspected,PrivateHeard,GuessHeard,Assumed;
     public bool SourceChecked,TaskActive,TaskHandedOff;
     public DispatchTool LastTool;
+    public int Story;
+    public bool AtDesk;
     internal MessageEnvelope Copy() => (MessageEnvelope)MemberwiseClone();
     internal void Restore(MessageEnvelope copy)
     {
@@ -26,6 +28,7 @@ public sealed class MessageEnvelope
         HasNeed=copy.HasNeed;Promised=copy.Promised;PermissionPhase=copy.PermissionPhase;Permission=copy.Permission;Status=copy.Status;Sharing=copy.Sharing;
         PublicProgress=copy.PublicProgress;DispatchAttempts=copy.DispatchAttempts;Inspected=copy.Inspected;PrivateHeard=copy.PrivateHeard;GuessHeard=copy.GuessHeard;Assumed=copy.Assumed;
         SourceChecked=copy.SourceChecked;TaskActive=copy.TaskActive;TaskHandedOff=copy.TaskHandedOff;LastTool=copy.LastTool;
+        Story=copy.Story;AtDesk=copy.AtDesk;
     }
 }
 
@@ -42,6 +45,8 @@ public sealed class CorrespondenceEvent
     public int PublicBefore,PublicAfter,HearingRoom,HeardCount;
     public DispatchCombo Combo;
     public bool CheckMissing;
+    public int Story;
+    public bool AtDesk;
 }
 
 // Two authored voices, two envelopes. The content stays attached to its actual source.
@@ -66,6 +71,7 @@ public sealed partial class RelationshipRun
         {
             item=new MessageEnvelope{Id=messages.Count,Source=record.Voice,Phase=record.Phase,SourceTrust=record.VoiceTrustBefore,PriorManaged=record.PriorManagedMessages,PriorAlliances=record.PriorAlliances,Sharing=record.Voice==1?SharingPreference.OwnVoice:SharingPreference.AskFirst};
             messages.Add(item);
+            ObserveStoryMessage(item);
             record.CreatedMessageId=item.Id;
         }
         if(item==null)return;
@@ -120,7 +126,7 @@ public sealed partial class RelationshipRun
     {
         var item=Message(id);int source=item.Source,recipient=1-source;
         int breath=Capacity,load=Load,bridge=Bridge,sourceTrust=Trust(source),recipientTrust=Trust(recipient);
-        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Action=action,Payload=payload,WasPromise=item.Promised,RecipientReady=Trust(recipient)>=2,PrefersOwnVoice=item.Sharing==SharingPreference.OwnVoice};
+        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Story=item.Story,AtDesk=item.AtDesk,Action=action,Payload=payload,WasPromise=item.Promised,RecipientReady=Trust(recipient)>=2,PrefersOwnVoice=item.Sharing==SharingPreference.OwnVoice};
         if(action==MessageAction.CheckFacts){Capacity--;item.SourceChecked=true;AddClarity(source,1);AddTrust(source,1);}
         else if(action==MessageAction.HandOffTask){Capacity--;DeckTaskHandoff(item);}
         else if(action==MessageAction.Reconfirm)

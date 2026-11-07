@@ -4,7 +4,7 @@ public static class CaseDeckText
 {
     public static bool Active=>GameStateManager.Instance!=null&&GameStateManager.Instance.Run.DeckRules;
     public static bool Tuned=>GameStateManager.Instance!=null&&GameStateManager.Instance.Run.TunedDeck;
-    public static string Phase(int phase)=>phase==0?L("先报安排","THE FIRST PLAN"):phase==1?L("你拿的是哪一版","WHICH EDITION?"):L("下一步谁来做","WHO TAKES IT FROM HERE?");
+    public static string Phase(int phase)=>StoryCaseText.Active?StoryCaseText.Title(GameStateManager.Instance.Run.StoryAt(phase)):phase==0?L("先报安排","THE FIRST PLAN"):phase==1?L("你拿的是哪一版","WHICH EDITION?"):L("下一步谁来做","WHO TAKES IT FROM HERE?");
     public static string Name(DispatchTool tool)=>tool==DispatchTool.Check?L("核对","VERIFY"):tool==DispatchTool.Receipt?L("回执","RECEIPT"):tool==DispatchTool.Handoff?L("交接","HANDOFF"):tool==DispatchTool.TakeOver?L("代办","DO A TASK"):DispatchText.ToolNameLegacy(tool);
     public static string Detail(DispatchTool tool)
     {
@@ -70,7 +70,7 @@ public static class CaseDeckText
         if(phase==1)return voice==0?L("“刚换了 B 会议室，A 室那张作废。时间没变。\n这回先核对版本，别让旧纸带着大家跑。”","We've moved to room B. The room A slip is void. Same time.\nCheck the edition first. Don't let an old piece of paper lead the meeting."):L("“我也拿到 B 室的通知了。回信写明新版。\n抽屉里两张纸都说自己是最终版。”","I've got the room B notice too. Label the reply as the new edition.\nBoth papers in my drawer insist they're the final one.");
         return voice==0?L("“B 室留好了，我发邀请，他上传草稿。\n我赶下一场。清单若由你先整理，记得把后续交回来。”","Room B is held. I send the invite; they upload the draft.\nI'm due elsewhere. If you compile the list, hand the follow-up back."):L("“一点上传，两点半能到。变更让负责人直接发，我自己确认。\n这次不用第三个人的名字当订书钉。”","Upload at one. I can make 2:30. Have the manager send changes directly; I'll confirm.\nNo need to staple another person's name to it.");
     }
-    public static string Choice(RelationshipRun r,int voice,int option)=>ChoiceAt(r.Phase,voice,option);
+    public static string Choice(RelationshipRun r,int voice,int option)=>r.StoryDeck?StoryCaseText.Choice(r.Phase,voice,option):ChoiceAt(r.Phase,voice,option);
     public static string ChoiceAt(int phase,int voice,int option)
     {
         if(phase==2)return voice==1?(option==0?L("这一份也先算我来担保。","Put this one under my name for now."):option==1?L("原因再补一句，也许就能定。","One more reason might settle it."):L("你确认自己的安排，下一步你自己接。","Confirm your part and take the next step yourself.")):(option==0?L("最后也先用我的名字定下来。","Settle this last part under my name."):option==1?L("这一项你来确认，接下来谁来做也写清楚。","Will you confirm this part, including who does what next?"):L("这一趟我先停在这里。","I'll stop this trip here."));
@@ -79,6 +79,7 @@ public static class CaseDeckText
     }
     public static string Feedback(ConversationRecord e)
     {
+        if(e.Story>0)return StoryCaseText.Feedback(e);
         if(e.TooExhaustedToListen)return L("“等你坐下再核对吧，这页我先留着。”","Sit down before you check it. I'll keep this page here.");
         if(e.Phase==2&&(e.Voice==0?e.Option==1:e.Option==2))return e.VoiceConsentsAfter?L("“我这一格可以。另一格去问本人，别替他签。”","My box is fine. Ask them about theirs; don't sign it for them."):L("“另一边的话还没对上。先别把我印进日程。”","The other side's words aren't settled. Don't print me into the diary yet.");
         if(e.Voice==1&&e.Option==1)return L("“我带的是草稿，不是原因申请表。”","I'm bringing a draft, not an application to have a reason.");
@@ -88,6 +89,7 @@ public static class CaseDeckText
     public static string Combo(DispatchCombo combo)=>combo==DispatchCombo.CheckedQuote?L("核对 → 原话：免去额外承重","VERIFY → QUOTE: no extra load"):combo==DispatchCombo.PacedReframe?L("停顿 → 翻译：省余力，两段听完","PAUSE → REFRAME: breath saved, both pieces heard"):combo==DispatchCombo.ReceiptChain?L("实际回执：返还本次接话余力","ACTUAL RECEIPT: attempt breath refunded"):combo==DispatchCombo.Handoff?L("代办 → 交接：责任已归还","TASK → HANDOFF: the job is returned"):"";
     public static string Reaction(CorrespondenceEvent e)
     {
+        if(e.Story>0)return StoryCaseText.Reaction(e);
         if(e.CheckMissing)return L("“先别往下读。这是新通知吗？把来源核对了再来，原话卡也替不了这一步。”","Don't read on yet. Is this the new notice? Check the source first. QUOTE can't do that for you.");
         if(e.Combo==DispatchCombo.Handoff)return L("“清单留这儿。下一版我自己发。”\n你手里少了一件待办。","Leave the list here. I'll send the next edition myself.\nOne less task in your hands.")+(e.ConsentRenewed?L("\n你再问了一次，对方确认了自己的那一项。","\nYou ask again. They confirm their own part."):"");
         if(e.First==DispatchFragment.None&&e.Tool==DispatchTool.Check)return L("你把刚才听到的版本重新对了一遍，在角上记了日期。","You check the edition you heard and put the date in the corner.");
@@ -120,6 +122,7 @@ public static class CaseDeckText
     }
     public static string Ending(RelationshipRun r)
     {
+        if(r.StoryDeck)return StoryCaseText.Ending(r);
         if(r.Ending==RelationshipEnding.SharedTable)return L("旧通知翻到了背面，B 会议室的回执夹在新版清单上。\n谁上传草稿，谁发邀请，各自签在自己的那一格。\n你把空信封折好。再有改动，电话会直接拨过去。","The old notice is turned over. Room B's receipt is clipped to the new list.\nOne name for the upload, another for the invitation. Each signs their own box.\nYou fold the empty envelope. The next change gets a direct call.");
         if(r.Ending==RelationshipEnding.FalsePeace)return L("清单已经排好了，来源那格却仍是你的名字。\n“那就照你保证的办。”两边都这样回了你。","The list is scheduled, but your name is still in the source box.\nThen we'll go with what you promised. Both sides send the same reply.");
         return DispatchText.EndingBody(r,r.Ending);
