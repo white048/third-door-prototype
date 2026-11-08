@@ -1,0 +1,22 @@
+{
+  "version": "12.0",
+  "sourceBaseCommit": "a416fd505f044036e37b8ca19801ef2477f0b6d3",
+  "sourceBranch": "codex/reply-turns-v12",
+  "archive": "TheThirdDoor_Constructivist_v12_Preview.zip",
+  "sha256": "E5888FA1CA098916513FDA68FD773B4027BEBF059E4E48FECA29951B0CC1B21C",
+  "assemblySHA256": "BE49B91E1531C12A2594FDC988168C91E19AB2AC640767F1FD0C02320C510BAC",
+  "bytes": 43803742,
+  "zipEntryChecksumsVerified": true,
+  "nativePassed": 6477,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v12-office-partial-en",
+    "passed": 488,
+    "assemblySHA256": "BE49B91E1531C12A2594FDC988168C91E19AB2AC640767F1FD0C02320C510BAC",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v12-E5888FA1",
+    "cleanMachine": false
+  },
+  "previousV11ArchivePreserved": true
+}

@@ -13,6 +13,7 @@ public sealed partial class RelationshipRun
     public bool BothPlansVerified=>PublicPlanVerified(0)&&PublicPlanVerified(1);
     public bool HasAssumedPlan=>messages.Exists(m=>m.Assumed);
     public bool CanReconfirmPlan(int voice)=>Capacity>0&&EligiblePlanConfirmation(voice);
+    public bool PendingPlanConfirmation(int voice)=>EligiblePlanConfirmation(voice);
     private bool EligiblePlanConfirmation(int voice)
     {
         if(!DispatchRules||Ended||voice<0||voice>1||Phase!=2||Trust(voice)<1||Clarity(voice)<2||HasUnrepairedDisclosure(voice)||!PublicPlanVerified(1-voice)||(voice==0?RedConsents:BlueConsents))return false;
@@ -92,7 +93,7 @@ public sealed partial class RelationshipRun
         var m=Message(id);int source=m.Source,target=1-source;
         int breath=Capacity,load=Load,bridge=Bridge,sourceTrust=Trust(source),targetTrust=Trust(target),oldProgress=m.PublicProgress;
         bool wasAssumed=m.Assumed;
-        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Story=m.Story,AtDesk=m.AtDesk,Action=MessageAction.Deliver,
+        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Story=m.Story,AtDesk=m.AtDesk,Turn=m.Turn,Action=MessageAction.Deliver,
             Payload=first==DispatchFragment.Need&&second==DispatchFragment.None?MessagePayload.Need:MessagePayload.Request,
             Packet=true,First=first,Second=second,Tool=tool,WasPromise=m.Promised,RecipientReady=Trust(target)>=2,
             PrefersOwnVoice=m.Sharing==SharingPreference.OwnVoice,PublicBefore=oldProgress};

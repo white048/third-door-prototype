@@ -69,7 +69,7 @@ public class DialogueUI : MonoBehaviour
         }
         else
         {
-            state.Run.SelectCard(ConversationCard.None, Voice);
+            if(!state.Run.ResponsiveDeck)state.Run.SelectCard(ConversationCard.None, Voice);
             speakerText.text = NarrativeText.Speaker(Voice) + "    /    " + (state.Run.Phase + 1) + "/3  " + NarrativeText.PhaseName(state.Run.Phase);
             lineText.text = NarrativeText.Line(state.Run, Voice);
         }

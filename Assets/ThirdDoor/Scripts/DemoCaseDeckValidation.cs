@@ -22,6 +22,8 @@ public partial class DemoValidation
             if(state.Run.Phase==0)
             {
                 Click("Deck preset / "+preset);yield return null;
+                if(scenario.Contains("uncarded")){Click("Deck choice / Handoff");Click("Deck choice / Boundary");yield return null;}
+                if(scenario.Contains("pencil-reply")){Click("Deck choice / Boundary");Click("Deck choice / TakeOver");yield return null;}
                 if(scenario.Contains("mixed")){Click("Deck choice / Listen");Click("Deck choice / Quote");yield return null;Check((panel.DraftMask&(1<<((int)DispatchTool.Quote-1)))!=0&&(panel.DraftMask&(1<<((int)DispatchTool.Listen-1)))==0,"a custom mixed hand replaces the preset's listen with quote");}
             }
             else if(scenario.Contains("swap")&&state.Run.Phase==1)

@@ -102,8 +102,10 @@ public static class ModelTests
         DispatchTests.Run();
         CaseDeckTests.Run();
         StoryTests.Run();
+        ResponsiveTests.Run();
         var output=new List<string>{"RELATIONSHIP MODEL / PASS", "Case deck V9 checks: "+CaseDeckTests.Checks, "Dispatch V8 checks: "+DispatchTests.Checks, "Dispatch V8 resolved packets: "+DispatchTests.Packets, "Legacy compatibility checks: "+checks,"Checks: "+checks,"Random journeys: 3000","Exhaustive choice/rest/final combinations: 17496"};
         output.Add("Random correspondence journeys: 900");
+        output.Add("Responsive V12 checks: "+ResponsiveTests.Checks+" / journeys: "+ResponsiveTests.Journeys);
         output.Add("Story V11 checks: "+StoryTests.Checks+" / journeys: "+StoryTests.Journeys);
         output.Add("Office random journeys: 600 / exhaustive combinations: 69984 / endings: 7");
         output.Add("Random save roundtrips: 250 across two cases");

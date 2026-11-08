@@ -21,6 +21,7 @@ public sealed class MessageEnvelope
     public DispatchTool LastTool;
     public int Story;
     public bool AtDesk;
+    public int Turn;
     internal MessageEnvelope Copy() => (MessageEnvelope)MemberwiseClone();
     internal void Restore(MessageEnvelope copy)
     {
@@ -28,7 +29,7 @@ public sealed class MessageEnvelope
         HasNeed=copy.HasNeed;Promised=copy.Promised;PermissionPhase=copy.PermissionPhase;Permission=copy.Permission;Status=copy.Status;Sharing=copy.Sharing;
         PublicProgress=copy.PublicProgress;DispatchAttempts=copy.DispatchAttempts;Inspected=copy.Inspected;PrivateHeard=copy.PrivateHeard;GuessHeard=copy.GuessHeard;Assumed=copy.Assumed;
         SourceChecked=copy.SourceChecked;TaskActive=copy.TaskActive;TaskHandedOff=copy.TaskHandedOff;LastTool=copy.LastTool;
-        Story=copy.Story;AtDesk=copy.AtDesk;
+        Story=copy.Story;AtDesk=copy.AtDesk;Turn=copy.Turn;
     }
 }
 
@@ -47,6 +48,7 @@ public sealed class CorrespondenceEvent
     public bool CheckMissing;
     public int Story;
     public bool AtDesk;
+    public int Turn;
 }
 
 // Two authored voices, two envelopes. The content stays attached to its actual source.
@@ -126,7 +128,7 @@ public sealed partial class RelationshipRun
     {
         var item=Message(id);int source=item.Source,recipient=1-source;
         int breath=Capacity,load=Load,bridge=Bridge,sourceTrust=Trust(source),recipientTrust=Trust(recipient);
-        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Story=item.Story,AtDesk=item.AtDesk,Action=action,Payload=payload,WasPromise=item.Promised,RecipientReady=Trust(recipient)>=2,PrefersOwnVoice=item.Sharing==SharingPreference.OwnVoice};
+        var result=new CorrespondenceEvent{MessageId=id,Source=source,Phase=Phase,Story=item.Story,AtDesk=item.AtDesk,Turn=item.Turn,Action=action,Payload=payload,WasPromise=item.Promised,RecipientReady=Trust(recipient)>=2,PrefersOwnVoice=item.Sharing==SharingPreference.OwnVoice};
         if(action==MessageAction.CheckFacts){Capacity--;item.SourceChecked=true;AddClarity(source,1);AddTrust(source,1);}
         else if(action==MessageAction.HandOffTask){Capacity--;DeckTaskHandoff(item);}
         else if(action==MessageAction.Reconfirm)

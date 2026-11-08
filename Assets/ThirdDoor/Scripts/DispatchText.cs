@@ -5,7 +5,7 @@ public static class DispatchText
     public static string Name(DispatchFragment part)=>part==DispatchFragment.Fact?L("已知的事","WHAT YOU KNOW"):part==DispatchFragment.Request?L("要商量的事","THE PROPOSAL"):part==DispatchFragment.Need?L("私下那句","THE PRIVATE WORDS"):part==DispatchFragment.Guess?L("你补的一句","YOUR ADDITION"):L("空着","EMPTY");
     public static string Fragment(CaseId id,int source,DispatchFragment part,DispatchTool tool=DispatchTool.None,int phase=-1)
     {
-        if(id==CaseId.Office&&StoryCaseText.Active){var run=GameStateManager.Instance.Run;int p=phase<0?run.Phase:phase;return StoryCaseText.Fragment((int)run.StoryAt(p),p>0&&run.StoryAtDesk,source,part,tool);}
+        if(id==CaseId.Office&&StoryCaseText.Active){var run=GameStateManager.Instance.Run;int p=phase<0?run.Phase:phase;return StoryCaseText.Fragment((int)run.StoryAt(p),p>0&&run.StoryAtDesk,source,part,tool,EnvelopeTurn(run,p,source));}
         if(id==CaseId.Office&&CaseDeckText.Active)return CaseDeckText.Fragment(phase<0?GameStateManager.Instance.Run.Phase:phase,source,part,tool);
         if(part==DispatchFragment.None)return "";
         if(part==DispatchFragment.Need)return id==CaseId.Home?(source==0?L("她想知道，自己在他心里还有没有位置。","She wants to know she still has a place in his life."):L("他还想保持联系，但想自己拿主意。","He still wants to stay in touch, on his own terms.")):(source==0?L("他怕草稿交不出来，最后还得自己兜底。","They're worried they'll be left to finish the draft."):L("私人原因，他想留着自己说。","They want to discuss their private reasons themselves."));
@@ -20,10 +20,10 @@ public static class DispatchText
         return part==DispatchFragment.Fact?(source==0?L("草稿的期限是周五。","The draft is due on Friday."):L("同事能在周五交出草稿。","Your colleague can deliver the draft on Friday."))
             :(source==0?L("请同事报一个能参加评审的时间。","The manager asks for a review time your colleague can attend."):L("同事希望评审改到白天。","Your colleague asks to move the review to daytime."));
     }
-    public static string Packet(CaseId id,int source,DispatchFragment first,DispatchFragment second,DispatchTool tool,int phase=-1,bool confirmationQuestion=false,int story=0,bool atDesk=false)
+    public static string Packet(CaseId id,int source,DispatchFragment first,DispatchFragment second,DispatchTool tool,int phase=-1,bool confirmationQuestion=false,int story=0,bool atDesk=false,int turn=0)
     {
-        if(story>0)return StoryCaseText.Packet(story,atDesk,source,first,second,tool,confirmationQuestion);
-        if(id==CaseId.Office&&StoryCaseText.Active){var run=GameStateManager.Instance.Run;int p=phase<0?run.Phase:phase;return StoryCaseText.Packet((int)run.StoryAt(p),p>0&&run.StoryAtDesk,source,first,second,tool,confirmationQuestion);}
+        if(story>0)return StoryCaseText.Packet(story,atDesk,source,first,second,tool,confirmationQuestion,turn);
+        if(id==CaseId.Office&&StoryCaseText.Active){var run=GameStateManager.Instance.Run;int p=phase<0?run.Phase:phase;return StoryCaseText.Packet((int)run.StoryAt(p),p>0&&run.StoryAtDesk,source,first,second,tool,confirmationQuestion,EnvelopeTurn(run,p,source));}
         if(id==CaseId.Office&&CaseDeckText.Active)return CaseDeckText.Packet(phase<0?GameStateManager.Instance.Run.Phase:phase,source,first,second,tool,confirmationQuestion);
         string text=Fragment(id,source,first,tool);
         if(second!=DispatchFragment.None)text+="\n"+Fragment(id,source,second,tool);
@@ -31,9 +31,11 @@ public static class DispatchText
         string prefix=tool==DispatchTool.Quote?L("这是对方原来的意思：\n","Their words, as they meant them:\n"):tool==DispatchTool.Boundary?L("这趟我只带这几句：\n","This time, I'm only carrying these words:\n"):tool==DispatchTool.TakeOver?L("我先替这份安排担保：\n","I'll put my name behind this plan:\n"):tool==DispatchTool.Pause?L("等一下，我理一理：\n","Give me a moment to get this straight:\n"):"";
         return prefix+text;
     }
-    public static string HeardWords(CorrespondenceEvent e)=>Packet(CaseInfo.Active,e.Source,e.First,e.Second,e.Tool,e.Phase,e.ConsentRenewed,e.Story,e.AtDesk);
+    private static int EnvelopeTurn(RelationshipRun r,int phase,int source){foreach(var m in r.Messages)if(m.Phase==phase&&m.Source==source)return m.Turn;return 0;}
+    public static string HeardWords(CorrespondenceEvent e)=>Packet(CaseInfo.Active,e.Source,e.First,e.Second,e.Tool,e.Phase,e.ConsentRenewed,e.Story,e.AtDesk,e.Turn);
     public static string Actor(RelationshipRun run,MessageEnvelope m)
     {
+        if(run.ResponsiveDeck)return ReplyTurnText.Actor(run,m);
         if(run.StoryDeck)return StoryCaseText.Actor(run,m.Source);
         if(run.DeckRules)return CaseDeckText.Actor(run,m.Source);
         int target=1-m.Source;
@@ -44,7 +46,7 @@ public static class DispatchText
         return target==0?L("“周日能不能接？我还没问天气呢。”","Can he take the call on Sunday? I haven't even asked about the weather yet.")
             :L("“先说聊多久。‘十分钟’后面有没有括号？”","How long? Is there anything in brackets after 'ten minutes'?");
     }
-    public static string TimeClue(RelationshipRun run,MessageEnvelope m)=>run.HearingRoom(1-m.Source,m)==1?L("“赶着走，先说一件。”","I'm on my way out. One thing first."):L("“两件事，说吧。”","Two things. Go on.");
+    public static string TimeClue(RelationshipRun run,MessageEnvelope m)=>run.ResponsiveDeck&&m.PublicProgress==3&&!m.Assumed?(m.TaskActive?L("清单待交接。","The list still needs handing back."):L("这封话已送齐。","This message has arrived in full.")):run.HearingRoom(1-m.Source,m)==1?L("“赶着走，先说一件。”","I'm on my way out. One thing first."):L("“两件事，说吧。”","Two things. Go on.");
     public static string ToolName(DispatchTool tool)=>CaseDeckText.Active?CaseDeckText.Name(tool):ToolNameLegacy(tool);
     public static string ToolNameLegacy(DispatchTool tool)=>tool==DispatchTool.None?L("直接说","JUST SAY IT"):CardName(RelationshipRun.CardFor(tool));
     public static string ToolDetail(DispatchTool tool)

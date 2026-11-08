@@ -1,0 +1,118 @@
+using System.Collections;
+using UnityEngine;
+
+public partial class DemoValidation
+{
+    private IEnumerator ResponsiveAnswer(int voice,int option,ReplyTurn expected,bool partial)
+    {
+        string before=JsonUtility.ToJson(state.Run.ExportSave());
+        Click(partial?"Hear recipient now":"Proof composed packet");yield return null;yield return new WaitForEndOfFrame();
+        Check(ui.IsChoosing&&!NarrativeNotebook.Open&&!player.ControlsEnabled,"receipt hands input directly to this person's reply without another walk");
+        Check(JsonUtility.ToJson(state.Run.ExportSave())==before,"opening the reply cannot spend resources, answer for them or change the draft model");
+        Check(state.Run.ReplyAt(voice)==expected,"speaker sees only the words that have actually arrived: "+expected);
+        CheckTextLayout("responsive dialogue");yield return Shot("45-reply-"+state.Run.Phase+"-"+voice);
+        LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated responsive dialogue");LocalizationManager.ToggleLanguage();yield return null;
+        int breath=state.Run.Capacity;int predicted=state.Run.Preview(voice,option)[0];
+        Click("Option "+(option+1));yield return null;
+        Check(state.Run.Capacity-breath==predicted,"reply choice pays its actual previewed cost");
+        if(expected==ReplyTurn.Complete&&state.Run.Phase<2&&option==0&&!state.Run.History[state.Run.History.Count-1].UnderPressure)Check(state.Run.Capacity==breath,"carrying an already written reply saves the explanation step");
+        Check(state.Run.MessageFrom(voice).Turn==(int)expected&&state.Run.History[state.Run.History.Count-1].Turn==(int)expected,"reply and conversation record freeze the same actual context");
+        Check(ui.AwaitingContinue,"answer waits to be read");CheckTextLayout("responsive feedback");Click("Continue feedback");yield return null;
+    }
+    private IEnumerator ResponsiveHandoff(int source,bool card)
+    {
+        var r=state.Run;string before=JsonUtility.ToJson(r.ExportSave());int stock=r.DeckStock(DispatchTool.Handoff);int breath=r.Capacity;
+        Click("Proof composed packet");yield return null;Check(FindObjectOfType<CorrespondenceFolio>().ProofOpen,"received list opens a full handoff proof");
+        CheckTextLayout("received list proof");Click("Cancel dispatch proof");yield return null;
+        Check(JsonUtility.ToJson(r.ExportSave())==before,"cancelled receipt action cannot hand back a task or consume a card");
+        Click("Proof composed packet");yield return null;yield return Shot("46-task-proof-"+r.Phase);Click("Confirm dispatch proof");yield return null;
+        Check(!r.CurrentTasks&&r.MessageFrom(source).TaskHandedOff,"receipt returns the actual delivered task");
+        Check(card?r.DeckStock(DispatchTool.Handoff)==stock-1&&r.Capacity==breath:r.DeckStock(DispatchTool.Handoff)==stock&&r.Capacity==breath-1,"card and basic handoff keep their distinct real costs");
+        CheckTextLayout("received list handed back");yield return Shot("46-task-returned-"+r.Phase);
+    }
+    private IEnumerator ResponsiveConfirm(int voice)
+    {
+        var r=state.Run;var folio=FindObjectOfType<CorrespondenceFolio>();string before=JsonUtility.ToJson(r.ExportSave());
+        int events=r.Correspondence.Count,breath=r.Capacity;bool other=voice==0?r.BlueConsents:r.RedConsents;
+        Click("Proof composed packet");yield return null;Check(folio.ProofOpen,"receipt opens the explicit remaining own-part question");
+        Check(GameObject.Find("Proof actual words").GetComponent<ExhibitionText>().text.Contains(NarrativeText.L("现在可以确认吗","confirm your own part now")),"the question is written out before it is asked");
+        LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated own-part proof");LocalizationManager.ToggleLanguage();yield return null;
+        Click("Cancel dispatch proof");yield return null;Check(JsonUtility.ToJson(r.ExportSave())==before,"cancelled question gives no consent");
+        Click("Proof composed packet");yield return null;yield return Shot("47-own-question");Click("Confirm dispatch proof");yield return null;
+        Check((voice==0?r.RedConsents:r.BlueConsents)&&r.Capacity==breath-1&&r.Correspondence.Count==events+1,"asking this person records one answer and spends exactly one breath");
+        Check((voice==0?r.BlueConsents:r.RedConsents)==other,"this answer never changes the other person's consent");
+        string after=JsonUtility.ToJson(r.ExportSave());folio.ConfirmProof();Check(JsonUtility.ToJson(r.ExportSave())==after,"a stale confirmation cannot ask a second time");
+        CheckTextLayout("own answer on receipt");yield return Shot("47-own-answer");
+    }
+    private IEnumerator RunResponsiveDemo()
+    {
+        detailed=true;var r=state.Run;Check(r.ResponsiveDeck&&r.ExportSave().Version==5,"production new game uses responsive dialogue and format five");
+        int preset=scenario.Contains("room")||scenario.Contains("partial")||scenario.Contains("resume")?1:scenario.Contains("task")||scenario.Contains("uncarded")?2:0;
+        int lead=scenario.Contains("reverse")?1:0,reply=1-lead;bool pencil=scenario.Contains("pencil-reply");
+        for(int phase=0;phase<3;phase++)
+        {
+            yield return RestAtBench(phase*2);yield return DeckTalk(lead,pencil&&phase==0?1:phase==0?0:lead==0?1:2,preset);
+            Check(r.MessageFrom(lead).Turn==1,"first speaker does not know words not delivered yet");
+            yield return DeckOpen(lead);var first=StoryFirst(lead);
+            bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1);
+            if(pencil&&phase==0)
+            {
+                yield return ComposePacket(DispatchFragment.Guess,DispatchFragment.None,DispatchTool.TakeOver,"48-pencil");
+                yield return ResponsiveAnswer(reply,0,ReplyTurn.Pencilled,true);yield return DeckOpen(lead);
+                yield return ComposePacket(first,StoryOther(first),DispatchTool.Quote,"48-pencil-corrected");
+                yield return ResponsiveHandoff(lead,false);
+            }
+            else if(preset==0)
+            {
+                if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-source");
+                yield return ComposePacket(first,StoryOther(first),DispatchTool.Quote,"44-letter");
+            }
+            else if(preset==1)
+            {
+                if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-source");
+                yield return ComposePacket(first,DispatchFragment.None,DispatchTool.Pause,"44-first-item");
+                if(partial)
+                {
+                    yield return ResponsiveAnswer(reply,0,first==DispatchFragment.Fact?ReplyTurn.Fact:ReplyTurn.Proposal,true);
+                    if(scenario.Contains("resume"))
+                    {var resume=new GameObject("Responsive Continue probe").AddComponent<DemoCaseDeckResumeValidation>();resume.Configure(output,checks);yield break;}
+                    yield return DeckOpen(lead);
+                }
+                yield return ComposePacket(StoryOther(first),DispatchFragment.None,DispatchTool.Reframe,"44-second-item");
+            }
+            else
+            {
+                yield return ComposePacket(first,StoryOther(first),DispatchTool.TakeOver,"44-list");
+                yield return ResponsiveHandoff(lead,!scenario.Contains("uncarded"));
+                if(phase==2)Check(!(reply==0?r.RedConsents:r.BlueConsents),"returning a task before the person speaks cannot invent their consent");
+            }
+            Check(r.PublicPlanVerified(lead)&&GameObject.Find("Received paper")!=null,"full delivery becomes a readable receipt instead of an empty draft");
+            CheckTextLayout("received paper");yield return Shot("49-received-"+phase);
+            if(phase==0&&!partial&&!pencil)
+            {
+                string beforeRead=JsonUtility.ToJson(r.ExportSave());FindObjectOfType<NarrativeNotebook>().Close();yield return null;
+                FindObjectOfType<NarrativeNotebook>().ShowCorrespondence(reply);yield return null;Click("Envelope source / "+lead);yield return null;Click("Message action / Deliver");yield return null;
+                Check(FindObjectOfType<DispatchComposer>().IsOpen&&GameObject.Find("Received paper")!=null&&JsonUtility.ToJson(r.ExportSave())==beforeRead,"a delivered envelope reopens its receipt without replaying the delivery");CheckTextLayout("reopened received paper");
+            }
+            if(!partial&&!(pencil&&phase==0))yield return ResponsiveAnswer(reply,phase==2?(reply==0?1:2):0,ReplyTurn.Complete,false);
+            else {FindObjectOfType<NarrativeNotebook>().Close();yield return null;}
+            if(!partial&&!(pencil&&phase==0))Check(r.MessageFrom(reply).SourceChecked,"a complete written reply is checked at the speaker");
+            yield return StoryDeliver(reply,preset==1?DispatchTool.Listen:DispatchTool.Receipt,"50-reply-delivery",true);
+            if(phase==2&&r.CanReconfirmPlan(lead))
+            {
+                yield return ResponsiveConfirm(lead);
+            }
+            FindObjectOfType<NarrativeNotebook>().Close();yield return null;
+            Check(r.BothPlansVerified&&!r.CurrentTasks,"responsive scene still requires both real messages and returned tasks");
+            yield return StoryBoard(phase);if(phase<2)yield return DeckNext(phase);
+        }
+        Check(r.RedConsents&&r.BlueConsents,"both people actually answer for their own part");
+        if(scenario.Contains("partial"))Check(r.History[1].Turn==3&&r.MessageFrom(1).Turn==4,"early partial reply stays partial in history while later replies can be complete");
+        if(pencil)Check(r.History[1].Turn==5,"earlier pencil question survives the later agreement");
+        yield return DeckApproach(2);exit.Interact(player);yield return null;Click("Option 2");yield return new WaitForSecondsRealtime(3.1f);
+        Check(r.Ending==RelationshipEnding.SharedTable&&ui.EndingVisible,"responsive three-scene route reaches an authored ending");
+        Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
+        yield return Shot("51-reply-ending");CheckTextLayout("reply ending");LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated reply ending");LocalizationManager.ToggleLanguage();yield return null;
+        yield return ProbeRibbon("52-replies");var restart=new GameObject("Responsive restart probe").AddComponent<DemoRestartValidation>();restart.Configure(output,checks);
+    }
+}

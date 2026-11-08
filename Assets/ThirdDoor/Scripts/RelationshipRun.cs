@@ -20,6 +20,7 @@ public sealed class ConversationRecord
     public int Story;
     public bool AtDesk;
     public int PriorReceipt;
+    public int Turn;
 }
 
 public sealed partial class RelationshipRun
@@ -63,7 +64,7 @@ public sealed partial class RelationshipRun
         if (caseId != CaseId.Home && caseId != CaseId.Office) throw new ArgumentOutOfRangeException(nameof(caseId));
         Case = caseId;
         DispatchRules=dispatchRules;
-        if(deckRules){if(caseId!=CaseId.Office||!dispatchRules)throw new ArgumentException("Deck mode requires the office dispatch case.");caseDeck=new CaseDeckData{Edition=2,StoryEvents=new[]{(int)StoryBeat.FirstPlan,0,0}};}
+        if(deckRules){if(caseId!=CaseId.Office||!dispatchRules)throw new ArgumentException("Deck mode requires the office dispatch case.");caseDeck=new CaseDeckData{Edition=3,StoryEvents=new[]{(int)StoryBeat.FirstPlan,0,0}};}
         Draw(ConversationCard.Pause);
         Draw(ConversationCard.Quote);
         Draw(ConversationCard.Boundary);
@@ -103,7 +104,7 @@ public sealed partial class RelationshipRun
         var record = new ConversationRecord
         {
             Phase = Phase, Voice = voice, Option = option,
-            DispatchRules=DispatchRules,DeckRules=DeckRules,Story=(int)CurrentStory,AtDesk=StoryAtDesk,PriorReceipt=ReceiptState(voice),
+            DispatchRules=DispatchRules,DeckRules=DeckRules,Story=(int)CurrentStory,AtDesk=StoryAtDesk,PriorReceipt=ReceiptState(voice),Turn=(int)ReplyAt(voice),
             CapacityBefore = Capacity, LoadBefore = Load, BridgeBefore = Bridge,
             PriorManagedMessages = ManagedMessages, PriorAlliances = Alliances,
             VoiceTrustBefore = Trust(voice),
@@ -116,6 +117,7 @@ public sealed partial class RelationshipRun
         record.RepairedDisclosure = Phase == 2 && IsConsentResponse(voice, option) && !record.TooExhaustedToListen && HasUnrepairedDisclosure(voice);
         record.UnderPressure = Load >= 6;
         ApplyResponse(voice, option);
+        if(CarryWrittenReply(voice,option))Capacity++;
         if (record.UnderPressure && option != 2) Capacity--;
         if (record.Card != ConversationCard.None)
         {
@@ -152,6 +154,7 @@ public sealed partial class RelationshipRun
         Normalize();
         bool pressure = Load >= 6;
         ApplyResponse(voice, option);
+        if(CarryWrittenReply(voice,option))Capacity++;
         if (pressure && option != 2) Capacity--;
         if (card != ConversationCard.Pause && card != ConversationCard.Boundary) ApplyCard(card, voice);
         Normalize();

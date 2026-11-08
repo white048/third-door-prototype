@@ -86,7 +86,7 @@ public static class StoryTests
         // Same hands, different use; all five variants get a full ending and save roundtrips.
         for(int style=0;style<5;style++)
         {
-            var r=RelationshipRun.DeckCase();r.PrepareDeck(RelationshipRun.DeckPreset(Preset(style)));
+            var r=RelationshipRun.PreviousStoryCase();r.PrepareDeck(RelationshipRun.DeckPreset(Preset(style)));
             for(int phase=0;phase<3;phase++)
             {
                 if(phase>0)Check(r.CurrentStory==Expected(phase,style),"actual prior actions select the next event");
@@ -108,7 +108,7 @@ public static class StoryTests
         }
         Check(endings.Count==5,"five different episode chains, same thematic ending");
         // Equip the paper hand but never use a card: it must not generate the paper event.
-        var plain=RelationshipRun.DeckCase();plain.PrepareDeck(RelationshipRun.DeckPreset(0));Scene(plain,3);plain.Decide(1);
+        var plain=RelationshipRun.PreviousStoryCase();plain.PrepareDeck(RelationshipRun.DeckPreset(0));Scene(plain,3);plain.Decide(1);
         Check(plain.CurrentStory==StoryBeat.CarbonCopies,"loadout labels do not trigger a consequence");
         var bad=plain.ExportSave();RelationshipRun ignored;bad.Deck.StoryEvents[2]=(int)StoryBeat.PostedPlan;
         Check(!RelationshipRun.TryRestoreSave(bad,out ignored),"future events cannot appear in a checkpoint");
@@ -122,12 +122,12 @@ public static class StoryTests
         Check(RelationshipRun.TryRestoreSave(legacy,out ignored)&&!ignored.StoryDeck,"V10 remains V10 after loading");
         // Mixed hand can choose room or paper actions without changing any card slot.
         int mixed=(RelationshipRun.DeckPreset(1)&~(1<<((int)DispatchTool.Listen-1)))|(1<<((int)DispatchTool.Quote-1));
-        var a=RelationshipRun.DeckCase();a.PrepareDeck(mixed);a.Rest();a.Respond(0,0);a.Respond(1,0);CheckSource(a,0);
+        var a=RelationshipRun.PreviousStoryCase();a.PrepareDeck(mixed);a.Rest();a.Respond(0,0);a.Respond(1,0);CheckSource(a,0);
         Send(a,0,DispatchFragment.Request,DispatchFragment.None,DispatchTool.Pause);Send(a,0,DispatchFragment.Fact,DispatchFragment.None,DispatchTool.Reframe);Finish(a,1,DispatchTool.Quote);a.Decide(1);
         Check(a.CurrentStory==StoryBeat.DeskReview&&a.PriorityAt(0)==DispatchFragment.Request,"desk arrangement changes Fang's requested opening");a.PrepareDeck(mixed);Scene(a,3);a.Decide(1);
         Check(a.CurrentStory==StoryBeat.LastMinute&&a.StoryAtDesk&&a.HearingRoom(1,null)==2&&a.HearingRoom(0,null)==1,"desk persists when next action plan changes");Save(a);Journeys++;
         // A paper opening can become a held-minute ending with one legal swap, without moving the review.
-        var held=RelationshipRun.DeckCase();held.PrepareDeck(RelationshipRun.DeckPreset(0));Scene(held,0);held.Decide(1);
+        var held=RelationshipRun.PreviousStoryCase();held.PrepareDeck(RelationshipRun.DeckPreset(0));Scene(held,0);held.Decide(1);
         int heldMask=(held.DeckMask&~(1<<((int)DispatchTool.Boundary-1)))|(1<<((int)DispatchTool.Reframe-1));
         Check(held.PrepareDeck(heldMask),"paper can add reframe with one swap");held.Rest();held.Respond(0,1);held.Respond(1,2);
         Send(held,0,DispatchFragment.Request,DispatchFragment.None,DispatchTool.Pause);Send(held,0,DispatchFragment.Fact,DispatchFragment.None,DispatchTool.Reframe);Finish(held,1,DispatchTool.Quote);held.Decide(1);
@@ -138,7 +138,7 @@ public static class StoryTests
         var random=new Random(1107);
         for(int journey=0;journey<240;journey++)
         {
-            var r=RelationshipRun.DeckCase();r.PrepareDeck(RelationshipRun.DeckPreset(random.Next(3)));
+            var r=RelationshipRun.PreviousStoryCase();r.PrepareDeck(RelationshipRun.DeckPreset(random.Next(3)));
             for(int step=0;step<40&&!r.Ended;step++)
             {
                 if(!r.DeckReady){r.PrepareDeck(r.DeckMask);Save(r);}

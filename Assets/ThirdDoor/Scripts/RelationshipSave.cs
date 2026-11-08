@@ -44,6 +44,7 @@ public sealed class ConversationRecordSaveData
 {
     public int Story;
     public bool AtDesk;
+    public int Turn;
     public int Phase, Voice, Option, Card;
     public int CapacityBefore, LoadBefore, BridgeBefore, CapacityAfter, LoadAfter, BridgeAfter;
     public bool TooExhaustedToListen, UnderPressure, VoiceConsentsAfter, RepairedDisclosure, PriorDisclosure;
@@ -58,6 +59,7 @@ public sealed class MessageSaveData
 {
     public int Story;
     public bool AtDesk;
+    public int Turn;
     public int Id, Source, Phase, SourceTrust, PriorManaged, PriorAlliances;
     public bool HasNeed, Promised;
     public int PermissionPhase, Permission, Status, Sharing;
@@ -72,6 +74,7 @@ public sealed class CorrespondenceEventSaveData
 {
     public int Story;
     public bool AtDesk;
+    public int Turn;
     public int MessageId, Source, Phase, Action, Payload;
     public bool Breach, PermissionGranted, RecipientReady, WasPromise, ConsentRenewed, PrefersOwnVoice;
     public int CapacityDelta, LoadDelta, BridgeDelta, SourceTrustDelta, RecipientTrustDelta;
@@ -83,7 +86,7 @@ public sealed class CorrespondenceEventSaveData
 
 public sealed partial class RelationshipRun
 {
-    public const int SaveVersion = 4;
+    public const int SaveVersion = 5;
 
     public RelationshipSaveData ExportSave()
     {
@@ -261,7 +264,7 @@ public sealed partial class RelationshipRun
         TooExhaustedToListen = h.TooExhaustedToListen, UnderPressure = h.UnderPressure,
         VoiceConsentsAfter = h.VoiceConsentsAfter, RepairedDisclosure = h.RepairedDisclosure, PriorDisclosure = h.PriorDisclosure,
         PriorManagedMessages = h.PriorManagedMessages, PriorAlliances = h.PriorAlliances,
-        VoiceTrustBefore = h.VoiceTrustBefore, CreatedMessageId = h.CreatedMessageId,DispatchRules=h.DispatchRules,DeckRules=h.DeckRules,Story=h.Story,AtDesk=h.AtDesk,PriorReceipt=h.PriorReceipt
+        VoiceTrustBefore = h.VoiceTrustBefore, CreatedMessageId = h.CreatedMessageId,DispatchRules=h.DispatchRules,DeckRules=h.DeckRules,Story=h.Story,AtDesk=h.AtDesk,Turn=h.Turn,PriorReceipt=h.PriorReceipt
     };
     private static ConversationRecord LoadRecord(ConversationRecordSaveData h) => new ConversationRecord
     {
@@ -271,7 +274,7 @@ public sealed partial class RelationshipRun
         TooExhaustedToListen = h.TooExhaustedToListen, UnderPressure = h.UnderPressure,
         VoiceConsentsAfter = h.VoiceConsentsAfter, RepairedDisclosure = h.RepairedDisclosure, PriorDisclosure = h.PriorDisclosure,
         PriorManagedMessages = h.PriorManagedMessages, PriorAlliances = h.PriorAlliances,
-        VoiceTrustBefore = h.VoiceTrustBefore, CreatedMessageId = h.CreatedMessageId,DispatchRules=h.DispatchRules,DeckRules=h.DeckRules,Story=h.Story,AtDesk=h.AtDesk,PriorReceipt=h.PriorReceipt
+        VoiceTrustBefore = h.VoiceTrustBefore, CreatedMessageId = h.CreatedMessageId,DispatchRules=h.DispatchRules,DeckRules=h.DeckRules,Story=h.Story,AtDesk=h.AtDesk,Turn=h.Turn,PriorReceipt=h.PriorReceipt
     };
     private static MessageSaveData[] SaveMessages(MessageEnvelope[] items)
     {
@@ -284,7 +287,7 @@ public sealed partial class RelationshipRun
                 Id = m.Id, Source = m.Source, Phase = m.Phase, SourceTrust = m.SourceTrust, PriorManaged = m.PriorManaged, PriorAlliances = m.PriorAlliances,
                 HasNeed = m.HasNeed, Promised = m.Promised, PermissionPhase = m.PermissionPhase,
                 Permission = (int)m.Permission, Status = (int)m.Status, Sharing = (int)m.Sharing,
-                PublicProgress=m.PublicProgress,DispatchAttempts=m.DispatchAttempts,Inspected=m.Inspected,PrivateHeard=m.PrivateHeard,GuessHeard=m.GuessHeard,Assumed=m.Assumed,SourceChecked=m.SourceChecked,TaskActive=m.TaskActive,TaskHandedOff=m.TaskHandedOff,LastTool=(int)m.LastTool,Story=m.Story,AtDesk=m.AtDesk
+                PublicProgress=m.PublicProgress,DispatchAttempts=m.DispatchAttempts,Inspected=m.Inspected,PrivateHeard=m.PrivateHeard,GuessHeard=m.GuessHeard,Assumed=m.Assumed,SourceChecked=m.SourceChecked,TaskActive=m.TaskActive,TaskHandedOff=m.TaskHandedOff,LastTool=(int)m.LastTool,Story=m.Story,AtDesk=m.AtDesk,Turn=m.Turn
             };
         }
         return saved;
@@ -294,7 +297,7 @@ public sealed partial class RelationshipRun
         Id = m.Id, Source = m.Source, Phase = m.Phase, SourceTrust = m.SourceTrust, PriorManaged = m.PriorManaged, PriorAlliances = m.PriorAlliances,
         HasNeed = m.HasNeed, Promised = m.Promised, PermissionPhase = m.PermissionPhase,
         Permission = (MessagePermission)m.Permission, Status = (MessageStatus)m.Status, Sharing = (SharingPreference)m.Sharing,
-        PublicProgress=m.PublicProgress,DispatchAttempts=m.DispatchAttempts,Inspected=m.Inspected,PrivateHeard=m.PrivateHeard,GuessHeard=m.GuessHeard,Assumed=m.Assumed,SourceChecked=m.SourceChecked,TaskActive=m.TaskActive,TaskHandedOff=m.TaskHandedOff,LastTool=(DispatchTool)m.LastTool,Story=m.Story,AtDesk=m.AtDesk
+        PublicProgress=m.PublicProgress,DispatchAttempts=m.DispatchAttempts,Inspected=m.Inspected,PrivateHeard=m.PrivateHeard,GuessHeard=m.GuessHeard,Assumed=m.Assumed,SourceChecked=m.SourceChecked,TaskActive=m.TaskActive,TaskHandedOff=m.TaskHandedOff,LastTool=(DispatchTool)m.LastTool,Story=m.Story,AtDesk=m.AtDesk,Turn=m.Turn
     };
     private static CorrespondenceEventSaveData SaveEvent(CorrespondenceEvent e) => new CorrespondenceEventSaveData
     {
@@ -304,7 +307,7 @@ public sealed partial class RelationshipRun
         CapacityDelta = e.CapacityDelta, LoadDelta = e.LoadDelta, BridgeDelta = e.BridgeDelta,
         SourceTrustDelta = e.SourceTrustDelta, RecipientTrustDelta = e.RecipientTrustDelta,
         Packet=e.Packet,Completed=e.Completed,Provisional=e.Provisional,Interrupted=e.Interrupted,PriorityMiss=e.PriorityMiss,Guarded=e.Guarded,Unbelieved=e.Unbelieved,QuestionedGuess=e.QuestionedGuess,CorrectedAssumption=e.CorrectedAssumption,
-        First=(int)e.First,Second=(int)e.Second,Tool=(int)e.Tool,PublicBefore=e.PublicBefore,PublicAfter=e.PublicAfter,HearingRoom=e.HearingRoom,HeardCount=e.HeardCount,Combo=(int)e.Combo,CheckMissing=e.CheckMissing,Story=e.Story,AtDesk=e.AtDesk
+        First=(int)e.First,Second=(int)e.Second,Tool=(int)e.Tool,PublicBefore=e.PublicBefore,PublicAfter=e.PublicAfter,HearingRoom=e.HearingRoom,HeardCount=e.HeardCount,Combo=(int)e.Combo,CheckMissing=e.CheckMissing,Story=e.Story,AtDesk=e.AtDesk,Turn=e.Turn
     };
     private static CorrespondenceEvent LoadEvent(CorrespondenceEventSaveData e) => new CorrespondenceEvent
     {
@@ -314,7 +317,7 @@ public sealed partial class RelationshipRun
         CapacityDelta = e.CapacityDelta, LoadDelta = e.LoadDelta, BridgeDelta = e.BridgeDelta,
         SourceTrustDelta = e.SourceTrustDelta, RecipientTrustDelta = e.RecipientTrustDelta,
         Packet=e.Packet,Completed=e.Completed,Provisional=e.Provisional,Interrupted=e.Interrupted,PriorityMiss=e.PriorityMiss,Guarded=e.Guarded,Unbelieved=e.Unbelieved,QuestionedGuess=e.QuestionedGuess,CorrectedAssumption=e.CorrectedAssumption,
-        First=(DispatchFragment)e.First,Second=(DispatchFragment)e.Second,Tool=(DispatchTool)e.Tool,PublicBefore=e.PublicBefore,PublicAfter=e.PublicAfter,HearingRoom=e.HearingRoom,HeardCount=e.HeardCount,Combo=(DispatchCombo)e.Combo,CheckMissing=e.CheckMissing,Story=e.Story,AtDesk=e.AtDesk
+        First=(DispatchFragment)e.First,Second=(DispatchFragment)e.Second,Tool=(DispatchTool)e.Tool,PublicBefore=e.PublicBefore,PublicAfter=e.PublicAfter,HearingRoom=e.HearingRoom,HeardCount=e.HeardCount,Combo=(DispatchCombo)e.Combo,CheckMissing=e.CheckMissing,Story=e.Story,AtDesk=e.AtDesk,Turn=e.Turn
     };
 
     private sealed partial class Snapshot

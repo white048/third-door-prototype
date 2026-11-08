@@ -1,0 +1,167 @@
+{
+  "version": "11.0",
+  "date": "2026-11-07T17:06:30.2549185Z",
+  "engine": "2022.3.62f3",
+  "build": "Original Windows player resources with newly compiled project assembly",
+  "runtimeCompilation": "Passed",
+  "editorCodeCompilation": "Passed with pinned Unity references",
+  "freshUnityBuild": "Not completed; inherited Windows preview player used",
+  "assemblySHA256": "71FAA81B57F328E1CAE9FFB9907CA9EB7CD6D3CB75C7AC86C4A24C781544464E",
+  "nativePassed": 5904,
+  "nativeScenarioCount": 15,
+  "cases": [
+    {
+      "scenario": "v11-office-paper-art-cn",
+      "passed": 484,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-room-en",
+      "passed": 512,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-task-cn",
+      "passed": 495,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-correction-cn",
+      "passed": 512,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-turn-en",
+      "passed": 493,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-basic-en",
+      "passed": 482,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-mixed-cn",
+      "passed": 513,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-resume-en",
+      "passed": 147,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-room-aspect-cn",
+      "passed": 512,
+      "failed": 0,
+      "resolution": "1280x960",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-task-store-en",
+      "passed": 495,
+      "failed": 0,
+      "resolution": "1920x1080",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-paper-fallback-en",
+      "passed": 484,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": true
+    },
+    {
+      "scenario": "v10-office-room-cn",
+      "passed": 291,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v9-office-paper-en",
+      "passed": 255,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v8-dispatch-home-cn",
+      "passed": 138,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v4-save-resume-en",
+      "passed": 91,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    }
+  ],
+  "model": {
+    "passed": 555506,
+    "storyV11Passed": 42906,
+    "caseDeckV9AndV10Passed": 24198,
+    "dispatchV8Passed": 83869,
+    "legacyCompatibilityPassed": 404533,
+    "storyJourneys": 247,
+    "storyRandomJourneys": 240
+  },
+  "text": {
+    "checks": 101865,
+    "distinctReachableAfterwords": 6,
+    "bothLanguages": true,
+    "method": "Authored text compiled against real model routes; location/contact/guarantee checks are repeated across saves, not independent playtest observations"
+  },
+  "story": {
+    "namedCharacters": 2,
+    "sharedOpening": 1,
+    "secondSceneVariants": 5,
+    "thirdSceneVariants": 5,
+    "majorSharedAfterwords": 6,
+    "endingSlots": 7,
+    "cause": "Actual resolved actions; equipped preset names have no effect",
+    "locationPersistsAcrossSwaps": true,
+    "immutableRecordStamps": true,
+    "checkedOriginalHasMechanicalEffect": true,
+    "recipientPriorityChanges": true,
+    "finalHearingWindowChanges": true,
+    "saveVersion": 4,
+    "oldSaveRulesPreserved": true
+  },
+  "deck": {
+    "candidateCards": 9,
+    "equippedCards": 5,
+    "scenes": 3,
+    "usesPerScene": 1,
+    "maximumSwapsBetweenScenes": 1,
+    "randomDraw": false,
+    "newCurrencies": 0,
+    "newMetaSystems": 0
+  },
+  "visual": {
+    "newBitmapAssets": 0,
+    "existingImages": 4,
+    "changed": "Character names on doors; scene note on hand; actual place/contact/correction on workplan; longer dialogue and strip typography",
+    "referenceCollectionDistributed": false
+  },
+  "scope": "Eleven V11 native scenarios include paper, pacing, task, corrected guarantee, same-hand basic play, a custom mixed hand, a one-card change of approach that preserves the desk, real title Continue, 4:3, 1080p and missing art. Full story strips are scanned in both languages with virtualization active. Four selected older-rule regressions cover V10, V9, V8 and earlier save continuation. Model tests include complete authored journeys, preview side effects, frozen records, deep copies, corrupt-save rejection and deterministic random journeys. These are behavior checks, not player win rates, fun ratings or a proof of global balance. The V10 bounded deck study remains historical evidence and is not relabelled as a V11 study. No human blind test, clean-machine test or Steam submission."
+}

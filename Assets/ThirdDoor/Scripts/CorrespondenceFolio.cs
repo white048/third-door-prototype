@@ -19,6 +19,8 @@ public class CorrespondenceFolio : MonoBehaviour
     private MessagePayload proofPayload;
     private DispatchComposer composer;
     private bool packetProof;
+    private bool actionProof;
+    private MessageAction proofAction;
     private DispatchFragment packetFirst,packetSecond;
     private DispatchTool packetTool;
     public bool ProofOpen=>proof!=null&&proof.activeSelf;
@@ -63,9 +65,9 @@ public class CorrespondenceFolio : MonoBehaviour
         if(action==MessageAction.Deliver)
         {
             if(state.Run.DispatchRules)
-            {if(!ProofOpen&&state.Run.CanDraft(item.Id,NearbyVoice(player)))composer.Show(selectedSource);return;}
+            {if(!ProofOpen&&(state.Run.CanDraft(item.Id,NearbyVoice(player))||CanReadReceipt(state.Run,item,NearbyVoice(player))))composer.Show(selectedSource);return;}
             if(proof==null||ProofOpen||!state.Run.CanActOnMessage(item.Id,action,payload,NearbyVoice(player)))return;
-            packetProof=false;
+            packetProof=false;actionProof=false;
             proofRevision=state.Run.Revision;proofSource=selectedSource;proofPayload=payload;proofContext=NearbyVoice(player);
             proofOpenedFrame=Time.frameCount;proof.SetActive(true);RefreshProof();return;
         }
@@ -85,6 +87,7 @@ public class CorrespondenceFolio : MonoBehaviour
         if(action==MessageAction.Repair&&run.DispatchRules&&!run.HasUnrepairedDisclosure(item.Source))return MessageAction.Reconfirm;
         return action;
     }
+    private static bool CanReadReceipt(RelationshipRun run,MessageEnvelope item,int context)=>run.ResponsiveDeck&&item.PublicProgress==3&&!item.Assumed&&context==1-item.Source;
     public void ConfigureProof(GameObject panel,ExhibitionText route,ExhibitionText words,ExhibitionText permission,ExhibitionText delta,Button confirm,Button cancel,RawImage art)
     {
         proof=panel;proofRoute=route;proofWords=words;proofPermission=permission;proofDelta=delta;proofConfirm=confirm;proofCancel=cancel;proofArt=art;
@@ -96,7 +99,22 @@ public class CorrespondenceFolio : MonoBehaviour
         var run=GameStateManager.Instance.Run;var m=run.MessageFrom(source);
         if(ProofOpen||m==null||!run.CanSendPacket(m.Id,first,second,tool,NearbyVoice(player)))return;
         selectedSource=source;proofRevision=run.Revision;proofSource=source;proofPayload=payload;proofContext=NearbyVoice(player);
-        packetProof=true;packetFirst=first;packetSecond=second;packetTool=tool;proofOpenedFrame=Time.frameCount;proof.SetActive(true);RefreshProof();
+        packetProof=true;actionProof=false;packetFirst=first;packetSecond=second;packetTool=tool;proofOpenedFrame=Time.frameCount;proof.SetActive(true);RefreshProof();
+    }
+    public void OpenActionProof(int source,MessageAction action)
+    {
+        var run=GameStateManager.Instance.Run;var m=run.MessageFrom(source);
+        if(!run.ResponsiveDeck||ProofOpen||m==null||!NarrativeNotebook.Open||dialogue.IsDialogueOpen||ExhibitionHUD.Paused
+            ||(action!=MessageAction.Reconfirm&&action!=MessageAction.HandOffTask)||!run.CanActOnMessage(m.Id,action,MessagePayload.Request,NearbyVoice(player)))return;
+        selectedSource=source;payload=MessagePayload.Request;proofPayload=payload;proofSource=source;proofRevision=run.Revision;proofContext=NearbyVoice(player);
+        packetProof=false;actionProof=true;proofAction=action;proofOpenedFrame=Time.frameCount;proof.SetActive(true);RefreshProof();
+    }
+    public void BeginReply(int voice)
+    {
+        var run=GameStateManager.Instance.Run;
+        if(!run.ResponsiveDeck||!run.CanTalk(voice)||NearbyVoice(player)!=voice||ProofOpen||dialogue.IsDialogueOpen||ExhibitionHUD.Paused||!NarrativeNotebook.Open)return;
+        FindObjectOfType<NarrativeNotebook>().Close();
+        dialogue.ShowDialogue(voice==0?DialogueActor.RedDoor:DialogueActor.BlueDoor);
     }
     public void ConfirmProof()
     {
@@ -104,7 +122,13 @@ public class CorrespondenceFolio : MonoBehaviour
         var run=GameStateManager.Instance.Run;
         bool same=run.Revision==proofRevision&&selectedSource==proofSource&&payload==proofPayload&&NearbyVoice(player)==proofContext;
         CloseProof();if(!same)return;
-        if(packetProof)
+        if(actionProof)
+        {
+            var m=run.MessageFrom(proofSource);var result=m==null?null:run.ActOnMessage(m.Id,proofAction,MessagePayload.Request,proofContext);
+            if(result==null)return;
+            feedback=result;GameStateManager.Instance.RefreshAfterCorrespondence();AudioManager.Instance?.Play(GameSound.ChoiceClick,.3f);Refresh();composer.Resolved(result);
+        }
+        else if(packetProof)
         {
             var m=run.MessageFrom(proofSource);var result=m==null?null:run.SendPacket(m.Id,packetFirst,packetSecond,packetTool,proofContext);
             if(result==null)return;
@@ -116,9 +140,10 @@ public class CorrespondenceFolio : MonoBehaviour
     {
         if(!ProofOpen)return;
         var run=GameStateManager.Instance.Run;var item=run.MessageFrom(selectedSource);
-        var preview=item==null?null:packetProof?run.PreviewPacket(item.Id,packetFirst,packetSecond,packetTool,NearbyVoice(player)):run.PreviewMessage(item.Id,MessageAction.Deliver,payload,NearbyVoice(player));
+        var preview=item==null?null:actionProof?run.PreviewMessage(item.Id,proofAction,MessagePayload.Request,NearbyVoice(player)):packetProof?run.PreviewPacket(item.Id,packetFirst,packetSecond,packetTool,NearbyVoice(player)):run.PreviewMessage(item.Id,MessageAction.Deliver,payload,NearbyVoice(player));
         if(preview==null||run.Revision!=proofRevision||selectedSource!=proofSource||payload!=proofPayload||NearbyVoice(player)!=proofContext){CloseProof();return;}
-        bool privateWords=packetProof?(packetFirst==DispatchFragment.Need||packetSecond==DispatchFragment.Need):payload==MessagePayload.Need;bool breach=privateWords&&item.Permission!=MessagePermission.Granted;
+        proofWords.fontSize=run.ResponsiveDeck?28:31;proofWords.rectTransform.sizeDelta=new Vector2(1000,run.ResponsiveDeck?265:255);
+        bool privateWords=!actionProof&&(packetProof?(packetFirst==DispatchFragment.Need||packetSecond==DispatchFragment.Need):payload==MessagePayload.Need);bool breach=privateWords&&item.Permission!=MessagePermission.Granted;
         proofRoute.text=CorrespondenceText.Source(item.Source)+" → "+CorrespondenceText.Source(1-item.Source)+NarrativeText.L(" / 传话校样"," / DELIVERY PROOF");
         proofWords.text=NarrativeText.L("你将转告：\n\n","YOU WILL SAY:\n\n")+(packetProof?DispatchText.Packet(run.Case,item.Source,packetFirst,packetSecond,packetTool,run.Phase,preview.ConsentRenewed):privateWords?CorrespondenceText.Need(item):CorrespondenceText.Request(item));
         proofPermission.text=breach?CorrespondenceText.Permission(item)+"\n"+NarrativeText.L("对方没有同意转述这句话。先前若答应过直接谈，说出去后也会撤回同意。","The speaker hasn't agreed to sharing this. Any earlier agreement to talk will be withdrawn."):privateWords?CorrespondenceText.Permission(item):NarrativeText.L("这句是请你转告的原话。\n私下听到的内容不会一并带出。","This is the request you were asked to carry.\nThe private part stays out.");
@@ -126,6 +151,12 @@ public class CorrespondenceFolio : MonoBehaviour
         if(packetProof&&packetTool==DispatchTool.Handoff&&preview.ConsentRenewed)proofPermission.text=NarrativeText.L("交回任务时，再问收信人自己的那一项。\n另一人的安排仍须另外询问本人。","While handing back the task, ask the recipient about their own part again.\nAsk the other person separately about theirs.");
         if(packetProof&&(packetFirst==DispatchFragment.Guess||packetSecond==DispatchFragment.Guess))proofPermission.text=(privateWords?proofPermission.text+"\n":"")+NarrativeText.L("这句保证是你补的，没有向本人核对。","You added this promise. The speaker hasn't confirmed it.");
         proofDelta.text=packetProof?DispatchText.ToolDetail(packetTool):CorrespondenceText.Delta(preview);
+        if(actionProof)
+        {
+            proofRoute.text=NarrativeText.Speaker(proofContext)+NarrativeText.L(" / 当面说清"," / ASK IN PERSON");
+            proofWords.text=NarrativeText.L("你将当面说：\n\n","YOU WILL SAY IN PERSON:\n\n")+ReplyTurnText.ActionWords(proofAction);
+            proofPermission.text=proofAction==MessageAction.Reconfirm?NarrativeText.L("这一问只确认眼前这人自己的安排。","This asks the person in front of you about their own part."):NarrativeText.L("基础交接花 1 余力，归还已经送齐的这件任务。","Basic handoff costs 1 BREATH and returns this delivered task.");
+        }
         proofConfirm.GetComponentInChildren<ExhibitionText>().text=breach?NarrativeText.L("仍要转告私下内容","SHARE THE PRIVATE WORDS ANYWAY"):NarrativeText.L("说出这句话","SAY THESE WORDS");
         proofCancel.GetComponentInChildren<ExhibitionText>().text=NarrativeText.L("返回改选 / ESC","CHANGE SELECTION / ESC");
         var texture=IllustrationLibrary.Load("ObjectCutouts-v7");proofArt.texture=texture;proofArt.gameObject.SetActive(texture!=null);
@@ -165,9 +196,10 @@ public class CorrespondenceFolio : MonoBehaviour
         {
             var action=item==null?(MessageAction)i:MappedAction((MessageAction)i,run,item);
             bool compose=run.DispatchRules&&action==MessageAction.Deliver;
-            actions[i].interactable=item!=null&&!dialogue.IsDialogueOpen&&(compose?run.CanDraft(item.Id,context):run.CanActOnMessage(item.Id,action,payload,context));
+            actions[i].interactable=item!=null&&!dialogue.IsDialogueOpen&&(compose?(run.CanDraft(item.Id,context)||CanReadReceipt(run,item,context)):run.CanActOnMessage(item.Id,action,payload,context));
             string label=i==0?NarrativeText.L("交给 ","DELIVER TO ")+(item==null?"…":CorrespondenceText.Source(1-item.Source)):CorrespondenceText.ActionName(action);
             if(compose)label=NarrativeText.L("拆开组句 → ","COMPOSE FOR → ")+(item==null?"…":CorrespondenceText.Source(1-item.Source));
+            if(compose&&item!=null&&CanReadReceipt(run,item,context))label=NarrativeText.L("看收件的这一面 → ","READ THE RECEIVED SIDE → ")+CorrespondenceText.Source(1-item.Source);
             if(i==2&&item!=null&&!item.Promised)label=NarrativeText.L("保密，不转告","KEEP THIS PRIVATE");
             var actionPreview=item==null?null:run.PreviewMessage(item.Id,action,payload,context);
             if(actionPreview!=null)label+="\n<size=14>"+CompactDelta(actionPreview)+"</size>";

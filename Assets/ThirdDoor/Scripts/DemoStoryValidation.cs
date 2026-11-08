@@ -5,13 +5,13 @@ public partial class DemoValidation
 {
     private DispatchFragment StoryFirst(int source)=>state.Run.PriorityAt(1-source);
     private DispatchFragment StoryOther(DispatchFragment f)=>f==DispatchFragment.Fact?DispatchFragment.Request:DispatchFragment.Fact;
-    private IEnumerator StoryDeliver(int source,DispatchTool tool,string label)
+    private IEnumerator StoryDeliver(int source,DispatchTool tool,string label,bool stayOpen=false)
     {
         yield return DeckOpen(source);var f=StoryFirst(source);
         yield return ComposePacket(f,StoryOther(f),tool,label);
         if(!state.Run.PublicPlanVerified(source))yield return ComposePacket(StoryOther(f),DispatchFragment.None,DispatchTool.None,label+"-follow");
         Check(state.Run.PublicPlanVerified(source),"the current character hears both actual public items");
-        FindObjectOfType<NarrativeNotebook>().Close();yield return null;
+        if(!stayOpen)FindObjectOfType<NarrativeNotebook>().Close();yield return null;
     }
     private IEnumerator StoryBoard(int phase)
     {

@@ -36,11 +36,13 @@ public static class StoryCaseText
             case StoryBeat.DirectInvite:return L("这通电话由她来打","Her call to make");
             case StoryBeat.CorrectionCall:return L("这次当面核对","Checking it in person");
             case StoryBeat.LastMinute:return L("电梯来之前","Before the lift arrives");
-            default:return L("两张最终版","Two final copies");
+            case StoryBeat.CarbonCopies:return L("两张最终版","Two final copies");
+            default:return L("下一张还没送到","The next page hasn't arrived");
         }
     }
-    public static string Incoming(int stamp,int voice,bool desk)
+    public static string Incoming(int stamp,int voice,bool desk,int turn=0)
     {
+        if(turn>1)return ReplyTurnText.Incoming(stamp,voice,desk,turn);
         var beat=(StoryBeat)stamp;
         if(beat==StoryBeat.FirstPlan)return voice==0
             ?L("“周五三点送印，草稿要在那之前到。白天评审，让何川报个时间。\n咖啡我还能热，送印的人可不等我。”","The printer collects at three on Friday. I need the draft before then. Ask Chuan for a daytime review.\nI can reheat the coffee. I can't reheat the pickup slot.")
@@ -74,8 +76,9 @@ public static class StoryCaseText
         if(desk)return L("“椅子还摆着，打印稿带过来就行。我把这会儿空出来了。\n两项都说吧。一点上传，两点半在这儿看稿。”","The chairs are still here. Bring the printout. I've kept this minute clear.\nTell me both items: upload at one, review here at 2:30.");
         return L("“笔还没收。先说能不能到，后面变更让方岚直接发。\n我一点上传，两点半能到。”","I've still got my pen. Start with whether they can make it. Fang can send later changes directly.\nI upload at one and can attend at 2:30.");
     }
-    public static string Fragment(int stamp,bool desk,int source,DispatchFragment part,DispatchTool tool)
+    public static string Fragment(int stamp,bool desk,int source,DispatchFragment part,DispatchTool tool,int turn=0)
     {
+        if(turn>0)return ReplyTurnText.Fragment(stamp,desk,source,part,tool,turn);
         var beat=(StoryBeat)stamp;if(part==DispatchFragment.None)return "";
         if(part==DispatchFragment.Need)return L("私下原因没有写进这份安排。","Private reasons aren't on this plan.");
         if(part==DispatchFragment.Guess)return tool==DispatchTool.Reframe?L("这句还没核对：能否先按这份安排试一次？","This isn't confirmed: could we try this arrangement once?"):source==0?L("方岚保证，这次以后不再更改任何安排。","Fang guarantees there will be no more changes after this."):L("何川保证，以后的变动都会配合。","Chuan guarantees he'll fit every later change.");
@@ -89,7 +92,7 @@ public static class StoryCaseText
         }
         return fact?(source==0?(desk?L("两点半工位评审的椅子和打印稿已备好。","The chairs and printout are ready for the 2:30 desk review."):L("B 会议室已预留到两点半。","Room B is reserved for 2:30.")):L("何川一点上传，两点半能参加。","Chuan uploads at one and can attend at 2:30.")):(source==0?L("方岚发正式邀请，何川负责上传草稿。","Fang sends the invitation; Chuan uploads the draft."):L("后续变更请方岚直接发，何川自己回信确认。","Fang sends later changes directly; Chuan replies for himself."));
     }
-    public static string Packet(int stamp,bool desk,int source,DispatchFragment first,DispatchFragment second,DispatchTool tool,bool question)
+    public static string Packet(int stamp,bool desk,int source,DispatchFragment first,DispatchFragment second,DispatchTool tool,bool question,int turn=0)
     {
         if(first==DispatchFragment.None)
         {
@@ -99,7 +102,8 @@ public static class StoryCaseText
             return L("这趟你最急着听哪一项？我先说那句。","Which item do you need first this trip? I'll start there.");
         }
         string prefix=tool==DispatchTool.TakeOver?L("我先把这两项整理进清单：\n","I'll put these items on a list:\n"):tool==DispatchTool.Quote?L("按记录里的原话：\n","As recorded:\n"):tool==DispatchTool.Pause?L("等一下，我分开说：\n","Give me a moment. I'll separate the pieces:\n"):tool==DispatchTool.Receipt?L("接着刚才的实际回执：\n","Following that actual receipt:\n"):tool==DispatchTool.Boundary?L("这趟先带这几句：\n","These are the words I'm carrying this trip:\n"):"";
-        return prefix+Fragment(stamp,desk,source,first,tool)+(second==DispatchFragment.None?"":"\n"+Fragment(stamp,desk,source,second,tool));
+        if(turn==4)prefix=tool==DispatchTool.Quote?L("按纸背写下的原话：\n","As written on the back:\n"):tool==DispatchTool.Receipt?L("接着回执，纸背的答复是：\n","Reply on the back, with the receipt:\n"):tool==DispatchTool.TakeOver?L("我把纸背的答复列成清单：\n","I'll list the reply written on the back:\n"):L("纸背的答复：\n","The reply on the back:\n");
+        return prefix+Fragment(stamp,desk,source,first,tool,turn)+(second==DispatchFragment.None?"":"\n"+Fragment(stamp,desk,source,second,tool,turn));
     }
     public static string Actor(RelationshipRun r,int source)
     {
@@ -110,8 +114,9 @@ public static class StoryCaseText
         if(r.Phase==2)return r.HearingRoom(target,r.MessageFrom(source))==2?(target==0?L("方岚放下电话：“先报他能不能到，两项我都听。”","Fang puts down the phone: Whether he can attend first. I'll hear both items."):L("何川把笔搁在旁边：“先报安排，这会儿两项都说。”","Chuan sets his pen aside: Start with the arrangement. I've time for both.")):target==0?L("“先报他能不能到，安排等下一句。”","Whether he can attend first. The arrangement can follow."):r.PriorityAt(target)==DispatchFragment.Fact?L("“先报最后定的地点，再谈下一步。”","Give me the final place first, then the next step."):L("“电梯快到，先报安排，只能先听一件。”","The lift's nearly here. Start with the arrangement. One thing first.");
         return target==0?L("方岚：“先报能不能交。你说，我找找那支红笔。”","Fang: Start with whether it can be delivered. I'll find my red pen."):L("何川没抬笔：“先说评审怎么排，我听着。”","Chuan keeps writing: Start with the review arrangement. I'm listening.");
     }
-    public static string Choice(int phase,int voice,int option)
+    public static string Choice(int phase,int voice,int option,int turn=0)
     {
+        if(turn>0)return ReplyTurnText.Choice(phase,voice,option,turn);
         if(phase==1&&option==0)return voice==0?L("新版我替你盯着，后面有改动也先找我。","I'll watch the new edition for you. Send later changes to me too."):L("后面改稿也先由我接，再带给方岚。","Send the later edits to me first. I'll carry them to Fang.");
         if(phase==1&&voice==0&&option==2)return L("后面他再改，我替你盯着。","I'll watch for any further changes on his side.");
         if(phase==2)return voice==0?(option==0?L("最后这份也先记在我名下。","Put this last copy under my name too."):option==1?L("邀请由你发，确认一下你自己的那一项。","You'll send the invite. Will you confirm your part?"):L("我先停在这儿，你们接着办。","I'll stop here. You can carry on.")):(option==0?L("后面的变动也先由我接。","I'll take the later changes too."):option==1?L("你再讲个原因，我去替你解释。","Give me another reason; I'll explain it for you."):L("上传和出席这两项，你自己确认。","Will you confirm the upload and attendance yourself?"));
@@ -120,6 +125,7 @@ public static class StoryCaseText
     public static string Feedback(ConversationRecord e)
     {
         if(e.TooExhaustedToListen)return Person(e.Voice)+L("把纸放在桌角：“先坐一会儿，这页我留着。”"," leaves the page at the corner of the desk: Sit down first. I'll keep it here.");
+        if(e.Turn==4&&e.Option==0&&e.Phase<2)return e.Phase==0?Person(e.Voice)+L("把写好的纸翻过来：“就带背面这两项。”"," turns the written page over: Carry the two items on the back."):Person(e.Voice)+L("在回信旁留了你的名字：“那下次也先给你。”"," leaves your name beside the reply: I'll send the next one to you first, then.");
         if(e.Phase==1&&e.Voice==0&&e.Option==2)return L("“那你多盯一眼。”方岚把铅笔递到你手边。","Keep an eye on it, then. Fang moves the pencil towards your hand.");
         if(e.Phase==2&&(e.Voice==0?e.Option==1:e.Option==2))return e.VoiceConsentsAfter?(e.Voice==0?L("“好，邀请我发。你不用再替我补一行。”","All right. I send the invite. You needn't add a line for me."):L("“一点上传，两点半到。我这格可以。”","Upload at one, there at 2:30. My box is fine.")):L("“另一边的话还没到。这一格先别替我勾。”","The other side's words haven't arrived. Leave my box unticked for now.");
         if(e.Voice==1&&e.Option==1)return L("何川抬了一下笔：“我报的是能参加的时间。你带那句就行。”","Chuan lifts his pen: I've given you a time I can attend. Carry that.");
@@ -158,6 +164,7 @@ public static class StoryCaseText
     }
     public static string Ending(RelationshipRun r)
     {
+        if(r.ResponsiveDeck&&r.Ending==RelationshipEnding.SharedTable&&r.WrittenReplies>=2)return ReplyTurnText.Ending(r);
         if(r.Ending==RelationshipEnding.SharedTable)
         {
             if(r.CurrentStory==StoryBeat.DirectInvite)return r.StoryAtDesk?L("方岚自己打来电话，何川回了上传链接，把第二把椅子往外让了让。\n工位评审仍是两点半，回信这次没有再绕到你这里。","Fang makes the call herself. Chuan replies with the upload link and pulls out the second chair.\nThe desk review stays at 2:30. This reply doesn't come through you."):L("方岚拨通了电话，何川把上传链接回给她。前台的联系人表换了名字。\n你把那只夹子放回桌边，这次没有下一页等着你填。","Fang makes the call. Chuan replies with the upload link. Reception gets a new contact name.\nYou put the clip back on the desk. No next page waits for you to fill it in.");

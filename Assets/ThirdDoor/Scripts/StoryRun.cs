@@ -9,7 +9,7 @@ public enum StoryBeat
 
 public sealed partial class RelationshipRun
 {
-    public bool StoryDeck=>DeckRules&&caseDeck.Edition==2;
+    public bool StoryDeck=>DeckRules&&caseDeck.Edition>=2;
     public StoryBeat CurrentStory=>StoryAt(Phase);
     public StoryBeat StoryAt(int phase)=>StoryDeck&&phase>=0&&phase<3?(StoryBeat)caseDeck.StoryEvents[phase]:StoryBeat.None;
     public bool StoryAtDesk=>StoryAt(1)==StoryBeat.DeskReview;
@@ -32,7 +32,8 @@ public sealed partial class RelationshipRun
     private void ObserveStoryMessage(MessageEnvelope m)
     {
         if(!StoryDeck)return;
-        m.Story=(int)CurrentStory;m.AtDesk=StoryAtDesk;
+        m.Story=(int)CurrentStory;m.AtDesk=StoryAtDesk;m.Turn=(int)ReplyAt(m.Source);
+        if(m.Turn==(int)ReplyTurn.Complete)m.SourceChecked=true;
         // Fang hands over the dated original herself; no card is allowed to invent a checked source.
         if(CurrentStory==StoryBeat.DatedNotice&&m.Source==0)m.SourceChecked=true;
     }
@@ -50,12 +51,12 @@ public sealed partial class RelationshipRun
     }
     private static bool ValidStoryStamp(int stamp,bool desk,int phase,RelationshipSaveData d)
     {
-        if(!d.CaseDeckRules||d.Deck==null||d.Deck.Edition!=2)return stamp==0&&!desk;
+        if(!d.CaseDeckRules||d.Deck==null||d.Deck.Edition<2)return stamp==0&&!desk;
         return stamp==d.Deck.StoryEvents[phase]&&desk==(phase>0&&d.Deck.StoryEvents[1]==(int)StoryBeat.DeskReview);
     }
     private static bool ValidStorySave(RelationshipSaveData d)
     {
-        if(d.CaseDeckRules&&d.Deck.Edition==2)
+        if(d.CaseDeckRules&&d.Deck.Edition>=2)
         {
             var beats=d.Deck.StoryEvents;if(d.Version<4||beats==null||beats.Length!=3||beats[0]!=(int)StoryBeat.FirstPlan)return false;
             for(int phase=1;phase<3;phase++)
@@ -67,6 +68,6 @@ public sealed partial class RelationshipRun
         foreach(var record in d.History)if(!ValidStoryStamp(record.Story,record.AtDesk,record.Phase,d))return false;
         foreach(var message in d.Messages)if(!ValidStoryStamp(message.Story,message.AtDesk,message.Phase,d))return false;
         foreach(var receipt in d.Correspondence)if(!ValidStoryStamp(receipt.Story,receipt.AtDesk,receipt.Phase,d))return false;
-        return true;
+        return ValidReplySave(d);
     }
 }
