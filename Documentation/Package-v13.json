@@ -1,0 +1,23 @@
+{
+  "version": "13.0",
+  "sourceBaseCommit": "bbdc11cfb566bd96501984ca8205b77897a3ed1c",
+  "sourceBranch": "codex/lived-office-v13",
+  "archive": "TheThirdDoor_Constructivist_v13_Preview.zip",
+  "sha256": "4B2334C25D91DE9264F28C443299A84AEFA7DD296035056B79A9E22916EDF278",
+  "assemblySHA256": "CB106325D3CEDE15145BC66BACB217F8DE690238D533E0D43D4563B5D6DCFAD3",
+  "bytes": 49891469,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 15,
+  "nativePassed": 7076,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v13-office-room-en",
+    "passed": 668,
+    "assemblySHA256": "CB106325D3CEDE15145BC66BACB217F8DE690238D533E0D43D4563B5D6DCFAD3",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v13-4B2334C2",
+    "cleanMachine": false
+  },
+  "previousV12ArchivePreserved": true
+}

@@ -9,6 +9,7 @@ public partial class SceneBootstrapper
     private Material printPaper;
     private readonly TextMesh[] caseDoorFaces=new TextMesh[2];
     private readonly TextMesh[] caseDoorHeadings=new TextMesh[2];
+    private TextMesh caseExitLegend;
 
     private void BuildConstructivistArchitecture(Transform root)
     {
@@ -101,7 +102,7 @@ public partial class SceneBootstrapper
         blueDoorController=second.GetComponent<SymbolicDoorController>();
         sideDoorRenderers=new[]{first.GetComponentInChildren<Renderer>(),second.GetComponentInChildren<Renderer>()};
         ExhibitionDoor("03", "THE WAY OUT",new Vector3(0,0,12.3f),Quaternion.identity,blackDoorMat,DialogueActor.ExitDoor,doors);
-        WorldPrint("YOU MAY CARE.\nYOU MAY LEAVE.",new Vector3(0,1.9f,16.5f),.34f,ExhibitionDesign.Ink,doors);
+        caseExitLegend=WorldPrint("YOU MAY CARE.\nYOU MAY LEAVE.",new Vector3(0,1.9f,16.5f),.34f,ExhibitionDesign.Ink,doors).GetComponent<TextMesh>();
     }
 
     private GameObject ExhibitionDoor(string number,string caption,Vector3 at,Quaternion rotation,Material material,DialogueActor actor,Transform parent)

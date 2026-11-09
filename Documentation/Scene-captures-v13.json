@@ -1,0 +1,75 @@
+{
+  "version": "13.0",
+  "dateUTC": "2026-11-09T20:58:16.981224+00:00",
+  "assemblySHA256": "CB106325D3CEDE15145BC66BACB217F8DE690238D533E0D43D4563B5D6DCFAD3",
+  "status": "Passed",
+  "method": "Decode actual PNG files, require current assembly timestamps and expected dimensions; reject near-black or flat frames. Selected captures also inspected visually. This is not an art-quality or gameplay rating.",
+  "captures": [
+    {
+      "view": "room",
+      "capture": "Builds/Constructivist-v13/QA/v13-office-tour-cn/62-room--1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 70.111,
+      "nearBlackFraction": 0.00096,
+      "sha256": "061A0A8A66F173BA80E4CD5B28515370C61B1F4E7CAD3589DF621369D54C05F4"
+    },
+    {
+      "view": "dated_original",
+      "capture": "Builds/Constructivist-v13/QA/v13-office-paper-cn/60-desk-0-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 65.957,
+      "nearBlackFraction": 0.0,
+      "sha256": "4095D7F51C8D0330675D76132E1D7451F64859039B2CB07B5FCFA528FA4BB16D"
+    },
+    {
+      "view": "cleared_work_bay",
+      "capture": "Builds/Constructivist-v13/QA/v13-office-room-en/60-desk-1-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 73.681,
+      "nearBlackFraction": 0.01735,
+      "sha256": "79400DA4686BF2C038BF9E989B8B73E41B19B3F2D7378B5966018DFE2CDD2349"
+    },
+    {
+      "view": "partial_desk_inventory",
+      "capture": "Builds/Constructivist-v13/QA/v13-office-partial-en/61-desk-read-1-partial-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 78.883,
+      "nearBlackFraction": 0.00717,
+      "sha256": "DC6C5238AA3442335213C905F5D53B5A5FF059584DB61435C933C1B0B4507A13"
+    },
+    {
+      "view": "direct_call",
+      "capture": "Builds/Constructivist-v13/QA/v13-office-task-cn/60-desk-0-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 65.767,
+      "nearBlackFraction": 0.0,
+      "sha256": "6B329DDA401B1A9763251B3324DFDF5FF2DD5A75B0509DCEF2994D58D1ED8721"
+    },
+    {
+      "view": "desk_ending",
+      "capture": "Builds/Constructivist-v13/QA/v13-office-room-en/51-reply-ending.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 85.879,
+      "nearBlackFraction": 0.09312,
+      "sha256": "431CD4207A0126AF63CFCDA6B85BDABE5EA29C7C40213C34161109C91DB824EE"
+    }
+  ]
+}

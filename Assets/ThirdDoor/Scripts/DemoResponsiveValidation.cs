@@ -58,6 +58,7 @@ public partial class DemoValidation
             if(pencil&&phase==0)
             {
                 yield return ComposePacket(DispatchFragment.Guess,DispatchFragment.None,DispatchTool.TakeOver,"48-pencil");
+                if(scenario.StartsWith("v13-"))yield return InspectDeliveredDesk(lead,"pencil");
                 yield return ResponsiveAnswer(reply,0,ReplyTurn.Pencilled,true);yield return DeckOpen(lead);
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.Quote,"48-pencil-corrected");
                 yield return ResponsiveHandoff(lead,false);
@@ -71,6 +72,7 @@ public partial class DemoValidation
             {
                 if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-source");
                 yield return ComposePacket(first,DispatchFragment.None,DispatchTool.Pause,"44-first-item");
+                if(scenario.StartsWith("v13-"))yield return InspectDeliveredDesk(lead,"partial-"+phase);
                 if(partial)
                 {
                     yield return ResponsiveAnswer(reply,0,first==DispatchFragment.Fact?ReplyTurn.Fact:ReplyTurn.Proposal,true);
@@ -83,6 +85,7 @@ public partial class DemoValidation
             else
             {
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.TakeOver,"44-list");
+                if(scenario.StartsWith("v13-"))yield return InspectDeliveredDesk(lead,"assigned-"+phase);
                 yield return ResponsiveHandoff(lead,!scenario.Contains("uncarded"));
                 if(phase==2)Check(!(reply==0?r.RedConsents:r.BlueConsents),"returning a task before the person speaks cannot invent their consent");
             }
@@ -104,6 +107,7 @@ public partial class DemoValidation
             }
             FindObjectOfType<NarrativeNotebook>().Close();yield return null;
             Check(r.BothPlansVerified&&!r.CurrentTasks,"responsive scene still requires both real messages and returned tasks");
+            if(scenario.StartsWith("v13-"))yield return ProbeOfficeScene(phase);
             yield return StoryBoard(phase);if(phase<2)yield return DeckNext(phase);
         }
         Check(r.RedConsents&&r.BlueConsents,"both people actually answer for their own part");
@@ -112,6 +116,7 @@ public partial class DemoValidation
         yield return DeckApproach(2);exit.Interact(player);yield return null;Click("Option 2");yield return new WaitForSecondsRealtime(3.1f);
         Check(r.Ending==RelationshipEnding.SharedTable&&ui.EndingVisible,"responsive three-scene route reaches an authored ending");
         Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
+        if(scenario.StartsWith("v13-"))yield return ProbeOfficeScene(3);
         yield return Shot("51-reply-ending");CheckTextLayout("reply ending");LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated reply ending");LocalizationManager.ToggleLanguage();yield return null;
         yield return ProbeRibbon("52-replies");var restart=new GameObject("Responsive restart probe").AddComponent<DemoRestartValidation>();restart.Configure(output,checks);
     }

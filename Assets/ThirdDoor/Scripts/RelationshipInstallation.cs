@@ -26,11 +26,11 @@ public class RelationshipInstallation : MonoBehaviour
         CaseId activeCase=CaseInfo.Active;
         if(revision!=run.Revision||shownCase!=activeCase||observed!=run)
         {
-            revision=run.Revision;shownCase=activeCase;observed=run;table.SetActive(run.Ending==RelationshipEnding.SharedTable);
+            revision=run.Revision;shownCase=activeCase;observed=run;table.SetActive(run.Ending==RelationshipEnding.SharedTable&&!(run.StoryDeck&&run.StoryAtDesk));
             bool office=activeCase==CaseId.Office;
             act.text=run.Ended?"POSITION 0"+(int)run.Ending+" / 07":(office?new[]{"I / WHAT IS PUBLIC","II / TERMS OF THE TASK","III / A LIMITED AGREEMENT"}:new[]{"I / BORROWED VOICES","II / WORDS IN TRANSIT","III / WHO SPEAKS NEXT"})[run.Phase];
             if(tableLabel!=null)tableLabel.text=office?"REASON LEFT BLANK":"SPEAK / LISTEN";
-            for(int i=0;i<slips.Length;i++)slips[i].gameObject.SetActive((!run.Ended||!RelationshipRun.OpensExit(run.Ending))&&i<run.Load);
+            for(int i=0;i<slips.Length;i++)slips[i].gameObject.SetActive(!run.StoryDeck&&(!run.Ended||!RelationshipRun.OpensExit(run.Ending))&&i<run.Load);
         }
         float pressure=(run.Ending==RelationshipEnding.Loop||run.Ending==RelationshipEnding.Alliance)?1.7f:run.Load*.12f;
         canopy.position=Vector3.Lerp(canopy.position,new Vector3(0,7.7f-pressure,8),Time.deltaTime*.7f);

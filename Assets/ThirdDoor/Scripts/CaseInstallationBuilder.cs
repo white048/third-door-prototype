@@ -11,6 +11,7 @@ public partial class SceneBootstrapper
         var board=new GameObject("Office / Public workplan").transform;
         board.SetParent(installation,false);
         board.SetPositionAndRotation(new Vector3(-9.4f,0,1.6f),Quaternion.Euler(0,-48,0));
+        board.localScale=Vector3.one*.85f;
         var reader=new GameObject("Workplan / Read target");reader.transform.SetParent(board,false);
         var readingTarget=reader.AddComponent<BoxCollider>();readingTarget.center=new Vector3(0,2.5f,-.05f);readingTarget.size=new Vector3(4.46f,4.76f,.12f);readingTarget.isTrigger=true;reader.AddComponent<WorkplanStation>();
         CaseBox("Workplan / carbon backing",board,new Vector3(0,2.5f,.025f),new Vector3(4.56f,4.86f,.08f),printInk);

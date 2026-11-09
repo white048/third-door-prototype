@@ -29,7 +29,7 @@ public sealed class CaseInstallation : MonoBehaviour
         selected=active;observed=run;revision=nextRevision;
         bool office=active==CaseId.Office;
         workplan.SetActive(office);
-        agreement.SetActive(office&&run!=null&&run.Case==CaseId.Office&&run.Ending==RelationshipEnding.SharedTable);
+        agreement.SetActive(office&&run!=null&&run.Case==CaseId.Office&&run.Ending==RelationshipEnding.SharedTable&&!(run.StoryDeck&&run.StoryAtDesk));
         bool story=office&&run!=null&&run.StoryDeck;
         string[] names=story?new[]{"FANG LAN","HE CHUAN"}:office?new[]{"THE MANAGER","THE COLLEAGUE"}:new[]{"THE WEIGHT","THE DISTANCE"};
         for(int i=0;i<2;i++)

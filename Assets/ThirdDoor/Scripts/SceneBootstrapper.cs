@@ -125,6 +125,7 @@ public partial class SceneBootstrapper : MonoBehaviour
         BuildConstructivistDoors(root.transform);
         BuildNarrativeInstallation(root.transform);
         BuildCaseInstallation(root.transform);
+        BuildOfficeScenography(root.transform);
         BuildIllustrationInstallation(root.transform);
         BuildPostProcessing(root.transform);
         WireLockedFeedback();

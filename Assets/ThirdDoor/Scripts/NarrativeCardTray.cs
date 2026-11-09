@@ -8,7 +8,7 @@ public class NarrativeCardTray : MonoBehaviour
     private Button[] cards;
     private Button none;
     private int revision=-1;
-    private bool lastChoosing,lastFinal,lastReflection,lastArtwork;
+    private bool lastChoosing,lastFinal,lastReflection,lastArtwork,lastOpen,lastDesk;
     private Language language;
     public void Configure(DialogueUI ui,ExhibitionText h,ExhibitionText n,ExhibitionText d,Button[] buttons,Button noCard)
     {
@@ -38,11 +38,12 @@ public class NarrativeCardTray : MonoBehaviour
                 if(run.CanEquip(candidate,dialogue.Voice)){Select(candidate);break;}
             }
         }
-        if(revision!=state.Run.Revision||lastChoosing!=dialogue.IsChoosing||lastFinal!=dialogue.IsFinalDecision||lastReflection!=dialogue.IsReflection||lastArtwork!=(dialogue.ReflectionArtwork!=null)||language!=LocalizationManager.Current)Refresh();
+        if(revision!=state.Run.Revision||lastChoosing!=dialogue.IsChoosing||lastFinal!=dialogue.IsFinalDecision||lastReflection!=dialogue.IsReflection||lastArtwork!=(dialogue.ReflectionArtwork!=null)||lastOpen!=dialogue.IsDialogueOpen||lastDesk!=dialogue.IsDeskReading||language!=LocalizationManager.Current)Refresh();
     }
     private void Refresh()
     {
         lastArtwork=dialogue.ReflectionArtwork!=null;
+        lastOpen=dialogue.IsDialogueOpen;lastDesk=dialogue.IsDeskReading;
         heading.gameObject.SetActive(!lastArtwork);nameText.gameObject.SetActive(!lastArtwork);detail.gameObject.SetActive(!lastArtwork);
         var run=GameStateManager.Instance.Run;revision=run.Revision;lastChoosing=dialogue.IsChoosing;lastFinal=dialogue.IsFinalDecision;lastReflection=dialogue.IsReflection;
         language=LocalizationManager.Current;
@@ -67,9 +68,13 @@ public class NarrativeCardTray : MonoBehaviour
         }
         none.gameObject.SetActive(!run.DeckRules&&!final&&!reflection);none.interactable=dialogue.IsChoosing;
         none.GetComponentInChildren<ExhibitionText>().text=NarrativeText.L("不出牌 / Q 循环切换","NO CARD / Q TO CYCLE");
-        if(run.DeckRules&&!lastArtwork)
+        if(run.DeckRules&&!lastArtwork&&!reflection)
         {
             heading.text=NarrativeText.L("本局五张手牌","YOUR FIVE CARDS");nameText.text=CaseDeckText.Phase(run.Phase);nameText.fontSize=25;detail.text=CaseDeckText.Hand(run);
+        }
+        if(dialogue.IsDeskReading)
+        {
+            heading.text=NarrativeText.L("桌面记录 / 可随时回看","DESK RECORD / READ ANY TIME");nameText.text=NarrativeText.L("留下的纸","PAPERS LEFT HERE");detail.text=dialogue.DeskReadingNotes;
         }
     }
 }

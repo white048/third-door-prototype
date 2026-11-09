@@ -11,6 +11,7 @@ public class PlayerController : MonoBehaviour
     private float cameraPitch;
     private float verticalVelocity;
     private bool controlsEnabled = true;
+    private int lookResumeFrame;
     private Vector3 planarVelocity;
     public float Sensitivity
     {
@@ -75,6 +76,9 @@ public class PlayerController : MonoBehaviour
 
         if (enabled)
         {
+            // A scripted view can change while input is disabled. Resume from that
+            // actual pitch rather than snapping back to the last mouse position.
+            if(playerCamera!=null)cameraPitch=Mathf.Clamp(Mathf.DeltaAngle(0,playerCamera.transform.localEulerAngles.x),-78f,78f);
             LockCursor();
         }
         else
@@ -86,7 +90,7 @@ public class PlayerController : MonoBehaviour
 
     private void Look()
     {
-        if (Cursor.lockState != CursorLockMode.Locked)
+        if (Cursor.lockState != CursorLockMode.Locked || Time.frameCount<=lookResumeFrame)
         {
             return;
         }
@@ -125,8 +129,10 @@ public class PlayerController : MonoBehaviour
         else if (controlsEnabled && !ExhibitionHUD.Paused) LockCursor();
     }
 
-    private static void LockCursor()
+    private void LockCursor()
     {
+        // Relocking from a menu can produce one synthetic mouse delta.
+        lookResumeFrame=Time.frameCount+1;
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }

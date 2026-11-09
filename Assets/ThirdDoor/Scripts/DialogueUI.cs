@@ -23,6 +23,9 @@ public class DialogueUI : MonoBehaviour
     private DialogueActor currentActor;
     private bool choosing, awaitingContinue;
     private System.Func<string> reflectionSpeaker,reflectionLine;
+    private System.Func<string> deskNotes;
+    public bool IsDeskReading=>IsDialogueOpen&&IsReflection&&deskNotes!=null;
+    public string DeskReadingNotes=>deskNotes!=null?deskNotes():"";
     public bool IsDialogueOpen => dialogueGroup != null && dialogueGroup.alpha > .01f;
     public bool IsChoosing => IsDialogueOpen && choosing;
     public bool AwaitingContinue => IsDialogueOpen && awaitingContinue;
@@ -50,6 +53,7 @@ public class DialogueUI : MonoBehaviour
     }
     public void ShowDialogue(DialogueActor actor)
     {
+        deskNotes=null;
         var state = GameStateManager.Instance;
         if (state == null || state.Run.Ended) return;
         currentActor = actor; choosing = true; awaitingContinue = false;
@@ -100,17 +104,21 @@ public class DialogueUI : MonoBehaviour
     }
     public void ShowOneShotLine(string speaker, string line, float closeDelay = 1.8f)
     {
+        deskNotes=null;
         ReflectionArtwork=null;
         reflectionSpeaker=()=>speaker;reflectionLine=()=>line;
         ShowReflection();
     }
     public void ShowLocalizedReflection(System.Func<string> speaker,System.Func<string> line)
     {
+        deskNotes=null;
         ReflectionArtwork=null;
         reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();
     }
     public void ShowArtwork(Texture2D artwork,System.Func<string> speaker,System.Func<string> line)
-    {ReflectionArtwork=artwork;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
+    {deskNotes=null;ReflectionArtwork=artwork;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
+    public void ShowDeskReading(System.Func<string> speaker,System.Func<string> line,System.Func<string> notes)
+    {deskNotes=notes;ReflectionArtwork=null;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
     private void ShowReflection()
     {
         ApplyStoryLayout();
@@ -167,7 +175,7 @@ public class DialogueUI : MonoBehaviour
             continueButton.gameObject.SetActive(true);
             continueButton.GetComponentInChildren<ExhibitionText>().text = ReflectionArtwork!=null?NarrativeText.L("空格 / E    返回展厅","SPACE / E    RETURN TO THE GALLERY"):NarrativeText.L("空格 / E    继续", "SPACE / E    CONTINUE");
         }
-        if (inputHint != null) inputHint.text = ReflectionArtwork!=null?NarrativeText.L("随时可以回来再看。","You can come back to this print whenever you like."):NarrativeText.L("读完再继续。余力为 0 时，追问不会增加理解；可去 00 长椅休息。", "Read at your own pace. At 0 BREATH, asking adds no insight. Rest at bench 00.");
+        if (inputHint != null) inputHint.text = IsDeskReading?NarrativeText.L("读桌面不花余力。F2 切换语言。","Reading a desk costs no BREATH. F2 changes language."):ReflectionArtwork!=null?NarrativeText.L("随时可以回来再看。","You can come back to this print whenever you like."):NarrativeText.L("读完再继续。余力为 0 时，追问不会增加理解；可去 00 长椅休息。", "Read at your own pace. At 0 BREATH, asking adds no insight. Rest at bench 00.");
     }
     public void ContinueResult()
     {
@@ -229,6 +237,7 @@ public class DialogueUI : MonoBehaviour
         LastClosedFrame = Time.frameCount;
         choosing = awaitingContinue = false;
         ReflectionArtwork=null;
+        deskNotes=null;
         if (continueButton != null) continueButton.gameObject.SetActive(false);
     }
 }

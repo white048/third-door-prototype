@@ -13,7 +13,8 @@ public class NarrativeResourceHUD : MonoBehaviour
     private void Update()
     {
         var state=GameStateManager.Instance;if(state==null)return;
-        bool visible=!IntroSequence.IsActive&&!WorkplanStation.Focused;
+        var view=GetComponent<ExhibitionHUD>();
+        bool visible=!IntroSequence.IsActive&&!WorkplanStation.Focused&&!OfficeDeskStation.Focused&&!GetComponent<DialogueUI>().IsDeskReading&&(view==null||!view.WorldPanelsHidden);
         panel.SetActive(visible);pressure.transform.parent.gameObject.SetActive(visible&&!state.Run.Ended);
         if(revision==state.Run.Revision&&language==LocalizationManager.Current)return;
         var run=state.Run;revision=run.Revision;language=LocalizationManager.Current;

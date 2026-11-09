@@ -10,6 +10,14 @@ public class ExhibitionHUD : MonoBehaviour
     private ExhibitionText navigationCaption,navigationHint,replayLabel,nextLabel,titleLabel,pauseTitleLabel;
     private GameObject endingCard,crosshair,objective,pause,caseNavigation;
     private bool restoreControls,endingCursor,endingRead=true;
+    private bool quietView;
+    private RelationshipRun viewRun;
+    private ExhibitionText viewLabel;
+    public bool QuietView=>quietView;
+    public bool WorldPanelsHidden=>quietView&&player!=null&&player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&GameStateManager.Instance!=null&&!GameStateManager.Instance.Run.Ended&&GameStateManager.Instance.Run.Capacity>0&&GameStateManager.Instance.Run.Load<6;
+    public void ConfigureWorldView(ExhibitionText label){viewLabel=label;}
+    public void ToggleWorldView()
+    {if(player!=null&&player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&!GameStateManager.Instance.Run.Ended)quietView=!quietView;}
     public void Configure(PlayerController p,ExhibitionText h,ExhibitionText c,GameObject ending,GameObject focus,GameObject intention,Font font)
     {player=p;help=h;chapter=c;endingCard=ending;crosshair=focus;objective=intention;Paused=false;}
     public void ConfigurePause(GameObject panel,Button resume,Button restart,Button quit,Button slower,Button faster,ExhibitionText sens,Button audio)
@@ -68,6 +76,9 @@ public class ExhibitionHUD : MonoBehaviour
         if(audioLabel!=null)audioLabel.text=(cn?"声音":"AUDIO")+"   /   "+(AudioListener.volume>0?"ON":"OFF");
         var state=GameStateManager.Instance;
         if(state==null)return;
+        if(viewRun!=state.Run){viewRun=state.Run;quietView=state.Run.StoryDeck;}
+        if(Input.GetKeyDown(KeyCode.H))ToggleWorldView();
+        if(viewLabel!=null){viewLabel.gameObject.SetActive(!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&!Paused&&!state.Run.Ended);viewLabel.text=quietView?NarrativeText.L("H / 展开目标与资源","H / SHOW GOALS & METERS"):NarrativeText.L("H / 收起目标与资源","H / QUIET VIEW");}
         bool ended=state.gameEnded;
         bool endingVisible=ended&&GetComponent<DialogueUI>().EndingVisible&&!GetComponent<DialogueUI>().IsDialogueOpen;
         if(endingVisible&&!Paused&&!NarrativeNotebook.Open&&!IntroSequence.IsActive&&DialogueUI.LastClosedFrame!=Time.frameCount)
@@ -84,7 +95,7 @@ public class ExhibitionHUD : MonoBehaviour
         if(help!=null)help.text=endingVisible?NarrativeText.L("空格 收起/展开结局 / Alt 点击菜单 / Tab 回看 / R 重玩 / N 切换案例 / Esc 暂停","SPACE FOLD / UNFOLD ENDING / ALT CLICK MENU / TAB REVISIT / R REPLAY / N NEXT CASE / ESC PAUSE"):LocalizationManager.Get("help_hint");
         if(help!=null&&state.Run.DeckRules&&!endingVisible)help.text=NarrativeText.L("WASD 行走 / 鼠标观察 / E 接话与阅读 / F 组句出牌 / Tab 手牌 / V 长卷 / Esc 暂停 / F2 语言","WASD MOVE / MOUSE LOOK / E LISTEN OR READ / F COMPOSE / TAB HAND / V STRIP / ESC PAUSE / F2 LANGUAGE");
         if(navigationCaption!=null)navigationCaption.text=(cn?"案例完成 / ":"CASE COMPLETE / ")+CaseInfo.Title(state.Run.Case);
-        objective.SetActive(!ended&&!IntroSequence.IsActive&&!WorkplanStation.Focused);
+        objective.SetActive(!ended&&!IntroSequence.IsActive&&!WorkplanStation.Focused&&!OfficeDeskStation.Focused&&!GetComponent<DialogueUI>().IsDeskReading&&!WorldPanelsHidden);
         crosshair.SetActive(player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive);
         chapter.text=ended?"ENDING 0"+(int)state.Run.Ending+" / 07":"CASE 0"+((int)state.Run.Case+1)+" / ROUND 0"+(state.Run.Phase+1);
     }

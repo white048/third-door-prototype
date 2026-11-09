@@ -2,19 +2,25 @@
 
 一款关于传话的第一人称叙事策略试玩。你替两个人带话，要决定带哪两段、先说哪段，是否用掉一张卡，以及愿意替谁的安排担保。Unity 2022.3 URP，中文 / English。
 
-![第十二版收件纸与连续回话](Documentation/Preview/ReceivedPaper-v12.png)
+![第十三版工作场景](Documentation/Preview/Room-v13.png)
 
-第十二版让人物回应你已经带到的内容。先送一句再听，与把两项送齐再听，会留下不同的答复。何川会说明回话时还没听到期限；方岚若已收到他报的两点半，就会采用这个时间，不再重复索要一个时间。
+第十三版把传话的痕迹放回房间。两侧工位有电话、草稿和收件夹；只送到一项，桌上就只收到一项。工位评审会清开何川的桌面、借来第二把椅子，联系人与电话分支也有各自的纸张和物件变化。靠近按 E 可查看纸面，H 可展开目标和资源。
+
+![清出工位后的桌面](Documentation/Preview/WorkBay-v13.png)
+
+人物仍然回应你已经带到的内容。先送一句再听，与把两项送齐再听，会留下不同的答复。何川会说明回话时还没听到期限；方岚若已收到他报的两点半，就会采用这个时间，不再重复索要一个时间。
 
 完整来信可以在原纸背面收到本人答复。前两场直接带走这份答复，省去基础解释的余力；接下后续改动仍会留下负担。送齐的信会变成收件纸，可在这里继续听本人回话、交回任务或明确询问自己的那一项确认。旧句保留当时的所知，后来补送不会重写过去。
 
-[本版设计](Documentation/Design-Iteration-v12.txt)说明五种收件情况、实际资源取舍与收件页入口。仍然九选五、三场、场间最多换一张，保留 V11 的[人物事件](Documentation/Story-Route-Map-v11.txt)。V10 的[牌组搜索](Documentation/BalanceStudy/index.html)作为历史记录保留，不代表 V12 的人物事件平衡或玩家胜率。
+[本版设计](Documentation/Design-Iteration-v13.txt)说明物件、地点和实际记录的对应；[连续问答设计](Documentation/Design-Iteration-v12.txt)保留五种收件情况与纸背答复的资源取舍。仍然九选五、三场、场间最多换一张，沿用 V12 规则和存档格式，保留 V11 的[人物事件](Documentation/Story-Route-Map-v11.txt)。V10 的[牌组搜索](Documentation/BalanceStudy/index.html)作为历史记录保留，不代表当前版本的玩家胜率。
+
+[场景巡看](Documentation/SceneReview-v13.html)可切换工位前后状态，并查看原件、电话和部分收件的实机截图。
 
 ## 本地游玩
 
-运行 [PlayDemo.cmd](Builds/Constructivist-v12/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v12_Preview.zip`。V9、V10、V11 目录与压缩包保留。
+运行 [PlayDemo.cmd](Builds/Constructivist-v13/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v13_Preview.zip`。V9、V10、V11、V12 目录与压缩包保留。
 
-[包记录](Documentation/Package-v12.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
+[包记录](Documentation/Package-v13.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
 
 **体验新版请选择工作案例《事由的空白》，开始新局。** 继续 V9、V10、V11 存档会保留各自规则，不会在半局加入新规则；家人案例与更早存档也沿用各自规则。
 
@@ -22,6 +28,7 @@
 | --- | --- |
 | 移动 / 观察 | WASD / 鼠标 |
 | 接话、休息、阅读实体纸卷与当前工作看板 | E |
+| 展开 / 收起行走时的目标和资源 | H |
 | 在门前打开传话夹、组句 | F |
 | 手记 / 本局拼贴长卷 | Tab / V |
 | 阅读长卷 | 滚轮 / ↑ ↓；左侧跳转轮次 |
@@ -61,17 +68,19 @@
 
 这是一个可从选牌走到结局的三场实验，尚需通过真人试玩判断选牌与遭遇变化是否带来重玩价值。没有随机抽牌、商店、职业树或地图成长。
 
-[连续问答设计](Documentation/Design-Iteration-v12.txt)解释先送后听、部分信息与书面答复的取舍；[试玩记录单](Documentation/Playtest-v12.txt)用于观察这些差别能否被自然发现，以及传完话后能否顺手接着回话。
+[场景设计](Documentation/Design-Iteration-v13.txt)与[试玩记录单](Documentation/Playtest-v13.txt)用于检查玩家能否从收件夹、借来的椅子和电话认出实际变化，以及收起常驻信息后能否自然找到下一步。
 
-[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[九版报告](Documentation/QA-results-v9.json)、[十版报告](Documentation/QA-results-v10.json)、[十一版报告](Documentation/QA-results-v11.json)和[八版报告](Documentation/QA-results-v8.json)保留此前矩阵。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
+[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[十二版报告](Documentation/QA-results-v12.json)、[十一版报告](Documentation/QA-results-v11.json)、[十版报告](Documentation/QA-results-v10.json)、[九版报告](Documentation/QA-results-v9.json)和[八版报告](Documentation/QA-results-v8.json)保留此前矩阵。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
 
 ## 视觉与声音
 
 展厅采用米白纸面、朱红圆盘、炭黑斜梁和巨型编号。三扇门围出三角动线，玩家在门之间行走、听话和交付。
 
-承重增加时，悬挂的纸条增多，连线下垂；直连增加时，双方之间出现连接。结局会改变门的开合、围合、桌椅、光线和环形标记的运动。纸面纤维、脚步与环境滤波由代码控制。
+工作故事场景把承重纸堆放在长椅一端；家人与旧规则保留悬挂纸条。连线会随负担下垂，直连增加时双方之间出现连接。结局会改变门的开合、围合、桌椅、光线和环形标记的运动。纸面纤维、脚步与环境滤波由代码控制。
 
 工作案例增加公开工作计划和始终留白的事由栏。回执只在公开请求实际到达后改变；有限协议的桌面仍然留下空白。结局纸面可收起，便于回头查看自己的决定如何改变空间。
+
+两张工位的纸页、任务红带与纸背答复读取真实收件记录。工位结局把确认稿留在何川桌上，不再另摆中央共同桌；B 室与家人案例保留各自布置。新增家具、座机卷线、台灯与窗格由代码搭建，没有增加位图或场景专用货币。
 
 第五版使用内置 image_gen 生成三张原始插画：两张 1254×1254 案例拼贴已接入游戏，一张 1672×940 无字主视觉用于商店构图。插画采用纸白、朱红、炭黑和复印拼贴；标题、按钮、编号与状态由界面排字。第六版只改了配文，三张原图保持原样。
 
@@ -89,7 +98,7 @@
 
 ```powershell
 # 重新编译预览，并检查编辑器代码
-./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v12
+./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v13
 
 # 独立关系模型的随机、穷举与边界检查
 ./Tools/Test-Model.ps1
@@ -97,8 +106,8 @@
 # 实际模型路线对应的双语地点、联系人、保证与旧、新后记
 ./Tools/Test-Story-Text.ps1
 
-# 第十二版连续问答、部分信息、反向开场、基础交接、逐页双语长卷及兼容
-./Tools/Test-Reply-v12.ps1
+# 第十三版工位动线、物件变化、桌面阅读、部分交付、续玩和历史回归
+./Tools/Test-Scene-v13.ps1
 
 # 重跑历史 V9/V10 牌组搜索，再生成离线报告；不含 V11 人物事件
 ./Tools/Explore-CaseDeck.ps1 -Output Documentation/BalanceStudy/V9-baseline -Width 192 -PreviousEdition
@@ -106,10 +115,14 @@
 python ./Tools/Build-Balance-Review.py
 
 # 仅在当前程序集的实机验收全部通过后生成预览包
-./Tools/Package-Reply-v12.ps1
+python ./Tools/Review-Scene-Captures.py
+./Tools/Package-Scene-v13.ps1
+
+# 解压到新目录，再从开场走到工位结局
+./Tools/Test-Package-v13.ps1
 ```
 
-构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十二版结果和截图在 `Builds/Constructivist-v12/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
+构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十三版结果和截图在 `Builds/Constructivist-v13/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
 
 运行时目标限帧 60，并关闭本机窗口模式中导致长等待的垂直同步。界面启动时从本机字体烘焙完整双语 SDF 字库，避免出现新句子时丢失首字；两套不可变字库在本次应用会话中复用，重玩不会反复分配。程序化场景材质、纹理、字体和网格有明确的清理流程。
 
@@ -123,6 +136,7 @@ python ./Tools/Build-Balance-Review.py
 
 | 文件 | 职责 |
 | --- | --- |
+| `OfficeScenographyBuilder.cs` / `OfficeScenography.cs` / `OfficeDeskStation.cs` | 两侧工位、与真实记录对应的物件、只读桌面清点与阅读入口 |
 | `ReplyTurnRun.cs` / `ReplyTurnText.cs` | 回话时的实际收件情况、已写好答复的资源取舍与双语文字 |
 | `DispatchReceiptView.cs` | 送达后的收件纸、已收与待交接印记 |
 | `StoryRun.cs` / `StoryCaseText.cs` | 实际行动触发的场景变化、冻结的事件与地点、两位人物的双语反应和后记 |
