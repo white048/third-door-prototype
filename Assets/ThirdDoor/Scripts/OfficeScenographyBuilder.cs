@@ -74,6 +74,7 @@ public partial class SceneBootstrapper
         OfficeFloorLabel(visible,new Vector3(-4.8f,.032f,2.7f),"01 / FANG LAN");OfficeFloorLabel(visible,new Vector3(4.8f,.033f,2.7f),"02 / HE CHUAN");
         var office=root.gameObject.AddComponent<OfficeScenography>();office.Configure(visible.gameObject,desks,incoming,outgoing,written,taskBands,pencilNotes,pencilCrosses,carried,clutter,borrowed,original,contacts,printout,handset,caseExitLegend);
         office.ConfigureDeskReactions(returnedBands,deskPens);
+        BuildOfficeAftermath(visible,office,desks,deskPens[1].parent);
     }
     private GameObject OfficeBox(string name,Transform parent,Vector3 at,Vector3 size,Material material,bool solid)
     {var box=LocalBox(name,parent,at,size,material);if(!solid)StripColliders(box);return box;}
@@ -137,7 +138,8 @@ public partial class SceneBootstrapper
     }
     private Transform OfficePencil(Transform parent,Vector3 at)
     {
-        var pencil=OfficeBox("Office / pencil",parent,at,new Vector3(.32f,.018f,.018f),officeRed,false);pencil.transform.localRotation=Quaternion.Euler(0,27,0);return pencil.transform;
+        var anchor=new GameObject("Office / pencil rest").transform;anchor.SetParent(parent,false);anchor.localPosition=at;
+        var pencil=OfficeBox("Office / pencil",anchor,Vector3.zero,new Vector3(.32f,.018f,.018f),officeRed,false);pencil.transform.localRotation=Quaternion.Euler(0,27,0);return pencil.transform;
     }
     private void OfficePickupSlip(Transform desk)
     {

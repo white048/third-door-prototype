@@ -37,6 +37,7 @@ public partial class DemoValidation
         if(OfficeMotionProbe){yield return new WaitForEndOfFrame();var waiting=FindObjectOfType<OfficeScenography>();Check(waiting.PendingReaction(1-source)!=DeskReaction.None&&waiting.ActiveReaction(1-source)==DeskReaction.None,"new desk response waits behind the actual receipt until the world can be seen");}
         FindObjectOfType<NarrativeNotebook>().Close();yield return null;
         var scene=FindObjectOfType<OfficeScenography>();var m=r.MessageFrom(source);
+        if(OfficeAftermathProbe)CheckAftermathState(r.Phase);
         Check(scene.IncomingPieces(1-source)==((m.PublicProgress&1)+((m.PublicProgress&2)>>1)),"mid-delivery tray shows only received pieces / "+label);
         Check(scene.TaskBands==r.CurrentTaskCount,"task band follows the live assignment / "+label);
         if(m.Assumed)Check(scene.PencilVisible(1-source)&&!scene.PencilCrossed(1-source),"an uncorrected promise stays pencilled at its actual recipient");
@@ -49,6 +50,7 @@ public partial class DemoValidation
         yield return null;yield return new WaitForEndOfFrame();
         var scene=FindObjectOfType<OfficeScenography>();var r=state.Run;var view=FindObjectOfType<ExhibitionHUD>();
         Check(scene!=null&&scene.Visible,"work case has two distinct physical work bays");
+        if(OfficeAftermathProbe)CheckAftermathState(phase);
         if(OfficeMotionProbe)Check(scene.DeskFoleyReady,"both work bays have positional paper, binder and graphite sounds");
         if(OfficeMotionProbe&&phase==-1&&scenario.Contains("tour"))ExportDeskAudio();
         Check(scene.BorrowedChairVisible==r.StoryAtDesk&&scene.ClutterVisible!=r.StoryAtDesk,"cleared desk and borrowed chair match the actual meeting location");
@@ -83,6 +85,7 @@ public partial class DemoValidation
         yield return Shot("62-room-"+phase);CheckTextLayout("scene view controls");
         if(phase>=0)
         {yield return ReadDesk(0,phase.ToString());yield return ReadDesk(1,phase.ToString());yield return SceneWalk(new Vector3(0,.05f,-3),Vector3.forward*4,"front cross aisle");}
+        if(OfficeAftermathProbe&&scene.AftermathVisible){yield return ReadAftermathNotice(phase);yield return SceneWalk(new Vector3(0,.05f,-3),Vector3.forward*4,"notice return aisle");}
         if(folded){view.ToggleEndingOverlay();yield return null;}
     }
     private IEnumerator RunOfficeTour()

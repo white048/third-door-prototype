@@ -1,0 +1,23 @@
+{
+  "version": "15.0",
+  "sourceBaseCommit": "32eedb6efa536c8ffb07fa8aae989ad3edf496f7",
+  "sourceBranch": "codex/visible-consequences-v15",
+  "archive": "TheThirdDoor_Constructivist_v15_Preview.zip",
+  "sha256": "D7CBB208D1AC957E9F7621526B6719A520523B701D4EB1AA6D0421A15802C0CD",
+  "assemblySHA256": "EB7FEF401693BFD1B660207D271F3C6B99DC3FEBBDD24FD7F9098074D4356580",
+  "bytes": 51350606,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 10228,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v15-office-room-turn-en",
+    "passed": 915,
+    "assemblySHA256": "EB7FEF401693BFD1B660207D271F3C6B99DC3FEBBDD24FD7F9098074D4356580",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v15-D7CBB208",
+    "cleanMachine": false
+  },
+  "previousV14ArchivePreserved": true
+}

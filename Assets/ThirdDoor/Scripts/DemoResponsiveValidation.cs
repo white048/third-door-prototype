@@ -50,9 +50,13 @@ public partial class DemoValidation
         detailed=true;var r=state.Run;Check(r.ResponsiveDeck&&r.ExportSave().Version==5,"production new game uses responsive dialogue and format five");
         int preset=scenario.Contains("room")||scenario.Contains("partial")||scenario.Contains("resume")?1:scenario.Contains("task")||scenario.Contains("uncarded")?2:0;
         int lead=scenario.Contains("reverse")?1:0,reply=1-lead;bool pencil=scenario.Contains("pencil-reply");
+        bool changedApproach=scenario.Contains("room-turn");
+        bool plain=scenario.Contains("basic");
         for(int phase=0;phase<3;phase++)
         {
+            int playPreset=changedApproach&&phase>0?2:preset;
             yield return RestAtBench(phase*2);yield return DeckTalk(lead,pencil&&phase==0?1:phase==0?0:lead==0?1:2,preset);
+            if(OfficeAftermathProbe)yield return ProbeEarlyAftermath(phase,lead);
             Check(r.MessageFrom(lead).Turn==1,"first speaker does not know words not delivered yet");
             yield return DeckOpen(lead);var first=StoryFirst(lead);
             bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1);
@@ -72,12 +76,18 @@ public partial class DemoValidation
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.Quote,"48-pencil-corrected");
                 yield return ResponsiveHandoff(lead,false);
             }
-            else if(preset==0)
+            else if(plain)
+            {
+                if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-basic-source");
+                yield return ComposePacket(first,StoryOther(first),DispatchTool.None,"44-basic-letter");
+                if(!r.PublicPlanVerified(lead))yield return ComposePacket(StoryOther(first),DispatchFragment.None,DispatchTool.None,"44-basic-followup");
+            }
+            else if(playPreset==0)
             {
                 if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-source");
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.Quote,"44-letter");
             }
-            else if(preset==1)
+            else if(playPreset==1)
             {
                 if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-source");
                 yield return ComposePacket(first,DispatchFragment.None,DispatchTool.Pause,"44-first-item");
@@ -95,7 +105,7 @@ public partial class DemoValidation
             {
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.TakeOver,"44-list");
                 if(OfficeSceneProbe)yield return InspectDeliveredDesk(lead,"assigned-"+phase);
-                yield return ResponsiveHandoff(lead,!scenario.Contains("uncarded"));
+                yield return ResponsiveHandoff(lead,!scenario.Contains("uncarded")&&!changedApproach);
                 if(phase==2)Check(!(reply==0?r.RedConsents:r.BlueConsents),"returning a task before the person speaks cannot invent their consent");
             }
             Check(r.PublicPlanVerified(lead)&&GameObject.Find("Received paper")!=null,"full delivery becomes a readable receipt instead of an empty draft");
@@ -109,7 +119,7 @@ public partial class DemoValidation
             if(!partial&&!(pencil&&phase==0))yield return ResponsiveAnswer(reply,phase==2?(reply==0?1:2):0,ReplyTurn.Complete,false);
             else {FindObjectOfType<NarrativeNotebook>().Close();yield return null;}
             if(!partial&&!(pencil&&phase==0))Check(r.MessageFrom(reply).SourceChecked,"a complete written reply is checked at the speaker");
-            yield return StoryDeliver(reply,preset==1?DispatchTool.Listen:DispatchTool.Receipt,"50-reply-delivery",true);
+            yield return StoryDeliver(reply,plain||changedApproach&&phase>0?DispatchTool.None:preset==1?DispatchTool.Listen:DispatchTool.Receipt,"50-reply-delivery",true);
             if(phase==2&&r.CanReconfirmPlan(lead))
             {
                 yield return ResponsiveConfirm(lead);
