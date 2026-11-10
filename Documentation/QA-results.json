@@ -1,109 +1,102 @@
 {
-  "version": "15.0",
-  "date": "2026-11-10T06:42:50.3509446Z",
+  "version": "16.0",
+  "date": "2026-11-10T16:13:32.8479197Z",
   "engine": "2022.3.62f3",
   "build": "Original Windows player resources with newly compiled project assembly",
   "runtimeCompilation": "Passed",
   "editorCodeCompilation": "Passed with pinned Unity references",
   "freshUnityBuild": "Not completed; inherited Windows preview player used",
-  "assemblySHA256": "EB7FEF401693BFD1B660207D271F3C6B99DC3FEBBDD24FD7F9098074D4356580",
-  "nativePassed": 10228,
-  "nativeScenarioCount": 16,
+  "assemblySHA256": "7E599F224C5761748096609407C87B23EB8A3D127344758DCC886F9AD94D531B",
+  "nativePassed": 11341,
+  "nativeScenarioCount": 15,
   "cases": [
     {
-      "scenario": "v15-office-task-cn",
-      "passed": 921,
+      "scenario": "v16-office-task-contact-gap-en",
+      "passed": 1023,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-room-turn-en",
-      "passed": 915,
+      "scenario": "v16-office-misorder-room-cn",
+      "passed": 1058,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-basic-cn",
-      "passed": 812,
+      "scenario": "v16-office-partial-reverse-cn",
+      "passed": 998,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-tour-cn",
-      "passed": 95,
+      "scenario": "v16-office-misorder-room-reverse-en",
+      "passed": 1058,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-paper-cn",
-      "passed": 804,
+      "scenario": "v16-office-coalesced-room-en",
+      "passed": 965,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-room-en",
-      "passed": 919,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v15-office-task-reverse-en",
-      "passed": 917,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v15-office-pencil-reply-en",
-      "passed": 848,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v15-office-pencil-reply-repeat-cn",
-      "passed": 309,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v15-office-partial-aspect-en",
-      "passed": 918,
+      "scenario": "v16-office-partial-aspect-en",
+      "passed": 998,
       "failed": 0,
       "resolution": "1280x960",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-resume-en",
-      "passed": 323,
+      "scenario": "v16-office-resume-en",
+      "passed": 357,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-paper-store-en",
-      "passed": 804,
+      "scenario": "v16-office-task-en",
+      "passed": 956,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v16-office-pencil-reply-cn",
+      "passed": 876,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v16-office-paper-store-en",
+      "passed": 828,
       "failed": 0,
       "resolution": "1920x1080",
       "missingArtFallback": false
     },
     {
-      "scenario": "v15-office-room-fallback-cn",
-      "passed": 919,
+      "scenario": "v16-office-room-turn-en",
+      "passed": 947,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v16-office-room-fallback-cn",
+      "passed": 949,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": true
     },
     {
-      "scenario": "v11-office-task-cn",
-      "passed": 495,
+      "scenario": "v16-office-tour-cn",
+      "passed": 99,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
@@ -199,11 +192,11 @@
     "newBitmapAssets": 0,
     "existingImages": 4,
     "reviewScreenshots": 10,
-    "changed": "Large branch-specific public sheet; actual contact register facing; old edition reverse retained across scenes; door priority and own-reply cues; resting pencil and monitor readiness; existing desk motion and procedural foley retained",
+    "changed": "Recipient questions on clipped desk margins; visible response to rejected order or unchecked edition; frozen partial-reply context retained after supplementation and across scenes; task-owner questions; bilingual compact desk inventory; V15 branch notices retained",
     "referenceCollectionDistributed": false
   },
   "reactions": {
-    "kinds": 6,
+    "kinds": 7,
     "maximumDurationSeconds": 0.85,
     "onlyWhenDeskVisible": true,
     "coalescedBehindUI": true,
@@ -216,7 +209,7 @@
     "foleyHasSpatialAttenuation": true,
     "newRules": 0
   },
-  "modelCertificate": "Retained V13 certificate; model and narrative rules sources are unchanged in V14 and V15",
+  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V16; new recipient presentation is checked natively",
   "aftermath": {
     "publicNoticeVariants": 6,
     "publicSheetIsNotReceipt": true,
@@ -229,5 +222,17 @@
     "noticeReadingIsReadOnly": true,
     "newRules": 0
   },
-  "scope": "Thirteen V15 native scenarios cover branch notices, ordinary copies, dated originals, desk location, contact changes before and after delivery, reversed speaker order, the room-to-handoff strategy swap, partial delivery, corrected and repeated guarantees, real title Continue, quiet endings, both languages, 4:3, 1080p and missing artwork. The repeated-guarantee probe stops in scene two after the second actual provisional event. Three selected regressions exercise V11, V8 and old save continuation. Existing motion, received words and runtime sound exports remain checked. The unchanged model and narrative text certificates are retained from V13. Counts include repeated state assertions; pictures and waveform checks do not measure enjoyment or perceived mix quality. No fresh Unity BuildPipeline build, clean-machine test, human blind test or Steam submission."
+  "recipientView": {
+    "rejectedAttemptsLeaveQuestions": true,
+    "rejectedPaperMotion": true,
+    "queuedOldQuestionDropsAfterActualCorrection": true,
+    "sourceCheckDoesNotPretendRecipientHeard": true,
+    "missingBoxesNeedActualDelivery": true,
+    "memoryUsesActualStampedReply": true,
+    "memoryPersistsAcrossScenes": true,
+    "taskQuestionKeepsActualOwner": true,
+    "newResources": 0,
+    "newSaveFields": 0
+  },
+  "scope": "Thirteen V16 native scenarios cover real order rejection and unchecked-edition attempts in both speaker orders, recovery to an ending, stale queued rejection discarded after a successful retry, two kinds of partial reply before and after supplementation, the contact name already known from Chuan's own copy, remembered context in later scenes, actual title Continue, task ownership, pencilled guarantees, existing branch notices, strategy swap, 4:3, 1080p, missing art and the room tour. Two selected regressions exercise V8 and old save continuation. Motion, received words and procedural sound exports remain checked. Existing model and authored-story certificates are retained from V13; new recipient presentation text is checked in both languages through native routes. Counts include repeated assertions. Pictures and waveform checks do not measure enjoyment or perceived mix quality. No fresh Unity BuildPipeline build, clean-machine test, human blind test or Steam submission."
 }

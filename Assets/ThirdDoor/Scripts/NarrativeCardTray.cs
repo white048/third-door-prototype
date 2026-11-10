@@ -50,6 +50,7 @@ public class NarrativeCardTray : MonoBehaviour
         nameText.fontSize=run.DeckRules?25:31;
         bool final=dialogue.IsFinalDecision;
         bool reflection=dialogue.IsReflection;
+        detail.fontSize=dialogue.IsDeskReading?20:22;
         detail.rectTransform.sizeDelta=new Vector2(470,final||reflection||run.DeckRules?340:136);
         var display=dialogue.AwaitingContinue&&!reflection&&GameStateManager.Instance.LastRecord!=null?GameStateManager.Instance.LastRecord.Card:run.SelectedCard;
         heading.text=final?NarrativeText.L("是否谈下去 / 是否留下","WHETHER TO TALK / WHETHER TO STAY"):NarrativeText.L("动作卡 / 每种一张","ACTION CARDS / ONE OF EACH");

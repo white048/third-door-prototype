@@ -27,7 +27,7 @@ public partial class SceneBootstrapper
                 OfficeBox("Desk / steel leg",desk,new Vector3(x*1.02f,.47f,z*.39f),new Vector3(.06f,.94f,.06f),officeSteel,true);
             OfficeBox("Desk / crossbar",desk,new Vector3(0,.32f,.39f),new Vector3(2.05f,.045f,.045f),voice==0?officeRed:officeSteel,false);
             OfficeChair(desk,new Vector3(.12f,0,.99f),0,voice==0?officeRed:officeSteel);
-            CasePrint(voice==0?"FANG LAN / PRINT PICKUP":"HE CHUAN / CURRENT DRAFT",desk,new Vector3(0,.78f,-.57f),.09f,ExhibitionDesign.Ink);
+            CasePrint(voice==0?"FANG LAN / PRINT PICKUP":"HE CHUAN / CURRENT DRAFT",desk,new Vector3(0,.48f,-.57f),.09f,ExhibitionDesign.Ink);
             OfficeLamp(desk,new Vector3(voice==0?.92f:-.86f,1.08f,voice==0?.39f:.2f),voice==0?officeRed:officeSteel);
             incoming[voice]=new GameObject[2];
             var tray=new GameObject("Desk / incoming tray").transform;tray.SetParent(desk,false);tray.localPosition=new Vector3(voice==0?.68f:.76f,1.09f,-.12f);
@@ -75,6 +75,7 @@ public partial class SceneBootstrapper
         var office=root.gameObject.AddComponent<OfficeScenography>();office.Configure(visible.gameObject,desks,incoming,outgoing,written,taskBands,pencilNotes,pencilCrosses,carried,clutter,borrowed,original,contacts,printout,handset,caseExitLegend);
         office.ConfigureDeskReactions(returnedBands,deskPens);
         BuildOfficeAftermath(visible,office,desks,deskPens[1].parent);
+        BuildOfficeRecipientView(office,desks);
     }
     private GameObject OfficeBox(string name,Transform parent,Vector3 at,Vector3 size,Material material,bool solid)
     {var box=LocalBox(name,parent,at,size,material);if(!solid)StripColliders(box);return box;}

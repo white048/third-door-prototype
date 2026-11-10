@@ -1,0 +1,145 @@
+{
+  "version": "16.0",
+  "dateUTC": "2026-11-10T16:12:20.916335+00:00",
+  "assemblySHA256": "7E599F224C5761748096609407C87B23EB8A3D127344758DCC886F9AD94D531B",
+  "status": "Passed",
+  "method": "Decode current native captures; reject flat or near-black frames. Decode actual runtime clip exports; check signal, peak and endpoints. Selected pictures inspected visually. These checks do not measure perceived mix quality or enjoyment.",
+  "captures": [
+    {
+      "view": "ContactCopy-v16",
+      "capture": "v16-office-task-contact-gap-en/61-desk-read-1-before-supplement.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 78.933,
+      "nearBlackFraction": 0.00724,
+      "sha256": "ECB593718EB9BED9EEF49EB571242DD6CCE26760AA8D009E3752972B9C844BAA"
+    },
+    {
+      "view": "OrderQuestion-v16",
+      "capture": "v16-office-misorder-room-cn/60-desk-1-pushback-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 73.567,
+      "nearBlackFraction": 0.0176,
+      "sha256": "D0127BE43E595CA05FB3611C6EC07458A032740CF9BC886300A079365F8DA323"
+    },
+    {
+      "view": "EditionQuestion-v16",
+      "capture": "v16-office-misorder-room-cn/60-desk-1-pushback-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 73.496,
+      "nearBlackFraction": 0.01753,
+      "sha256": "423CE5FF074EFD58D9FAEC1A21F23D87D3EA73FEC924B7A076204820A68086C3"
+    },
+    {
+      "view": "QuestionWords-v16",
+      "capture": "v16-office-misorder-room-reverse-en/61-desk-read-0-pushback-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 57.87,
+      "nearBlackFraction": 0.0,
+      "sha256": "B792F48F928DD9AA2E4686219CA2C8B7C628EE557A6B6A6FD1A34187048B9FD4"
+    },
+    {
+      "view": "PartialReply-v16",
+      "capture": "v16-office-partial-reverse-cn/60-desk-0-before-supplement.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 67.382,
+      "nearBlackFraction": 0.0,
+      "sha256": "EDD9321B1505B3BFF22E7000F5C54217D43D79EFDCAB5B9CF18F1C6DFF69F637"
+    },
+    {
+      "view": "CompletedReply-v16",
+      "capture": "v16-office-partial-reverse-cn/60-desk-0-after-supplement.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 67.111,
+      "nearBlackFraction": 0.0,
+      "sha256": "3330FB3D343B7A250059BBB4D9F4547435807C439A292875BB97E76E03A9E511"
+    },
+    {
+      "view": "RememberedReply-v16",
+      "capture": "v16-office-partial-reverse-cn/60-desk-0-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 67.834,
+      "nearBlackFraction": 0.0,
+      "sha256": "01775CCBEBC0EE62C57FB5950323D79DF389A097BD1DA9CA6B510806376E107E"
+    },
+    {
+      "view": "TaskQuestion-v16",
+      "capture": "v16-office-task-en/60-desk-1-assigned-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 73.611,
+      "nearBlackFraction": 0.01743,
+      "sha256": "D47E5C576B668D2641369B7832336238C2CB31C3DBF51DB6E90434EED88E3055"
+    },
+    {
+      "view": "PencilMemory-v16",
+      "capture": "v16-office-pencil-reply-cn/60-desk-1-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 73.255,
+      "nearBlackFraction": 0.01736,
+      "sha256": "68EADAC4EA57EFE2DC3A4DC183B437C5DC42F3FEEBFE5F8D3FFAFC6A7BF51104"
+    },
+    {
+      "view": "MemoryWords-v16",
+      "capture": "v16-office-partial-aspect-en/61-desk-read-1-after-supplement.png",
+      "size": [
+        1280,
+        960
+      ],
+      "rgbStdDevMean": 78.142,
+      "nearBlackFraction": 0.01308,
+      "sha256": "446EAB7027DC0C04546617998C7B4031C34E1457A4B3186DBE1BB0C1A1BD41BC"
+    }
+  ],
+  "audio": [
+    {
+      "sound": "desk-paper",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.02806,
+      "peak": 0.17297,
+      "sha256": "5E3FFE7FD3E9FC7704FA5915FEEC3E33B285BB6A9548E2BE3DA8C2469457717D"
+    },
+    {
+      "sound": "desk-clip",
+      "frames": 2205,
+      "sampleRate": 22050,
+      "rms": 0.01169,
+      "peak": 0.04504,
+      "sha256": "A78B954A431B985F35FDD5AE20D339DF055801CA6275B28ADA5812D8D5980116"
+    },
+    {
+      "sound": "desk-pencil",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.04094,
+      "peak": 0.19513,
+      "sha256": "C0D36EAEB3B726D803F85F28B0543E6B0AD0165EFC0D52859904F08FDECAF8BD"
+    }
+  ]
+}

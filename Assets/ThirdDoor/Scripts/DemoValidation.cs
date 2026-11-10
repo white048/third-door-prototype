@@ -19,7 +19,8 @@ public partial class DemoValidation : MonoBehaviour
     private bool detailed;
     private bool OfficeSceneProbe=>scenario.StartsWith("v13-")||scenario.StartsWith("v14-")||OfficeAftermathProbe;
     private bool OfficeMotionProbe=>scenario.StartsWith("v14-")||OfficeAftermathProbe;
-    private bool OfficeAftermathProbe=>scenario.StartsWith("v15-");
+    private bool OfficeAftermathProbe=>scenario.StartsWith("v15-")||OfficeRecipientProbe;
+    private bool OfficeRecipientProbe=>scenario.StartsWith("v16-");
     public static void AttachIfRequested(GameObject root)
     {
         if(attached)return;

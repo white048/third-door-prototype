@@ -15,6 +15,7 @@ public partial class DemoValidation
     {
         var office=FindObjectOfType<OfficeScenography>();var at=voice==0?new Vector3(-6.6f,.05f,2.4f):new Vector3(8.55f,.05f,1.55f);
         var expected=office.PendingReaction(voice)|office.ActiveReaction(voice);int played=office.ReactionsPlayed;
+        if(!OfficeRecipientText.PushesBack(OfficeRecipientText.LastAttempt(state.Run,voice)))expected&=~DeskReaction.Question;
         yield return SceneWalk(at,office.DeskPosition(voice)+new Vector3(0,1.15f,0),"desk "+voice);
         yield return new WaitForEndOfFrame();Physics.SyncTransforms();var camera=player.PlayerCamera;
         bool hit=Physics.SphereCast(camera.transform.position,.28f,camera.transform.forward,out RaycastHit ray,5.5f,~0,QueryTriggerInteraction.Collide);
@@ -26,6 +27,7 @@ public partial class DemoValidation
         string before=JsonUtility.ToJson(state.Run.ExportSave());reader.Interact(player);yield return null;yield return new WaitForEndOfFrame();
         Check(ui.IsDeskReading&&!player.ControlsEnabled,"desk paper opens its own readonly inventory instead of the card hand");CheckTextLayout("desk paper reader");
         if(OfficeMotionProbe)CheckDeskWords(voice);
+        if(OfficeRecipientProbe)CheckRecipientDesk(voice);
         LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated desk paper reader");if(OfficeMotionProbe)CheckDeskWords(voice);LocalizationManager.ToggleLanguage();yield return null;
         yield return Shot("61-desk-read-"+voice+"-"+suffix);Click("Continue feedback");yield return null;
         Check(player.ControlsEnabled&&JsonUtility.ToJson(state.Run.ExportSave())==before,"reading and translating a physical desk changes no letter, card or resource");

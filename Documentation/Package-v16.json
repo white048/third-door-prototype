@@ -1,0 +1,23 @@
+{
+  "version": "16.0",
+  "sourceBaseCommit": "4db4ebf713933ad164e5d686b627e2adbea42bc9",
+  "sourceBranch": "codex/recipient-margins-v16",
+  "archive": "TheThirdDoor_Constructivist_v16_Preview.zip",
+  "sha256": "FBF9E1F05E195E1897571309EDF5CEE86233DAFCB5B1A52D256DD7676490B52E",
+  "assemblySHA256": "7E599F224C5761748096609407C87B23EB8A3D127344758DCC886F9AD94D531B",
+  "bytes": 52317488,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 11341,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v16-office-misorder-room-reverse-en",
+    "passed": 1058,
+    "assemblySHA256": "7E599F224C5761748096609407C87B23EB8A3D127344758DCC886F9AD94D531B",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v16-FBF9E1F0",
+    "cleanMachine": false
+  },
+  "previousV15ArchivePreserved": true
+}

@@ -38,7 +38,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
     }
     private void LateUpdate()
     {
-        Refresh();RefreshAftermath();TickDeskReactions();if(!Visible)return;
+        Refresh();RefreshAftermath();RefreshRecipientView();TickDeskReactions();if(!Visible)return;
         var at=lifted?new Vector3(.16f,.08f,-.24f):new Vector3(0,.18f,.12f);
         var angle=lifted?Quaternion.Euler(0,-18,0):Quaternion.identity;
         handset.localPosition=Vector3.Lerp(handset.localPosition,at,Time.deltaTime*6);
@@ -76,6 +76,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
     }
     public string Inventory(int voice)
     {
+        if(recipientSlips!=null)return RecipientInventory(voice);
         var r=GameStateManager.Instance.Run;var m=r.MessageFrom(1-voice);
         return L("本场收件  /  ","THIS SCENE / IN  ")+IncomingPieces(voice)+" / 2\n\n"+
             (WrittenVisible(voice)?L("纸背  /  本人已写答复","REVERSE / THEIR WRITTEN REPLY"):L("纸背  /  尚无完整答复","REVERSE / NO COMPLETE REPLY YET"))+"\n\n"+
