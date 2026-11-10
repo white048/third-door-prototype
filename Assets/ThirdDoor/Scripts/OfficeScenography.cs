@@ -2,7 +2,7 @@ using UnityEngine;
 using static NarrativeText;
 
 // A readonly view of the run. Objects remember the same facts as the letters; no world prop advances play.
-public sealed class OfficeScenography : MonoBehaviour
+public sealed partial class OfficeScenography : MonoBehaviour
 {
     private GameObject visible,clutter,borrowed,original,contacts,printout;
     private Transform[] desks;
@@ -38,7 +38,7 @@ public sealed class OfficeScenography : MonoBehaviour
     }
     private void LateUpdate()
     {
-        Refresh();if(!Visible)return;
+        Refresh();TickDeskReactions();if(!Visible)return;
         var at=lifted?new Vector3(.16f,.08f,-.24f):new Vector3(0,.18f,.12f);
         var angle=lifted?Quaternion.Euler(0,-18,0):Quaternion.identity;
         handset.localPosition=Vector3.Lerp(handset.localPosition,at,Time.deltaTime*6);
@@ -84,12 +84,16 @@ public sealed class OfficeScenography : MonoBehaviour
     }
     public string Describe(int voice)
     {
-        var r=GameStateManager.Instance.Run;var m=r.MessageFrom(1-voice);var reply=r.MessageFrom(voice);
-        string objectLine=voice==0?(PhoneLifted?L("听筒离开了底座，方岚接下这通电话。","The receiver is off its cradle. Fang is taking this call."):OriginalVisible?L("带日期的原件夹在回执后，杯子挪到一旁。","The dated original is clipped behind the receipt. The cup is set aside."):ContactsVisible?L("旧联系人表压在新版下面，新名字是方岚。","The old contact sheet is under the new one. The new name is Fang Lan."):L("咖啡压着纸角，红笔圈了三点送印。","Coffee holds a paper corner down. A red pen circles the three o'clock pickup."))
+        string objectLine=voice==0?(PhoneLifted?L("听筒放在座机旁，这通电话由方岚自己打。","The receiver rests beside the phone. Fang makes this call herself."):OriginalVisible?L("带日期的原件夹在回执后，杯子搁在一旁。","The dated original is clipped behind the receipt. The cup is beside it."):ContactsVisible?L("旧联系人表压在新版下面，新名字是方岚。","The old contact sheet is under the new one. The new name is Fang Lan."):L("咖啡压着纸角，红笔圈了三点送印。","Coffee holds a paper corner down. A red pen circles the three o'clock pickup."))
             :BorrowedChairVisible?L("桌面清出了位置，第二把椅子借来了。","The desk is cleared. A second chair has been borrowed."):L("第一段还在屏幕上，键盘旁摊着几张草稿。","The first paragraph is on the screen. Draft pages lie beside the keyboard.");
-        string received=m==null||m.PublicProgress==0?L("收件夹还没有两项原话。","The incoming tray has no public items yet."):m.PublicProgress==1?L("收件页填了事实，安排一栏还空着。","The fact is on the page. The proposal box is still empty."):m.PublicProgress==2?L("安排已经收到，事实那一栏还空着。","The proposal has arrived. The fact box is still empty."):L("两项原话都已收到。","Both public items have arrived.");
-        if(m!=null&&m.Assumed)received=L("角上添了一句铅笔保证，原话还没送齐。","A pencilled guarantee is in the corner. The actual items haven't both arrived.");
-        string back=m!=null&&m.TaskActive?L("清单后续仍挂在你名下。","The list's follow-up is still under your name."):reply!=null&&reply.Turn==4?L("纸背留着本人写给这一版的答复。","The reverse holds their own reply to this edition."):PencilVisible(voice)?L("铅笔印还在，原话的记录留在长卷里。","The pencil mark remains. The actual words stay in the paper trail."):L("纸可以慢慢读，不花余力。","Take your time reading. No BREATH is spent.");
-        return objectLine+"\n"+received+"\n"+back;
+        string received=L("收件 / 来自 ","IN / FROM ")+StoryCaseText.Person(1-voice)+"\n"+ReceivedWords(voice,DispatchFragment.Fact)+"\n\n"+ReceivedWords(voice,DispatchFragment.Request);
+        string pencil=PencilVisible(voice)?"\n\n"+(PencilCrossed(voice)?L("铅笔旁注：‘你保证’——已划去。","PENCIL NOTE: 'You guarantee it' — crossed out."):L("铅笔旁注：‘你保证’。","PENCIL NOTE: 'You guarantee it'.")):"";
+        return objectLine+"\n\n"+received+pencil;
+    }
+    public string ReceivedWords(int voice,DispatchFragment part)
+    {
+        var m=GameStateManager.Instance.Run.MessageFrom(1-voice);int bit=part==DispatchFragment.Fact?1:2;
+        if(m==null||(m.PublicProgress&bit)==0)return part==DispatchFragment.Fact?L("事实 / 这一栏还空着。","FACT / This box is still empty."):L("安排 / 这一栏还空着。","PROPOSAL / This box is still empty.");
+        return StoryCaseText.Fragment(m.Story,m.AtDesk,m.Source,part,DispatchTool.None,m.Turn);
     }
 }

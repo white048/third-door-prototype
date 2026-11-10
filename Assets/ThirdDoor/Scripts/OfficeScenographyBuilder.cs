@@ -2,7 +2,7 @@ using UnityEngine;
 
 public partial class SceneBootstrapper
 {
-    private Material officeStock,officeSteel,officeRed,officeGrey;
+    private Material officeStock,officeSteel,officeRed;
     private void BuildOfficeScenography(Transform parent)
     {
         var root=new GameObject("06 / An office that remembers").transform;root.SetParent(parent,false);
@@ -10,11 +10,11 @@ public partial class SceneBootstrapper
         officeStock.SetTexture("_BaseMap",paperGrain);officeStock.SetTextureScale("_BaseMap",new Vector2(2,2));
         officeSteel=CreateMat("Office / graphite steel",new Color(.12f,.135f,.13f),0);officeSteel.SetFloat("_Smoothness",.28f);
         officeRed=CreateMat("Office / red enamel",new Color(.66f,.075f,.045f),0);officeRed.SetFloat("_Smoothness",.25f);
-        officeGrey=CreateMat("Office / warm grey",new Color(.42f,.43f,.39f),0);officeGrey.SetFloat("_Smoothness",.05f);
-        root.gameObject.AddComponent<ExhibitionResourceLifetime>().Own(officeStock,officeSteel,officeRed,officeGrey);
+        root.gameObject.AddComponent<ExhibitionResourceLifetime>().Own(officeStock,officeSteel,officeRed);
         var visible=new GameObject("Office / working bays").transform;visible.SetParent(root,false);
         var desks=new Transform[2];var incoming=new GameObject[2][];var outgoing=new GameObject[2];var written=new GameObject[2];var taskBands=new GameObject[2];
         var pencilNotes=new GameObject[2];var pencilCrosses=new GameObject[2];
+        var returnedBands=new GameObject[2];var deskPens=new Transform[2];
         GameObject clutter=null,borrowed=null,original=null,contacts=null,printout=null;Transform handset=null;
         for(int voice=0;voice<2;voice++)
         {
@@ -36,6 +36,7 @@ public partial class SceneBootstrapper
             OfficeBox("Tray / right",tray,new Vector3(.33f,.055f,0),new Vector3(.025f,.11f,.67f),officeSteel,false);
             for(int part=0;part<2;part++)incoming[voice][part]=OfficePaper(tray,new Vector3(part*.025f,.035f+part*.017f,-.015f),new Vector2(.56f,.58f),part==0?"01 / FACT":"02 / PROPOSAL",part==0?ExhibitionDesign.Ink:ExhibitionDesign.Red,part==0?-4:3);
             taskBands[voice]=OfficeBox("Tray / task still assigned",tray,new Vector3(0,.084f,.02f),new Vector3(.61f,.012f,.10f),officeRed,false);
+            returnedBands[voice]=OfficeBox("Tray / returned band in motion",tray,new Vector3(0,.084f,.02f),new Vector3(.61f,.012f,.10f),officeRed,false);returnedBands[voice].SetActive(false);
             outgoing[voice]=OfficePaper(desk,new Vector3(voice==0?-.02f:.16f,1.084f,-.06f),new Vector2(voice==0?.60f:.44f,.60f),"OUT / 0"+(voice+1),ExhibitionDesign.Ink,-4);
             written[voice]=OfficePaper(desk,new Vector3(voice==0?-.04f:.14f,1.102f,-.04f),new Vector2(voice==0?.57f:.42f,.56f),"REPLY / REVERSE",ExhibitionDesign.Red,3);
             pencilNotes[voice]=OfficePaper(desk,new Vector3(voice==0?.02f:.18f,1.12f,-.21f),new Vector2(.37f,.24f),"YOU GUARANTEE",ExhibitionDesign.Ink,9);
@@ -46,7 +47,7 @@ public partial class SceneBootstrapper
             if(voice==0)
             {
                 handset=OfficePhone(desk,new Vector3(-.69f,1.09f,-.08f));
-                OfficeCup(desk,new Vector3(-.1f,1.1f,.27f));
+                OfficePickupSlip(desk);OfficeCup(desk,new Vector3(-.1f,1.09f,.33f));deskPens[voice]=OfficePencil(desk,new Vector3(.28f,1.095f,.30f));
                 original=OfficePaper(desk,new Vector3(.2f,1.17f,.28f),new Vector2(.56f,.68f),"FRI / DATED ORIGINAL",ExhibitionDesign.Red,-5);
                 OfficeBox("Original / binder",original.transform,new Vector3(0,.026f,.27f),new Vector3(.15f,.05f,.07f),officeSteel,false);
                 contacts=OfficePaper(desk,new Vector3(-.15f,1.17f,.02f),new Vector2(.70f,.64f),"CONTACT / FANG LAN",ExhibitionDesign.Red,7);
@@ -61,7 +62,7 @@ public partial class SceneBootstrapper
                 clutter=pile.gameObject;
                 borrowed=OfficeChair(desk,new Vector3(-.87f,0,-1.05f),156,officeRed);
                 printout=OfficePaper(desk,new Vector3(-.49f,1.09f,-.07f),new Vector2(.60f,.75f),"REVIEW / 14:30",ExhibitionDesign.Red,-6);
-                OfficePencil(desk,new Vector3(-.42f,1.13f,-.25f));
+                deskPens[voice]=OfficePencil(desk,new Vector3(-.42f,1.123f,-.25f));
             }
         }
         var carried=new GameObject[8];
@@ -71,7 +72,8 @@ public partial class SceneBootstrapper
         for(int i=0;i<4;i++)OfficeBox("Window / mullion",window,new Vector3(-2.1f+i*1.4f,0,-.07f),new Vector3(.065f,3.12f,.12f),officeSteel,false);
         for(int i=-1;i<=1;i++)OfficeBox("Window / transom",window,new Vector3(0,i*1.5f,-.07f),new Vector3(4.26f,.055f,.12f),officeSteel,false);
         OfficeFloorLabel(visible,new Vector3(-4.8f,.032f,2.7f),"01 / FANG LAN");OfficeFloorLabel(visible,new Vector3(4.8f,.033f,2.7f),"02 / HE CHUAN");
-        root.gameObject.AddComponent<OfficeScenography>().Configure(visible.gameObject,desks,incoming,outgoing,written,taskBands,pencilNotes,pencilCrosses,carried,clutter,borrowed,original,contacts,printout,handset,caseExitLegend);
+        var office=root.gameObject.AddComponent<OfficeScenography>();office.Configure(visible.gameObject,desks,incoming,outgoing,written,taskBands,pencilNotes,pencilCrosses,carried,clutter,borrowed,original,contacts,printout,handset,caseExitLegend);
+        office.ConfigureDeskReactions(returnedBands,deskPens);
     }
     private GameObject OfficeBox(string name,Transform parent,Vector3 at,Vector3 size,Material material,bool solid)
     {var box=LocalBox(name,parent,at,size,material);if(!solid)StripColliders(box);return box;}
@@ -92,6 +94,7 @@ public partial class SceneBootstrapper
         var chair=new GameObject("Office / a real chair").transform;chair.SetParent(parent,false);chair.localPosition=at;chair.localRotation=Quaternion.Euler(0,yaw,0);
         OfficeBox("Chair / seat",chair,new Vector3(0,.49f,0),new Vector3(.64f,.085f,.63f),material,true);
         OfficeBox("Chair / back",chair,new Vector3(0,.91f,.28f),new Vector3(.64f,.46f,.055f),material,true);
+        for(int x=-1;x<=1;x+=2)OfficeBox("Chair / back rail",chair,new Vector3(x*.25f,.73f,.28f),new Vector3(.04f,.50f,.04f),officeSteel,false);
         for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2)OfficeBox("Chair / leg",chair,new Vector3(x*.24f,.24f,z*.24f),new Vector3(.045f,.48f,.045f),officeSteel,false);
         return chair.gameObject;
     }
@@ -132,9 +135,15 @@ public partial class SceneBootstrapper
         OfficeBox("Keyboard / plate",parent,new Vector3(-.48f,1.09f,-.23f),new Vector3(.68f,.025f,.24f),officeSteel,false);
         for(int row=0;row<3;row++)OfficeBox("Keyboard / keys",parent,new Vector3(-.48f,1.108f,-.31f+row*.063f),new Vector3(.59f,.012f,.032f),officeStock,false);
     }
-    private void OfficePencil(Transform parent,Vector3 at)
+    private Transform OfficePencil(Transform parent,Vector3 at)
     {
-        var pencil=OfficeBox("Chuan / pencil",parent,at,new Vector3(.32f,.018f,.018f),officeRed,false);pencil.transform.localRotation=Quaternion.Euler(0,27,0);
+        var pencil=OfficeBox("Office / pencil",parent,at,new Vector3(.32f,.018f,.018f),officeRed,false);pencil.transform.localRotation=Quaternion.Euler(0,27,0);return pencil.transform;
+    }
+    private void OfficePickupSlip(Transform desk)
+    {
+        var slip=OfficePaper(desk,new Vector3(.05f,1.081f,.29f),new Vector2(.40f,.32f),"PRINT / 15:00",ExhibitionDesign.Ink,-3).transform;
+        var ring=new GameObject("Pickup / red pencil circle").AddComponent<LineRenderer>();ring.transform.SetParent(slip,false);ring.useWorldSpace=false;ring.loop=true;ring.sharedMaterial=printRed;ring.positionCount=32;ring.widthMultiplier=.006f;ring.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;
+        for(int i=0;i<32;i++){float a=i/32f*Mathf.PI*2;ring.SetPosition(i,new Vector3(.06f+Mathf.Cos(a)*.105f,.014f,-.015f+Mathf.Sin(a)*.055f));}
     }
     private void OfficeFloorLabel(Transform parent,Vector3 at,string label)
     {var print=CasePrint(label,parent,at,.17f,ExhibitionDesign.Ink);print.transform.localRotation=Quaternion.Euler(90,0,0);}

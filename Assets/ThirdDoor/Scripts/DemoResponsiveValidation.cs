@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using System.IO;
 
 public partial class DemoValidation
 {
@@ -55,10 +56,18 @@ public partial class DemoValidation
             Check(r.MessageFrom(lead).Turn==1,"first speaker does not know words not delivered yet");
             yield return DeckOpen(lead);var first=StoryFirst(lead);
             bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1);
-            if(pencil&&phase==0)
+            if(pencil&&(phase==0||scenario.Contains("repeat")&&phase==1))
             {
+                if(phase==1)Check(FindObjectOfType<OfficeScenography>().PencilCrossed(reply),"the previous scene's crossed promise is already on this desk");
                 yield return ComposePacket(DispatchFragment.Guess,DispatchFragment.None,DispatchTool.TakeOver,"48-pencil");
-                if(scenario.StartsWith("v13-"))yield return InspectDeliveredDesk(lead,"pencil");
+                if(OfficeSceneProbe)yield return InspectDeliveredDesk(lead,"pencil");
+                if(scenario.Contains("repeat")&&phase==1)
+                {
+                    int promises=0;foreach(var e in r.Correspondence)if(e.Provisional)promises++;
+                    Check(r.MessageFrom(lead).Assumed&&promises==2,"the second promise is an actual new provisional event, not a restored old note");
+                    Check((FindObjectOfType<OfficeScenography>().LastReaction(reply)&DeskReaction.Pencil)!=0,"a new guarantee reacts even when the old pencil paper was already visible");
+                    FindObjectOfType<NarrativeNotebook>().Close();yield return null;File.WriteAllLines(Path.Combine(output,"checks.txt"),checks);bool ok=checks.TrueForAll(s=>s.StartsWith("PASS"));Debug.Log("DEMO_VALIDATION / "+(ok?"PASS":"FAIL"));yield return new WaitForSecondsRealtime(.3f);Application.Quit(ok?0:2);yield break;
+                }
                 yield return ResponsiveAnswer(reply,0,ReplyTurn.Pencilled,true);yield return DeckOpen(lead);
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.Quote,"48-pencil-corrected");
                 yield return ResponsiveHandoff(lead,false);
@@ -72,7 +81,7 @@ public partial class DemoValidation
             {
                 if(!r.MessageFrom(lead).SourceChecked)yield return ComposePacket(DispatchFragment.None,DispatchFragment.None,DispatchTool.Check,"44-source");
                 yield return ComposePacket(first,DispatchFragment.None,DispatchTool.Pause,"44-first-item");
-                if(scenario.StartsWith("v13-"))yield return InspectDeliveredDesk(lead,"partial-"+phase);
+                if(OfficeSceneProbe)yield return InspectDeliveredDesk(lead,"partial-"+phase);
                 if(partial)
                 {
                     yield return ResponsiveAnswer(reply,0,first==DispatchFragment.Fact?ReplyTurn.Fact:ReplyTurn.Proposal,true);
@@ -85,7 +94,7 @@ public partial class DemoValidation
             else
             {
                 yield return ComposePacket(first,StoryOther(first),DispatchTool.TakeOver,"44-list");
-                if(scenario.StartsWith("v13-"))yield return InspectDeliveredDesk(lead,"assigned-"+phase);
+                if(OfficeSceneProbe)yield return InspectDeliveredDesk(lead,"assigned-"+phase);
                 yield return ResponsiveHandoff(lead,!scenario.Contains("uncarded"));
                 if(phase==2)Check(!(reply==0?r.RedConsents:r.BlueConsents),"returning a task before the person speaks cannot invent their consent");
             }
@@ -107,7 +116,7 @@ public partial class DemoValidation
             }
             FindObjectOfType<NarrativeNotebook>().Close();yield return null;
             Check(r.BothPlansVerified&&!r.CurrentTasks,"responsive scene still requires both real messages and returned tasks");
-            if(scenario.StartsWith("v13-"))yield return ProbeOfficeScene(phase);
+            if(OfficeSceneProbe)yield return ProbeOfficeScene(phase);
             yield return StoryBoard(phase);if(phase<2)yield return DeckNext(phase);
         }
         Check(r.RedConsents&&r.BlueConsents,"both people actually answer for their own part");
@@ -116,7 +125,7 @@ public partial class DemoValidation
         yield return DeckApproach(2);exit.Interact(player);yield return null;Click("Option 2");yield return new WaitForSecondsRealtime(3.1f);
         Check(r.Ending==RelationshipEnding.SharedTable&&ui.EndingVisible,"responsive three-scene route reaches an authored ending");
         Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
-        if(scenario.StartsWith("v13-"))yield return ProbeOfficeScene(3);
+        if(OfficeSceneProbe)yield return ProbeOfficeScene(3);
         yield return Shot("51-reply-ending");CheckTextLayout("reply ending");LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated reply ending");LocalizationManager.ToggleLanguage();yield return null;
         yield return ProbeRibbon("52-replies");var restart=new GameObject("Responsive restart probe").AddComponent<DemoRestartValidation>();restart.Configure(output,checks);
     }

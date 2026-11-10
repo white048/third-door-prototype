@@ -14,10 +14,11 @@ public class ExhibitionHUD : MonoBehaviour
     private RelationshipRun viewRun;
     private ExhibitionText viewLabel;
     public bool QuietView=>quietView;
-    public bool WorldPanelsHidden=>quietView&&player!=null&&player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&GameStateManager.Instance!=null&&!GameStateManager.Instance.Run.Ended&&GameStateManager.Instance.Run.Capacity>0&&GameStateManager.Instance.Run.Load<6;
+    public bool EndingFolded=>GameStateManager.Instance!=null&&GameStateManager.Instance.Run.Ended&&!endingRead;
+    public bool WorldPanelsHidden=>quietView&&player!=null&&player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&GameStateManager.Instance!=null&&(EndingFolded||!GameStateManager.Instance.Run.Ended&&GameStateManager.Instance.Run.Capacity>0&&GameStateManager.Instance.Run.Load<6);
     public void ConfigureWorldView(ExhibitionText label){viewLabel=label;}
     public void ToggleWorldView()
-    {if(player!=null&&player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&!GameStateManager.Instance.Run.Ended)quietView=!quietView;}
+    {if(player!=null&&player.ControlsEnabled&&!Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&(!GameStateManager.Instance.Run.Ended||EndingFolded))quietView=!quietView;}
     public void Configure(PlayerController p,ExhibitionText h,ExhibitionText c,GameObject ending,GameObject focus,GameObject intention,Font font)
     {player=p;help=h;chapter=c;endingCard=ending;crosshair=focus;objective=intention;Paused=false;}
     public void ConfigurePause(GameObject panel,Button resume,Button restart,Button quit,Button slower,Button faster,ExhibitionText sens,Button audio)
@@ -78,7 +79,7 @@ public class ExhibitionHUD : MonoBehaviour
         if(state==null)return;
         if(viewRun!=state.Run){viewRun=state.Run;quietView=state.Run.StoryDeck;}
         if(Input.GetKeyDown(KeyCode.H))ToggleWorldView();
-        if(viewLabel!=null){viewLabel.gameObject.SetActive(!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&!Paused&&!state.Run.Ended);viewLabel.text=quietView?NarrativeText.L("H / 展开目标与资源","H / SHOW GOALS & METERS"):NarrativeText.L("H / 收起目标与资源","H / QUIET VIEW");}
+        if(viewLabel!=null){viewLabel.gameObject.SetActive(!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!GetComponent<DialogueUI>().IsDialogueOpen&&!Paused&&(!state.Run.Ended||EndingFolded));viewLabel.text=NarrativeText.L("H / 切换目标与资源","H / TOGGLE GOALS & METERS");}
         bool ended=state.gameEnded;
         bool endingVisible=ended&&GetComponent<DialogueUI>().EndingVisible&&!GetComponent<DialogueUI>().IsDialogueOpen;
         if(endingVisible&&!Paused&&!NarrativeNotebook.Open&&!IntroSequence.IsActive&&DialogueUI.LastClosedFrame!=Time.frameCount)

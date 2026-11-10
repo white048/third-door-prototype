@@ -1,0 +1,23 @@
+{
+  "version": "14.0",
+  "sourceBaseCommit": "3a9ebf723ad000cfe04a5d7d87277e1c2efdccd7",
+  "sourceBranch": "codex/desk-reactions-v14",
+  "archive": "TheThirdDoor_Constructivist_v14_Preview.zip",
+  "sha256": "3F83C57DCCCBD034EEF27E75C49190EE571EC0D5F53FECBD5698D9EAF0CE8038",
+  "assemblySHA256": "C9473AEE092848ABD424D29BE1B35B5B0186B5613FE3D011F93A7225DDEC86B2",
+  "bytes": 49897853,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 18,
+  "nativePassed": 7454,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v14-office-room-en",
+    "passed": 827,
+    "assemblySHA256": "C9473AEE092848ABD424D29BE1B35B5B0186B5613FE3D011F93A7225DDEC86B2",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v14-3F83C57D",
+    "cleanMachine": false
+  },
+  "previousV13ArchivePreserved": true
+}

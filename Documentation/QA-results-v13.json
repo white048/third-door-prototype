@@ -1,0 +1,206 @@
+{
+  "version": "13.0",
+  "date": "2026-11-09T21:02:34.8323575Z",
+  "engine": "2022.3.62f3",
+  "build": "Original Windows player resources with newly compiled project assembly",
+  "runtimeCompilation": "Passed",
+  "editorCodeCompilation": "Passed with pinned Unity references",
+  "freshUnityBuild": "Not completed; inherited Windows preview player used",
+  "assemblySHA256": "CB106325D3CEDE15145BC66BACB217F8DE690238D533E0D43D4563B5D6DCFAD3",
+  "nativePassed": 7076,
+  "nativeScenarioCount": 16,
+  "cases": [
+    {
+      "scenario": "v13-office-tour-cn",
+      "passed": 71,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-tour-aspect-en",
+      "passed": 71,
+      "failed": 0,
+      "resolution": "1280x960",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-paper-cn",
+      "passed": 620,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-room-en",
+      "passed": 668,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-task-cn",
+      "passed": 653,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-pencil-reply-cn",
+      "passed": 642,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-partial-en",
+      "passed": 667,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-resume-en",
+      "passed": 227,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-room-aspect-cn",
+      "passed": 668,
+      "failed": 0,
+      "resolution": "1280x960",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-task-store-en",
+      "passed": 653,
+      "failed": 0,
+      "resolution": "1920x1080",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v13-office-room-fallback-en",
+      "passed": 668,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": true
+    },
+    {
+      "scenario": "v12-office-reverse-en",
+      "passed": 467,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v11-office-task-cn",
+      "passed": 495,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v10-office-paper-cn",
+      "passed": 277,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v8-dispatch-home-cn",
+      "passed": 138,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v4-save-resume-en",
+      "passed": 91,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    }
+  ],
+  "model": {
+    "passed": 573301,
+    "responsiveV12Passed": 17795,
+    "responsiveJourneys": 189,
+    "responsiveRandomJourneys": 180,
+    "storyV11Passed": 42906,
+    "caseDeckV9AndV10Passed": 24198,
+    "dispatchV8Passed": 83869,
+    "legacyCompatibilityPassed": 404533,
+    "storyJourneys": 247,
+    "storyRandomJourneys": 240
+  },
+  "text": {
+    "checks": 179793,
+    "distinctReachableAfterwords": 9,
+    "bothLanguages": true,
+    "method": "Authored text compiled against real model routes; location/contact/guarantee checks are repeated across saves, not independent playtest observations"
+  },
+  "story": {
+    "namedCharacters": 2,
+    "sharedOpening": 1,
+    "secondSceneVariants": 5,
+    "thirdSceneVariants": 5,
+    "previousMajorSharedAfterwords": 6,
+    "endingSlots": 7,
+    "cause": "Actual resolved actions; equipped preset names have no effect",
+    "locationPersistsAcrossSwaps": true,
+    "immutableRecordStamps": true,
+    "checkedOriginalHasMechanicalEffect": true,
+    "recipientPriorityChanges": true,
+    "finalHearingWindowChanges": true,
+    "saveVersion": 5,
+    "oldSaveRulesPreserved": true
+  },
+  "responsive": {
+    "contexts": 5,
+    "context": "Frozen when the person replies",
+    "completedIncomingChecksWrittenReply": true,
+    "earlyWrittenCarrySavesOneBaseBreath": true,
+    "highLoadPressurePreserved": true,
+    "finalConfirmationNotDiscounted": true,
+    "partialRepliesDoNotRewriteAfterLaterDelivery": true,
+    "receivedSideReopensReadOnly": true,
+    "nextActions": "Hear reply, return task, ask own confirmation or close",
+    "actionProofCancellationAndStaleChecks": true
+  },
+  "deck": {
+    "candidateCards": 9,
+    "equippedCards": 5,
+    "scenes": 3,
+    "usesPerScene": 1,
+    "maximumSwapsBetweenScenes": 1,
+    "randomDraw": false,
+    "newCurrencies": 0,
+    "newMetaSystems": 0
+  },
+  "scene": {
+    "workBays": 2,
+    "receivedPiecesMatchModel": true,
+    "writtenReplyRequiresActualCompleteTurn": true,
+    "taskBandsMatchLiveAssignment": true,
+    "borrowedChairRequiresActualDeskEvent": true,
+    "deskEndingUsesActualLocation": true,
+    "telephoneFollowsDirectInvite": true,
+    "quietViewChangesNoSaveFields": true,
+    "readableDeskInventory": true,
+    "realControllerCollisionAndRayChecks": true,
+    "continueReconstructsPhysicalState": true,
+    "additionalCurrencies": 0,
+    "changedRules": 0,
+    "saveVersion": 5
+  },
+  "visual": {
+    "newBitmapAssets": 0,
+    "existingImages": 4,
+    "reviewScreenshots": 7,
+    "changed": "Two furnished work bays; physical received pages, reverse replies, task bands, pencil corrections, dated original and contact sheets; borrowed chair, cleared desk and final printout; moving telephone receiver and connected cord; quiet world HUD and readonly desk inventory",
+    "referenceCollectionDistributed": false
+  },
+  "scope": "Eleven V13 native scenarios cover room tours, real collision and interaction rays, paper/desk/contact-phone/pencil branches, partial incoming words, active task assignment, real title Continue, 4:3, 1080p and missing art. Five selected regressions exercise V12 reverse speaker order, V11, V10, V8 and older save continuation. Desk reading, translation and view toggles are checked against the entire save JSON. Completed strips are scanned in both languages while virtualized. The existing rules are unchanged; model and text certificates are rerun. Counts include repeated state assertions, not independent human observations or fun ratings. V10 balance search remains historical evidence. No fresh Unity BuildPipeline build, clean-machine test, human blind test or Steam submission."
+}

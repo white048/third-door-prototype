@@ -33,11 +33,12 @@ public sealed class DemoCaseDeckResumeValidation : MonoBehaviour
         if(r.StoryDeck)Check(r.CurrentStory==StoryBeat.DeskReview&&r.StoryAtDesk&&r.History[0].Story==(int)StoryBeat.FirstPlan&&!r.History[0].AtDesk,"Continue preserves the moved meeting without rewriting earlier speech");
         if(r.ResponsiveDeck)Check(r.History[1].Turn==4&&r.History[3].Turn==3&&r.MessageFrom(1).Turn==3,"Continue restores a complete earlier reply and a partial current reply separately");
         Check(FindObjectOfType<PlayerController>().ControlsEnabled,"continued deck run restores exploration");
-        if(output.Contains("v13-"))
+        if(output.Contains("v13-")||output.Contains("v14-"))
         {
             var room=FindObjectOfType<OfficeScenography>();
             Check(room.Visible&&room.BorrowedChairVisible&&!room.ClutterVisible&&room.IncomingPieces(1)==1&&!room.WrittenVisible(1),"Continue rebuilds the cleared work bay, one received item and an unfinished reply from the checkpoint");
             Check(FindObjectOfType<ExhibitionHUD>().QuietView,"Continue restores a quiet room without carrying a previous menu's visibility");
+            if(output.Contains("v14-"))Check(room.ReactionsPlayed==0&&room.PendingReaction(0)==DeskReaction.None&&room.PendingReaction(1)==DeskReaction.None&&room.DeskMotionSettled,"Continue restores papers directly without replaying old responses or sounds");
         }
         var m=r.MessageFrom(0);var result=r.SendPacket(m.Id,DispatchFragment.Fact,DispatchFragment.None,DispatchTool.Reframe,1);
         Check(result!=null&&result.Combo==DispatchCombo.PacedReframe&&result.Completed&&r.DeckStock(DispatchTool.Pause)==0&&r.DeckStock(DispatchTool.Reframe)==0,"the saved setup still powers reframe without refunding either card");

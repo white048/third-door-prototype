@@ -14,22 +14,27 @@ public partial class DemoValidation
     private IEnumerator ReadDesk(int voice,string suffix)
     {
         var office=FindObjectOfType<OfficeScenography>();var at=voice==0?new Vector3(-6.6f,.05f,2.4f):new Vector3(8.55f,.05f,1.55f);
+        var expected=office.PendingReaction(voice)|office.ActiveReaction(voice);int played=office.ReactionsPlayed;
         yield return SceneWalk(at,office.DeskPosition(voice)+new Vector3(0,1.15f,0),"desk "+voice);
         yield return new WaitForEndOfFrame();Physics.SyncTransforms();var camera=player.PlayerCamera;
         bool hit=Physics.SphereCast(camera.transform.position,.28f,camera.transform.forward,out RaycastHit ray,5.5f,~0,QueryTriggerInteraction.Collide);
         var reader=hit?ray.collider.GetComponentInParent<OfficeDeskStation>():null;
         Check(reader!=null,"desk papers are reached by the actual interaction ray / "+voice);
+        if(OfficeMotionProbe)yield return ProbeDeskMotion(voice,expected,played,suffix);
         yield return Shot("60-desk-"+voice+"-"+suffix);
         if(reader==null)yield break;
         string before=JsonUtility.ToJson(state.Run.ExportSave());reader.Interact(player);yield return null;yield return new WaitForEndOfFrame();
         Check(ui.IsDeskReading&&!player.ControlsEnabled,"desk paper opens its own readonly inventory instead of the card hand");CheckTextLayout("desk paper reader");
-        LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated desk paper reader");LocalizationManager.ToggleLanguage();yield return null;
+        if(OfficeMotionProbe)CheckDeskWords(voice);
+        LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated desk paper reader");if(OfficeMotionProbe)CheckDeskWords(voice);LocalizationManager.ToggleLanguage();yield return null;
         yield return Shot("61-desk-read-"+voice+"-"+suffix);Click("Continue feedback");yield return null;
         Check(player.ControlsEnabled&&JsonUtility.ToJson(state.Run.ExportSave())==before,"reading and translating a physical desk changes no letter, card or resource");
+        if(OfficeMotionProbe){int now=office.ReactionsPlayed;yield return new WaitForSecondsRealtime(.12f);Check(office.ReactionsPlayed==now&&office.PendingReaction(voice)==DeskReaction.None,"rereading a settled desk cannot replay its gesture or sound");}
     }
     private IEnumerator InspectDeliveredDesk(int source,string label)
     {
         var r=state.Run;string before=JsonUtility.ToJson(r.ExportSave());
+        if(OfficeMotionProbe){yield return new WaitForEndOfFrame();var waiting=FindObjectOfType<OfficeScenography>();Check(waiting.PendingReaction(1-source)!=DeskReaction.None&&waiting.ActiveReaction(1-source)==DeskReaction.None,"new desk response waits behind the actual receipt until the world can be seen");}
         FindObjectOfType<NarrativeNotebook>().Close();yield return null;
         var scene=FindObjectOfType<OfficeScenography>();var m=r.MessageFrom(source);
         Check(scene.IncomingPieces(1-source)==((m.PublicProgress&1)+((m.PublicProgress&2)>>1)),"mid-delivery tray shows only received pieces / "+label);
@@ -44,6 +49,8 @@ public partial class DemoValidation
         yield return null;yield return new WaitForEndOfFrame();
         var scene=FindObjectOfType<OfficeScenography>();var r=state.Run;var view=FindObjectOfType<ExhibitionHUD>();
         Check(scene!=null&&scene.Visible,"work case has two distinct physical work bays");
+        if(OfficeMotionProbe)Check(scene.DeskFoleyReady,"both work bays have positional paper, binder and graphite sounds");
+        if(OfficeMotionProbe&&phase==-1&&scenario.Contains("tour"))ExportDeskAudio();
         Check(scene.BorrowedChairVisible==r.StoryAtDesk&&scene.ClutterVisible!=r.StoryAtDesk,"cleared desk and borrowed chair match the actual meeting location");
         Check(scene.ContactsVisible==(r.StoryAt(1)==StoryBeat.ContactSheet||r.CurrentStory==StoryBeat.DirectInvite),"contact papers appear only after the corresponding event");
         Check(scene.OriginalVisible==(r.StoryAt(1)==StoryBeat.DatedNotice||r.CurrentStory==StoryBeat.PostedPlan),"dated original follows the actual paper trail");
@@ -66,7 +73,7 @@ public partial class DemoValidation
             Check(!view.QuietView&&!view.WorldPanelsHidden,"H control restores goals and meters");CheckTextLayout("expanded world HUD");
             view.ToggleWorldView();yield return null;Check(JsonUtility.ToJson(r.ExportSave())==before,"view control never changes game state");
         }
-        bool folded=phase==3;if(folded){view.ToggleEndingOverlay();yield return null;}
+        bool folded=phase==3;if(folded){view.ToggleEndingOverlay();yield return null;if(OfficeMotionProbe){string saved=JsonUtility.ToJson(r.ExportSave());Check(view.WorldPanelsHidden,"folding the ending restores a quiet view of the room");view.ToggleWorldView();yield return null;Check(!view.WorldPanelsHidden,"H can expand meters after the ending is folded");view.ToggleWorldView();yield return null;Check(view.WorldPanelsHidden&&JsonUtility.ToJson(r.ExportSave())==saved,"ending view controls change no agreement or resource");}}
         if(phase==3)
         {
             yield return SceneWalk(new Vector3(2.9f,.05f,7),blue.transform.position+Vector3.up,"behind the meeting table");
@@ -102,6 +109,7 @@ public partial class DemoValidation
         Check(JsonUtility.ToJson(state.Run.ExportSave())==before,"walking and inspecting the room cannot manufacture a story event");
         var home=new RelationshipRun(CaseId.Home);state.RestoreRun(home);yield return null;Check(!scene.Visible,"switching to family case removes all office colliders and props");
         state.RestoreRun(RelationshipRun.DeckCase());yield return null;Check(scene.Visible&&!scene.BorrowedChairVisible&&!scene.PhoneLifted&&scene.IncomingPieces(0)==0&&scene.IncomingPieces(1)==0,"new game clears physical history, borrowed chair and off-hook telephone");
+        if(OfficeMotionProbe)Check(scene.ReactionsPlayed==0&&scene.PendingReaction(0)==DeskReaction.None&&scene.PendingReaction(1)==DeskReaction.None&&scene.DeskMotionSettled,"new game has no old desk gestures or moving bands");
         File.WriteAllLines(Path.Combine(output,"checks.txt"),checks);bool ok=checks.TrueForAll(s=>s.StartsWith("PASS"));Debug.Log("DEMO_VALIDATION / "+(ok?"PASS":"FAIL"));yield return new WaitForSecondsRealtime(.3f);Application.Quit(ok?0:2);
     }
 }
