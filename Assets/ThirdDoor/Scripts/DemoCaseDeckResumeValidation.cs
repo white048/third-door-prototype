@@ -33,7 +33,7 @@ public sealed class DemoCaseDeckResumeValidation : MonoBehaviour
         if(r.StoryDeck)Check(r.CurrentStory==StoryBeat.DeskReview&&r.StoryAtDesk&&r.History[0].Story==(int)StoryBeat.FirstPlan&&!r.History[0].AtDesk,"Continue preserves the moved meeting without rewriting earlier speech");
         if(r.ResponsiveDeck)Check(r.History[1].Turn==4&&r.History[3].Turn==3&&r.MessageFrom(1).Turn==3,"Continue restores a complete earlier reply and a partial current reply separately");
         Check(FindObjectOfType<PlayerController>().ControlsEnabled,"continued deck run restores exploration");
-        bool draftProbe=output.Contains("v18-")||output.Contains("v19-"),recipientProbe=output.Contains("v16-")||output.Contains("v17-")||draftProbe;
+        bool draftProbe=output.Contains("v18-")||output.Contains("v19-")||output.Contains("v20-"),recipientProbe=output.Contains("v16-")||output.Contains("v17-")||draftProbe;
         bool aftermathProbe=output.Contains("v15-")||recipientProbe,motionProbe=output.Contains("v14-")||aftermathProbe;
         if(output.Contains("v13-")||motionProbe)
         {
@@ -44,12 +44,13 @@ public sealed class DemoCaseDeckResumeValidation : MonoBehaviour
             if(aftermathProbe)Check(room.AftermathVisible&&room.AftermathKind==OfficeAftermathKind.Desk&&room.AftermathHeading=="REVIEW HERE","Continue rebuilds the actual meeting notice as well as the desk");
         }
         if(recipientProbe){var room=FindObjectOfType<OfficeScenography>();Check(room.RecipientMemory(1).Contains("NO FACT"),"Continue restores the reply made before its fact arrived");}
-        if(output.Contains("v19-"))
+        if(output.Contains("v19-")||output.Contains("v20-"))
         {
             var room=FindObjectOfType<OfficeScenography>();var aside=FindObjectOfType<OfficeAsideView>();
             Check(room.EarlierPaperVisible(1)&&room.EarlierPaperPieces(1)==2,"Continue reconstructs the previous trip's actual two-item pocket");
             Check(!aside.Visible&&aside.ShownCount==0,"Continue never replays an old remark as a new character response");
             Check(room.OpenCornerVisible(1)&&!room.SplitClipsVisible(1)&&!room.OwnerTabVisible(1),"Continue distinguishes this scene's half page from the older complete copy");
+            if(output.Contains("v20-"))Check(room.LampAtList&&room.WorkingPropAtTarget(1)&&!room.CupCornerCleared,"Continue directly reconstructs the partial-page lamp and unoccupied cup corner without replay");
         }
         var m=r.MessageFrom(0);var result=r.SendPacket(m.Id,DispatchFragment.Fact,DispatchFragment.None,DispatchTool.Reframe,1);
         Check(result!=null&&result.Combo==DispatchCombo.PacedReframe&&result.Completed&&r.DeckStock(DispatchTool.Pause)==0&&r.DeckStock(DispatchTool.Reframe)==0,"the saved setup still powers reframe without refunding either card");

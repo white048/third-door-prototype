@@ -84,6 +84,7 @@ public sealed partial class OfficeScenography
                 if(!WrittenVisible(v))cue&=~DeskReaction.Reply;if(!PencilCrossed(v))cue&=~DeskReaction.Correction;if(oldTask[v])cue&=~DeskReaction.ReturnedTask;
                 if(cue==DeskReaction.None)continue;
                 activeDesk[v]=lastDesk[v]=cue;deskTime[v]=0;ReactionsPlayed++;
+                BeginWorkingGesture(v);
                 PresentDeskAside(v,cue);
                 if((cue&DeskReaction.ReturnedTask)!=0)returnPose[v].Target.gameObject.SetActive(true);
                 int clip=(cue&DeskReaction.ReturnedTask)!=0?1:(cue&(DeskReaction.Correction|DeskReaction.Pencil))!=0?2:0;
@@ -100,6 +101,7 @@ public sealed partial class OfficeScenography
             if((flags&DeskReaction.ReturnedTask)!=0){var pose=returnPose[v];pose.Target.localPosition=pose.At+new Vector3(.12f*t,.08f*wave,-.26f*t);pose.Target.localRotation=pose.Rotation*Quaternion.Euler(0,-20*t,0);pose.Target.localScale=new Vector3(pose.Size.x*(1-.8f*t),pose.Size.y,pose.Size.z);}
             penPose[v].Target.localRotation=penPose[v].Rotation*Quaternion.Euler(0,(v==0?-7:11)*wave,0);
             PresentTraceGesture(v,flags,wave,t);
+            PresentWorkingGesture(v,t);
             if(t>=1){ResetDeskPose(v);activeDesk[v]=DeskReaction.None;}
         }
     }
@@ -119,9 +121,9 @@ public sealed partial class OfficeScenography
     }
     private bool DeskWorldOpen()=>reactionPlayer!=null&&reactionPlayer.ControlsEnabled&&!ExhibitionHUD.Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!reactionDialogue.IsDialogueOpen&&(!GameStateManager.Instance.Run.Ended||reactionHud.EndingFolded);
     private void ResetDeskPose(int v)
-    {foreach(var pose in pagePose[v])pose.Reset();replyPose[v].Reset();returnPose[v].Reset();returnPose[v].Target.gameObject.SetActive(false);notePose[v].Reset();crossPose[v].Reset();penPose[v].Reset();ResetRecipientPose(v);ResetTracePose(v);}
+    {foreach(var pose in pagePose[v])pose.Reset();replyPose[v].Reset();returnPose[v].Reset();returnPose[v].Target.gameObject.SetActive(false);notePose[v].Reset();crossPose[v].Reset();penPose[v].Reset();ResetRecipientPose(v);ResetTracePose(v);SetWorkingPose(v);}
     private bool Settled(int v)
-    {return activeDesk[v]==DeskReaction.None&&pagePose[v][0].Settled&&pagePose[v][1].Settled&&replyPose[v].Settled&&returnPose[v].Settled&&!returnPose[v].Target.gameObject.activeSelf&&notePose[v].Settled&&crossPose[v].Settled&&penPose[v].Settled&&RecipientPoseSettled(v)&&TracePoseSettled(v);}
+    {return activeDesk[v]==DeskReaction.None&&pagePose[v][0].Settled&&pagePose[v][1].Settled&&replyPose[v].Settled&&returnPose[v].Settled&&!returnPose[v].Target.gameObject.activeSelf&&notePose[v].Settled&&crossPose[v].Settled&&penPose[v].Settled&&RecipientPoseSettled(v)&&TracePoseSettled(v)&&WorkingPoseSettled;}
     private static AudioClip MakeDeskSound(int kind)
     {
         const int rate=22050;int count=kind==1?2205:3969;var data=new float[count];var random=new System.Random(141+kind);float last=0,low=0;

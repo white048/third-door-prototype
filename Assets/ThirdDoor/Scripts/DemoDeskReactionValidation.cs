@@ -45,6 +45,7 @@ public partial class DemoValidation
         }
         yield return new WaitForSecondsRealtime(1);
         Check(room.DeskMotionSettled,"paper, pencil and returned band settle at their authored positions");
+        if(OfficeWorkProbe)Check(room.WorkingPropAtTarget(voice),"the viewed person's cup or lamp finishes at its actual work pose");
         Check(JsonUtility.ToJson(state.Run.ExportSave())==save,"a desk response cannot complete a message or change a resource");
     }
 }

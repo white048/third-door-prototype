@@ -26,6 +26,16 @@ public partial class DemoValidation
                 if(scenario.Contains("pencil-reply")){Click("Deck choice / Boundary");Click("Deck choice / TakeOver");yield return null;}
                 if(scenario.Contains("mixed")){Click("Deck choice / Listen");Click("Deck choice / Quote");yield return null;Check((panel.DraftMask&(1<<((int)DispatchTool.Quote-1)))!=0&&(panel.DraftMask&(1<<((int)DispatchTool.Listen-1)))==0,"a custom mixed hand replaces the preset's listen with quote");}
             }
+            else if(scenario.Contains("quote-turn")&&state.Run.Phase==1)
+            {
+                Click("Deck choice / Boundary");Click("Deck choice / Reframe");yield return null;
+                Check(RelationshipRun.BitCount(panel.DraftMask^state.Run.DeckMask)==2,"one actual swap changes an original-word hand into a pacing hand");
+            }
+            else if(scenario.Contains("room-quote")&&state.Run.Phase==1)
+            {
+                Click("Deck choice / Listen");Click("Deck choice / Quote");yield return null;
+                Check(RelationshipRun.BitCount(panel.DraftMask^state.Run.DeckMask)==2,"one actual swap brings quote into the desk-review hand");
+            }
             else if(scenario.Contains("swap")&&state.Run.Phase==1)
             {
                 Click("Deck choice / Pause");Click("Deck choice / Listen");yield return null;

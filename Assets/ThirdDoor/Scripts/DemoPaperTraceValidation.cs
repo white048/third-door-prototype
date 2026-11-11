@@ -6,6 +6,7 @@ public partial class DemoValidation
     private void CheckPaperTrace(int voice)
     {
         var r=state.Run;var room=FindObjectOfType<OfficeScenography>();var m=r.MessageFrom(1-voice);
+        if(OfficeWorkProbe)CheckWorkingState(voice);
         int arrivals=0;bool quoted=false;
         foreach(var e in r.Correspondence)if(m!=null&&e.MessageId==m.Id&&e.Packet&&(e.PublicAfter&~e.PublicBefore)!=0)
         {arrivals++;if(e.Combo==DispatchCombo.CheckedQuote)quoted=true;}
@@ -31,7 +32,8 @@ public partial class DemoValidation
         Check(view.Visible&&view.Voice==voice&&view.Kind==expected,"actual visible desk gesture carries this person's matching short remark / kind="+view.Kind+" expected="+expected+" voice="+view.Voice+" time="+view.Elapsed+" gaze="+FindObjectOfType<OfficeScenography>().CanPresentDesk(voice)+" controls="+player.ControlsEnabled);
         string before=JsonUtility.ToJson(r.ExportSave());int count=view.ShownCount;
         CheckTextLayout("actual desk aside");LocalizationManager.ToggleLanguage();yield return null;
-        Check(view.Words==OfficeAsideText.Words(expected,voice),"language switch keeps the same actual remark and speaker");CheckTextLayout("translated actual aside");
+        Check(view.Context!=null&&view.Context.Kind==expected&&view.Context.Voice==voice&&view.Words==OfficeContextualAsideText.Words(view.Context),"language switch keeps the same captured remark, history and speaker");CheckTextLayout("translated actual aside");
+        if(OfficeWorkProbe)yield return ProbeWorkingAside(view,voice);
         LocalizationManager.ToggleLanguage();yield return null;
         var hud=FindObjectOfType<ExhibitionHUD>();hud.SetPaused(true);yield return null;float paused=view.Elapsed;
         yield return new WaitForSecondsRealtime(.08f);
@@ -40,6 +42,7 @@ public partial class DemoValidation
     }
     private IEnumerator ProbeAsideTypesetting()
     {
+        if(OfficeWorkProbe){yield return ProbeContextTypesetting();yield break;}
         var view=FindObjectOfType<OfficeAsideView>();var panel=view.GetComponent<CanvasGroup>();var label=GameObject.Find("Office aside words").GetComponent<ExhibitionText>();
         string saved=JsonUtility.ToJson(state.Run.ExportSave());int count=view.ShownCount;
         // A rendering catalogue, not a fabricated event in the journey.

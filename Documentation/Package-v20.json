@@ -1,0 +1,23 @@
+{
+  "version": "20.0",
+  "sourceBaseCommit": "200a6f0e785f03af781682138ce1ea4bdd3b55f5",
+  "sourceBranch": "codex/workday-reactions-v20",
+  "archive": "TheThirdDoor_Constructivist_v20_Preview.zip",
+  "sha256": "11D5C3FE37F4468AF4FCF4BD8860EF04443107A8382E445793D7CF3FB5A25A7E",
+  "assemblySHA256": "045C78F6490D8B9F59F9ED4E7C829F9BF07711F23A4C07C0F7C780107A6C182C",
+  "bytes": 53098013,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 13483,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v20-office-ending-loop-en",
+    "passed": 1127,
+    "assemblySHA256": "045C78F6490D8B9F59F9ED4E7C829F9BF07711F23A4C07C0F7C780107A6C182C",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v20-11D5C3FE",
+    "cleanMachine": false
+  },
+  "previousV19ArchivePreserved": true
+}

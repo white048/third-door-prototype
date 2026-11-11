@@ -15,6 +15,7 @@ public partial class SceneBootstrapper
         var desks=new Transform[2];var incoming=new GameObject[2][];var outgoing=new GameObject[2];var written=new GameObject[2];var taskBands=new GameObject[2];
         var pencilNotes=new GameObject[2];var pencilCrosses=new GameObject[2];
         var returnedBands=new GameObject[2];var deskPens=new Transform[2];
+        Transform workCup=null,workLamp=null;
         GameObject clutter=null,borrowed=null,original=null,contacts=null,printout=null;Transform handset=null;
         for(int voice=0;voice<2;voice++)
         {
@@ -28,7 +29,7 @@ public partial class SceneBootstrapper
             OfficeBox("Desk / crossbar",desk,new Vector3(0,.32f,.39f),new Vector3(2.05f,.045f,.045f),voice==0?officeRed:officeSteel,false);
             OfficeChair(desk,new Vector3(.12f,0,.99f),0,voice==0?officeRed:officeSteel);
             CasePrint(voice==0?"FANG LAN / PRINT PICKUP":"HE CHUAN / CURRENT DRAFT",desk,new Vector3(0,.48f,-.57f),.09f,ExhibitionDesign.Ink);
-            OfficeLamp(desk,new Vector3(voice==0?.92f:-.86f,1.08f,voice==0?.39f:.2f),voice==0?officeRed:officeSteel);
+            var lamp=OfficeLamp(desk,new Vector3(voice==0?.92f:-.86f,1.08f,voice==0?.39f:.2f),voice==0?officeRed:officeSteel);if(voice==1)workLamp=lamp;
             incoming[voice]=new GameObject[2];
             var tray=new GameObject("Desk / incoming tray").transform;tray.SetParent(desk,false);tray.localPosition=new Vector3(voice==0?.68f:.76f,1.09f,-.12f);
             OfficeBox("Tray / base",tray,Vector3.zero,new Vector3(.67f,.025f,.67f),officeSteel,false);
@@ -47,7 +48,7 @@ public partial class SceneBootstrapper
             if(voice==0)
             {
                 handset=OfficePhone(desk,new Vector3(-.69f,1.09f,-.08f));
-                OfficePickupSlip(desk);OfficeCup(desk,new Vector3(-.1f,1.09f,.33f));deskPens[voice]=OfficePencil(desk,new Vector3(.28f,1.095f,.30f));
+                OfficePickupSlip(desk);workCup=OfficeCup(desk,new Vector3(-.1f,1.09f,.33f));deskPens[voice]=OfficePencil(desk,new Vector3(.28f,1.095f,.30f));
                 original=OfficePaper(desk,new Vector3(.2f,1.17f,.28f),new Vector2(.56f,.68f),"FRI / DATED ORIGINAL",ExhibitionDesign.Red,-5);
                 OfficeBox("Original / binder",original.transform,new Vector3(0,.026f,.27f),new Vector3(.15f,.05f,.07f),officeSteel,false);
                 contacts=OfficePaper(desk,new Vector3(-.15f,1.17f,.02f),new Vector2(.70f,.64f),"CONTACT / FANG LAN",ExhibitionDesign.Red,7);
@@ -77,6 +78,7 @@ public partial class SceneBootstrapper
         BuildOfficeAftermath(visible,office,desks,deskPens[1].parent);
         BuildOfficeRecipientView(office,desks);
         BuildOfficePaperTraces(visible,office,desks);
+        office.ConfigureWorkingProps(workCup,workLamp);
     }
     private GameObject OfficeBox(string name,Transform parent,Vector3 at,Vector3 size,Material material,bool solid)
     {var box=LocalBox(name,parent,at,size,material);if(!solid)StripColliders(box);return box;}
@@ -101,19 +103,21 @@ public partial class SceneBootstrapper
         for(int x=-1;x<=1;x+=2)for(int z=-1;z<=1;z+=2)OfficeBox("Chair / leg",chair,new Vector3(x*.24f,.24f,z*.24f),new Vector3(.045f,.48f,.045f),officeSteel,false);
         return chair.gameObject;
     }
-    private void OfficeLamp(Transform parent,Vector3 at,Material material)
+    private Transform OfficeLamp(Transform parent,Vector3 at,Material material)
     {
         var lamp=new GameObject("Office / task lamp").transform;lamp.SetParent(parent,false);lamp.localPosition=at;
         OfficeCylinder("Lamp / foot",lamp,new Vector3(0,.025f,0),new Vector3(.26f,.025f,.26f),material);
         OfficeBox("Lamp / stem",lamp,new Vector3(0,.24f,.03f),new Vector3(.03f,.44f,.03f),officeSteel,false);
         var shade=OfficeCylinder("Lamp / shade",lamp,new Vector3(-.08f,.46f,-.05f),new Vector3(.28f,.065f,.28f),material);shade.transform.localRotation=Quaternion.Euler(0,0,22);
         var glow=CreateLight("Office / paper bounce",Vector3.zero,new Color(1,.87f,.64f),.42f,2.8f,lamp);glow.transform.localPosition=new Vector3(-.08f,.30f,-.13f);glow.shadows=LightShadows.None;
+        return lamp;
     }
-    private void OfficeCup(Transform parent,Vector3 at)
+    private Transform OfficeCup(Transform parent,Vector3 at)
     {
-        OfficeCylinder("Fang / coffee cup",parent,at+Vector3.up*.09f,new Vector3(.17f,.09f,.17f),officeRed);
-        OfficeCylinder("Coffee / dark surface",parent,at+Vector3.up*.183f,new Vector3(.13f,.002f,.13f),printInk);
-        OfficeBox("Cup / handle",parent,at+new Vector3(.12f,.1f,0),new Vector3(.08f,.08f,.04f),officeRed,false);
+        var cup=new GameObject("Fang / movable coffee cup").transform;cup.SetParent(parent,false);cup.localPosition=at;
+        OfficeCylinder("Fang / coffee cup",cup,Vector3.up*.09f,new Vector3(.17f,.09f,.17f),officeRed);
+        OfficeCylinder("Coffee / dark surface",cup,Vector3.up*.183f,new Vector3(.13f,.002f,.13f),printInk);
+        OfficeBox("Cup / handle",cup,new Vector3(.12f,.1f,0),new Vector3(.08f,.08f,.04f),officeRed,false);return cup;
     }
     private Transform OfficePhone(Transform parent,Vector3 at)
     {

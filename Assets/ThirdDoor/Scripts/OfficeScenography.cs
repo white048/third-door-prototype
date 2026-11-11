@@ -38,7 +38,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
     }
     private void LateUpdate()
     {
-        Refresh();RefreshAftermath();RefreshRecipientView();RefreshPaperTraces();TickDeskReactions();if(!Visible)return;
+        Refresh();RefreshAftermath();RefreshRecipientView();RefreshPaperTraces();RefreshWorkingProps();TickDeskReactions();if(!Visible)return;
         var at=lifted?new Vector3(.16f,.08f,-.24f):new Vector3(0,.18f,.12f);
         var angle=lifted?Quaternion.Euler(0,-18,0):Quaternion.identity;
         handset.localPosition=Vector3.Lerp(handset.localPosition,at,Time.deltaTime*6);
@@ -85,7 +85,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
     }
     public string Describe(int voice)
     {
-        string objectLine=voice==0?(PhoneLifted?L("听筒放在座机旁，这通电话由方岚自己打。","The receiver rests beside the phone. Fang makes this call herself."):OriginalVisible?L("带日期的原件夹在回执后，杯子搁在一旁。","The dated original is clipped behind the receipt. The cup is beside it."):ContactsVisible?L("旧联系人表压在新版下面，新名字是方岚。","The old contact sheet is under the new one. The new name is Fang Lan."):L("咖啡压着纸角，红笔圈了三点送印。","Coffee holds a paper corner down. A red pen circles the three o'clock pickup."))
+        string objectLine=voice==0?(PhoneLifted?L("听筒放在座机旁，这通电话由方岚自己打。","The receiver rests beside the phone. Fang makes this call herself."):OriginalVisible?L("带日期的原件夹在回执后，杯子搁在一旁。","The dated original is clipped behind the receipt. The cup is beside it."):ContactsVisible?L("旧联系人表压在新版下面，新名字是方岚。","The old contact sheet is under the new one. The new name is Fang Lan."):WorkingCupLine())
             :BorrowedChairVisible?L("桌面清出了位置，第二把椅子借来了。","The desk is cleared. A second chair has been borrowed."):L("第一段还在屏幕上，键盘旁摊着几张草稿。","The first paragraph is on the screen. Draft pages lie beside the keyboard.");
         objectLine=AftermathDeskLine(voice,objectLine);
         if(GameStateManager.Instance.Run.Ended)objectLine=OfficeClosingText.Action(GameStateManager.Instance.Run,voice);

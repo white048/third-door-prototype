@@ -51,12 +51,14 @@ public partial class DemoValidation
         int preset=scenario.Contains("room")||scenario.Contains("partial")||scenario.Contains("resume")?1:scenario.Contains("task")||scenario.Contains("uncarded")?2:0;
         int lead=scenario.Contains("reverse")?1:0,reply=1-lead;bool pencil=scenario.Contains("pencil-reply");
         bool changedApproach=scenario.Contains("room-turn");
+        bool pacingSwitch=scenario.Contains("quote-turn"),quoteSwitch=scenario.Contains("room-quote");
         bool plain=scenario.Contains("basic");
         var expectedEnding=scenario.Contains("ending-plan")?RelationshipEnding.FalsePeace:scenario.Contains("ending-loop")?RelationshipEnding.Loop:scenario.Contains("ending-alliance")?RelationshipEnding.Alliance:RelationshipEnding.SharedTable;
         bool continuing=expectedEnding!=RelationshipEnding.SharedTable;
         for(int phase=0;phase<3;phase++)
         {
             int playPreset=changedApproach&&phase>0?2:preset;
+            if(phase>0){if(pacingSwitch)playPreset=1;if(quoteSwitch)playPreset=0;}
             if(r.CanRest&&!(continuing&&phase==2))yield return RestAtBench(phase*2);
             int leadOption=pencil&&phase==0?1:phase==0||scenario.Contains("misorder")&&phase==1?0:lead==0?1:2;
             if(continuing&&phase==2)leadOption=0;
@@ -142,7 +144,7 @@ public partial class DemoValidation
             if(!partial&&!contactGap&&!(pencil&&phase==0))yield return ResponsiveAnswer(reply,replyOption,ReplyTurn.Complete,false);
             else {FindObjectOfType<NarrativeNotebook>().Close();yield return null;}
             if(!partial&&!contactGap&&!(pencil&&phase==0))Check(r.MessageFrom(reply).SourceChecked,"a complete written reply is checked at the speaker");
-            yield return StoryDeliver(reply,plain||changedApproach&&phase>0?DispatchTool.None:preset==1?DispatchTool.Listen:DispatchTool.Receipt,"50-reply-delivery",true);
+            yield return StoryDeliver(reply,plain||(changedApproach||quoteSwitch)&&phase>0?DispatchTool.None:preset==1?DispatchTool.Listen:DispatchTool.Receipt,"50-reply-delivery",true);
             if(!continuing&&phase==2&&r.CanReconfirmPlan(lead))
             {
                 yield return ResponsiveConfirm(lead);
