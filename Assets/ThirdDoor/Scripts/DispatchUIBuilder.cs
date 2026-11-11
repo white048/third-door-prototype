@@ -33,8 +33,12 @@ public partial class SceneBootstrapper
         var close=Button(sheet.transform,"Close dispatch composer","",new Vector2(315,870),new Vector2(535,67),Ink,Paper,chineseUiFont);
         var send=Button(sheet.transform,"Proof composed packet","",new Vector2(925,870),new Vector2(810,67),Red,Paper,chineseUiFont);
         var hear=Button(sheet.transform,"Hear recipient now","",new Vector2(925,800),new Vector2(810,45),Ink,Paper,chineseUiFont);
+        var swap=Button(sheet.transform,"Swap dispatch order","",new Vector2(310,870),new Vector2(250,67),Ink,Paper,chineseUiFont);
+        var undo=Button(sheet.transform,"Undo dispatch draft","",new Vector2(585,870),new Vector2(250,67),Ink,Paper,chineseUiFont);
+        swap.GetComponentInChildren<ExhibitionText>().fontSize=20;undo.GetComponentInChildren<ExhibitionText>().fontSize=20;
         var composer=veil.gameObject.AddComponent<DispatchComposer>();
         composer.Configure(veil.gameObject,folio,controller,parts,tools,send,close,clear,heading,actor,status,packet,cost,reaction,help);folio.ConfigureComposer(composer);
         composer.ConfigureReceipt(DispatchReceiptView.Create(sheet.transform,chineseUiFont),hear);
+        composer.ConfigureDraftEditor(swap,undo);
     }
 }

@@ -21,7 +21,8 @@ public partial class DemoValidation : MonoBehaviour
     private bool OfficeMotionProbe=>scenario.StartsWith("v14-")||OfficeAftermathProbe;
     private bool OfficeAftermathProbe=>scenario.StartsWith("v15-")||OfficeRecipientProbe;
     private bool OfficeRecipientProbe=>scenario.StartsWith("v16-")||OfficeClosingProbe;
-    private bool OfficeClosingProbe=>scenario.StartsWith("v17-");
+    private bool OfficeClosingProbe=>scenario.StartsWith("v17-")||OfficeDraftProbe;
+    private bool OfficeDraftProbe=>scenario.StartsWith("v18-");
     public static void AttachIfRequested(GameObject root)
     {
         if(attached)return;
@@ -155,7 +156,7 @@ public partial class DemoValidation : MonoBehaviour
         foreach(var door in FindObjectsOfType<DoorDialogue>())
         {if(door.Actor==DialogueActor.RedDoor)red=door;else if(door.Actor==DialogueActor.BlueDoor)blue=door;else exit=door;}
         if(OfficeSceneProbe)
-        {yield return ProbeOfficeScene(-1);if(scenario.Contains("tour")){yield return RunOfficeTour();yield break;}if(OfficeClosingProbe&&scenario.Contains("end-")){yield return RunEarlyClosing();yield break;}if(OfficeClosingProbe&&scenario.Contains("active-")){yield return RunActiveQuestionProbe();yield break;}yield return RunResponsiveDemo();yield break;}
+        {yield return ProbeOfficeScene(-1);if(OfficeDraftProbe&&scenario.Contains("draft")){yield return RunDraftEditorProbe();yield break;}if(scenario.Contains("tour")){yield return RunOfficeTour();yield break;}if(OfficeClosingProbe&&scenario.Contains("end-")){yield return RunEarlyClosing();yield break;}if(OfficeClosingProbe&&scenario.Contains("active-")){yield return RunActiveQuestionProbe();yield break;}yield return RunResponsiveDemo();yield break;}
         if(scenario.StartsWith("v12-")){yield return RunResponsiveDemo();yield break;}
         if(scenario.StartsWith("v11-")){yield return RunStoryDemo();yield break;}
         if(scenario.StartsWith("v9-")||scenario.StartsWith("v10-")){yield return RunCaseDeckDemo();yield break;}

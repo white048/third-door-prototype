@@ -1,101 +1,80 @@
 {
-  "version": "17.0",
-  "date": "2026-11-11T00:17:09.8312007Z",
+  "version": "18.0",
+  "date": "2026-11-11T01:21:13.2266683Z",
   "engine": "2022.3.62f3",
   "build": "Original Windows player resources with newly compiled project assembly",
   "runtimeCompilation": "Passed",
   "editorCodeCompilation": "Passed with pinned Unity references",
   "freshUnityBuild": "Not completed; inherited Windows preview player used",
-  "assemblySHA256": "802CD0E968CB3FB37173B31340A0811242626B6BB04719A7F011CABDA82573EB",
-  "nativePassed": 6646,
-  "nativeScenarioCount": 15,
+  "assemblySHA256": "0FAC5D69359BD4586F0C77842A68F1070006AA40D7E2BDD9F261C99B58B61DD0",
+  "nativePassed": 6675,
+  "nativeScenarioCount": 12,
   "cases": [
     {
-      "scenario": "v17-office-ending-plan-cn",
-      "passed": 835,
+      "scenario": "v18-office-draft-cn",
+      "passed": 100,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v17-office-ending-loop-en",
-      "passed": 837,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-ending-alliance-cn",
-      "passed": 835,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-end-empty-cn",
-      "passed": 109,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-end-partial-en",
-      "passed": 139,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-end-boundary-cn",
-      "passed": 135,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-end-tired-en",
-      "passed": 184,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-active-room-en",
-      "passed": 95,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-task-cn",
-      "passed": 960,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v17-office-partial-aspect-en",
-      "passed": 1002,
+      "scenario": "v18-office-draft-aspect-en",
+      "passed": 100,
       "failed": 0,
       "resolution": "1280x960",
       "missingArtFallback": false
     },
     {
-      "scenario": "v17-office-paper-store-en",
-      "passed": 832,
+      "scenario": "v18-office-paper-store-en",
+      "passed": 856,
       "failed": 0,
       "resolution": "1920x1080",
       "missingArtFallback": false
     },
     {
-      "scenario": "v17-office-resume-en",
-      "passed": 355,
+      "scenario": "v18-office-task-contact-gap-en",
+      "passed": 1050,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v17-office-tour-cn",
+      "scenario": "v18-office-partial-aspect-en",
+      "passed": 1021,
+      "failed": 0,
+      "resolution": "1280x960",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v18-office-pencil-reply-cn",
+      "passed": 906,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v18-office-misorder-room-cn",
+      "passed": 1088,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v18-office-ending-loop-en",
+      "passed": 862,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v18-office-resume-en",
+      "passed": 364,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v18-office-tour-cn",
       "passed": 99,
       "failed": 0,
       "resolution": "1600x900",
@@ -192,7 +171,7 @@
     "newBitmapAssets": 0,
     "existingImages": 4,
     "reviewScreenshots": 10,
-    "changed": "Independent own-answer boxes on closing slips; actual receipt versus confirmation; personal closing actions for all seven endings; pen case and exhausted-trip bench envelope; phone and next-copy routing; frozen reply context retained; stale active and queued gestures cleared on closing",
+    "changed": "Separate local drafts, bounded undo and swap, explicit third-piece replacement, disabled-card inspection, shared-card invalidation and known payment repeated on the proof; original constructivist paper layout retained",
     "referenceCollectionDistributed": false
   },
   "reactions": {
@@ -209,7 +188,7 @@
     "foleyHasSpatialAttenuation": true,
     "newRules": 0
   },
-  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V17; new recipient presentation is checked natively",
+  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V18; new draft editing and payment presentation are checked natively",
   "aftermath": {
     "publicNoticeVariants": 6,
     "publicSheetIsNotReceipt": true,
@@ -235,7 +214,8 @@
     "newSaveFields": 0
   },
   "closing": {
-    "actualEndingsCovered": 7,
+    "actualEndingsCovered": 2,
+    "retainedV17ActualEndingsCovered": 7,
     "marksNeedOwnActualConsent": true,
     "receivedIsNotSigned": true,
     "earlyDepartureKeepsMissingFields": true,
@@ -248,5 +228,22 @@
     "newSaveFields": 0,
     "newRules": 0
   },
-  "scope": "Thirteen V17 native scenarios cover all seven endings reached through actual choices: three early departures and an exhausted provisional trip, full FalsePeace, Loop and Alliance journeys, three agreement routes, a save continuation, the room tour, and a focused active-rejection timing probe. The timing probe renders a real rejected attempt, then commits a legal correction directly through the model API; other ending journeys use the real UI and proofs. Own-answer boxes, empty signatures, real incoming fragments, later contact ownership, pen/phone/bench props, folded ending exploration, read-only bilingual desk pages, 4:3 and 1080p are checked. Two selected regressions cover V8 and old save continuation. The unchanged model and authored-story certificates are retained from V13; new closing presentation text is checked natively. Counts include repeated state assertions. Images and waveform checks do not measure enjoyment or perceived mix quality. No fresh Unity BuildPipeline build, clean-machine test, human blind test or Steam submission."
+  "draft": {
+    "separateEnvelopes": true,
+    "temporarySessionOnly": true,
+    "maximumUndo": 8,
+    "swap": true,
+    "thirdPieceDoesNotReplace": true,
+    "inspectionDoesNotSelect": true,
+    "disabledCardsExplain": true,
+    "spentSharedCardRemainsUnavailable": true,
+    "proofCancellationPreserves": true,
+    "actualSpeechClearsUndo": true,
+    "restoredRunClearsDraft": true,
+    "knownCapacityCostOnly": true,
+    "futureReceptionHidden": true,
+    "newSaveFields": 0,
+    "newRules": 0
+  },
+  "scope": "Ten V18 native scenarios cover two focused draft lifecycle probes, quote and receipt, task and contact gap, partial replies, pencil guarantee, misordered correction, a coordinator ending, save continuation and room tour. Two additional regressions cover V8 family dispatch and old save continuation. Draft probes use actual UI rays and buttons, including disabled-card pointer events. One focused lifecycle check restores the real save via RestoreRun to test identical envelope IDs with a new run identity. New-scene envelopes are checked during full campaigns. Layout and glyph checks cover both languages, 4:3, 900p and 1080p. The unchanged V13 model and authored-story certificates are retained; new UI text is checked natively. Seven-ending coverage is retained from V17; this matrix reaches SharedTable and Loop. Counts include repeated assertions. No human playtest, fresh Unity BuildPipeline build, clean-machine test or Steam submission."
 }

@@ -67,6 +67,8 @@ public partial class DemoValidation
             if(OfficeAftermathProbe)yield return ProbeEarlyAftermath(phase,lead);
             Check(r.MessageFrom(lead).Turn==1,"first speaker does not know words not delivered yet");
             yield return DeckOpen(lead);var first=StoryFirst(lead);
+            if(OfficeDraftProbe)Check(FindObjectOfType<DispatchComposer>().First==DispatchFragment.None
+                &&FindObjectOfType<DispatchComposer>().Tool==DispatchTool.None&&FindObjectOfType<DispatchComposer>().DraftUndoCount==0,"a new scene's envelope starts without an old local draft or undo history");
             bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1);
             bool contactGap=scenario.Contains("contact-gap")&&phase==1;
             if(OfficeRecipientProbe&&(scenario.Contains("misorder")&&phase<2||scenario.Contains("coalesced")&&phase==0))yield return ProbeRecipientPushback(lead,first,phase);

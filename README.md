@@ -2,27 +2,27 @@
 
 一款关于传话的第一人称叙事策略试玩。你替两个人带话，要决定带哪两段、先说哪段，是否用掉一张卡，以及愿意替谁的安排担保。Unity 2022.3 URP，中文 / English。
 
-![第十七版本人确认框](Documentation/Preview/SignedChuan-v17.png)
+![第十八版草稿与卡牌说明](Documentation/Preview/InspectCN-v18.png)
 
-第十七版补上最后一趟之后的房间。收起结局纸面，人物工位会留下实际收到的页、各自的本人确认和下一份消息的去向。两项都收到，自己的那格也可能还空着；一人的确认只勾一人的框。
+第十八版让开口前的修改更顺手。两封信分别暂存草稿，可以交换顺序、撤销最近八步修改。两格选满后，新片段会提示先移除旧片段。返回信封再拆开，可以接着改；真正说出的话仍留下实际记录。
 
-![提前离开后留下的一项](Documentation/Preview/LeftOne-v17.png)
+![4比3英文校样与已知付款](Documentation/Preview/ProofEN-v18.png)
 
-提前离开、双方接手、继续协调和耗尽保留不同收尾。笔盒、电话与长椅上的未完成信封跟随实际结局，历史答复继续保留当时所知。结局会收起进行中的追问；已经开始的退纸也能被实际补救取消。
+停在卡牌上可以看作用和不可用原因，点击才改选牌。右下始终显示当前草稿确认时的余力、接话次数与卡牌消耗，校样页重复同一份付款。另一封信用掉共用牌后，草稿会明确标为已用；撤销修改不会退还已消耗的牌。临时草稿不写入存档。
 
 人物仍然回应你已经带到的内容。先送一句再听，与把两项送齐再听，会留下不同的答复。何川会说明回话时还没听到期限；方岚若已收到他报的两点半，就会采用这个时间，不再重复索要一个时间。
 
 完整来信可以在原纸背面收到本人答复。前两场直接带走这份答复，省去基础解释的余力；接下后续改动仍会留下负担。送齐的信会变成收件纸，可在这里继续听本人回话、交回任务或明确询问自己的那一项确认。旧句保留当时的所知，后来补送不会重写过去。
 
-[本版设计](Documentation/Design-Iteration-v17.txt)说明七种收尾、各自确认框与活动动作的收束；[V16 工位追问](Documentation/Design-Iteration-v16.txt)与[V15 场景后果](Documentation/Design-Iteration-v15.txt)保留前两版的说明。仍然九选五、三场、场间最多换一张，沿用 V12 规则和存档格式。
+[本版设计](Documentation/Design-Iteration-v18.txt)说明草稿、共用卡牌和已知付款；[V17 收尾](Documentation/Design-Iteration-v17.txt)、[V16 工位追问](Documentation/Design-Iteration-v16.txt)与[V15 场景后果](Documentation/Design-Iteration-v15.txt)保留。仍然九选五、三场、场间最多换一张，沿用 V12 规则和存档格式。
 
-[本版场景巡看](Documentation/SceneReview-v17.html)对照十张七种收尾、本人确认和补救后的实机图，并可试听三个桌面声；[V16 场景对照](Documentation/SceneReview-v16.html)保留。V10 的[牌组搜索](Documentation/BalanceStudy/index.html)继续作为历史记录，不代表当前玩家胜率。
+[本版实机对照](Documentation/SceneReview-v18.html)包含双语草稿、校样、完整路线与场景的十张截图，并可试听沿用的三个桌面声；[V17 七种收尾](Documentation/SceneReview-v17.html)保留。V10 的[牌组搜索](Documentation/BalanceStudy/index.html)继续作为历史记录，不代表当前玩家胜率。
 
 ## 本地游玩
 
-运行 [PlayDemo.cmd](Builds/Constructivist-v17/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v17_Preview.zip`。V9–V16 目录与压缩包保留。
+运行 [PlayDemo.cmd](Builds/Constructivist-v18/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v18_Preview.zip`。V9–V17 目录与压缩包保留。
 
-[包记录](Documentation/Package-v17.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
+[包记录](Documentation/Package-v18.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
 
 **体验新版请选择工作案例《事由的空白》，开始新局。** 继续 V9、V10、V11 存档会保留各自规则，不会在半局加入新规则；家人案例与更早存档也沿用各自规则。
 
@@ -35,12 +35,13 @@
 | 手记 / 本局拼贴长卷 | Tab / V |
 | 阅读长卷 | 滚轮 / ↑ ↓；左侧跳转轮次 |
 | 中英切换，保留当前草稿 | F2 |
+| 组句时交换两段 / 撤销草稿修改 | X / Backspace |
 | 逐层返回 / 暂停 | ESC |
 | 重述最后一次门前回应 | 家人及旧存档：G，获得卡后每局一次 |
 | 重玩 / 结局后收起纸面 | R / 空格 |
 | 结局后切换案例 / 返回目录 | N / Home |
 
-先在门前听，再到收信人门前按 F，选择信封并点“拆开组句”。先点的片段先说，最多两段；点击已选片段可以移除。校样会展示完整措辞，确认后才消耗资源。取消不花费余力、卡牌或接话次数。
+先在门前听，再到收信人门前按 F，选择信封并点“拆开组句”。先点的片段先说，最多两段；点击已选片段可以移除。工作新规则可交换、撤销草稿，并在本次游玩分别保留两封信的修改。校样会展示完整措辞，确认后才消耗资源。取消不花费余力、卡牌或接话次数。
 
 工作新局第一次在门前按 E，先选五张牌，确认后接话。每场在 00 长椅可休息一次。两边的公开安排都送到、代办已交接，去 03 才能选择进入下一场。收场恢复 2 余力、减 1 承重，下一场可换一张牌，再恢复使用次数。03 也允许离开。自动保存保留牌组、版本、任务、部分交付和接话次数。
 
@@ -70,9 +71,9 @@
 
 这是一个可从选牌走到结局的三场实验，尚需通过真人试玩判断选牌与遭遇变化是否带来重玩价值。没有随机抽牌、商店、职业树或地图成长。
 
-[收尾场景设计](Documentation/Design-Iteration-v17.txt)与[试玩记录单](Documentation/Playtest-v17.txt)用于观察玩家能否分清实际收件、本人确认与后续归属，以及是否愿意换一种方法再玩。
+[草稿设计](Documentation/Design-Iteration-v18.txt)与[试玩记录单](Documentation/Playtest-v18.txt)用于观察玩家能否改顺序、读懂选牌与付款，以及人物回应后是否有自己想再试的办法。
 
-[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[十六版报告](Documentation/QA-results-v16.json)、[十五版报告](Documentation/QA-results-v15.json)、[十四版报告](Documentation/QA-results-v14.json)、[十三版报告](Documentation/QA-results-v13.json)、[十二版报告](Documentation/QA-results-v12.json)及更早报告保留此前矩阵。V17 沿用未改动规则的模型与叙事文本证书。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
+[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[十七版报告](Documentation/QA-results-v17.json)、[十六版报告](Documentation/QA-results-v16.json)、[十五版报告](Documentation/QA-results-v15.json)、[十四版报告](Documentation/QA-results-v14.json)、[十三版报告](Documentation/QA-results-v13.json)、[十二版报告](Documentation/QA-results-v12.json)及更早报告保留此前矩阵。V18 沿用未改动规则的模型与叙事文本证书。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
 
 ## 视觉与声音
 
@@ -100,7 +101,7 @@
 
 ```powershell
 # 重新编译预览，并检查编辑器代码
-./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v17
+./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v18
 
 # 独立关系模型的随机、穷举与边界检查
 ./Tools/Test-Model.ps1
@@ -108,8 +109,8 @@
 # 实际模型路线对应的双语地点、联系人、保证与旧、新后记
 ./Tools/Test-Story-Text.ps1
 
-# 第十七版七种实际结局、本人框、收尾物件、动作收束、动线和历史回归
-./Tools/Test-Scene-v17.ps1
+# 第十八版草稿生命周期、共用牌失效、完整路线、场景和旧规则回归
+./Tools/Test-Scene-v18.ps1
 
 # 重跑历史 V9/V10 牌组搜索，再生成离线报告；不含 V11 人物事件
 ./Tools/Explore-CaseDeck.ps1 -Output Documentation/BalanceStudy/V9-baseline -Width 192 -PreviousEdition
@@ -117,14 +118,14 @@
 python ./Tools/Build-Balance-Review.py
 
 # 仅在当前程序集的实机验收全部通过后生成预览包
-python ./Tools/Review-Scene-Captures-v17.py
-./Tools/Package-Scene-v17.ps1
+python ./Tools/Review-Scene-Captures-v18.py
+./Tools/Package-Scene-v18.ps1
 
 # 解压到新目录，再走完只有一人本人确认、仍保留协调角色的循环结局
-./Tools/Test-Package-v17.ps1
+./Tools/Test-Package-v18.ps1
 ```
 
-构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十七版结果和截图在 `Builds/Constructivist-v17/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
+构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十八版结果和截图在 `Builds/Constructivist-v18/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
 
 运行时目标限帧 60，并关闭本机窗口模式中导致长等待的垂直同步。界面启动时从本机字体烘焙完整双语 SDF 字库，避免出现新句子时丢失首字；两套不可变字库在本次应用会话中复用，重玩不会反复分配。程序化场景材质、纹理、字体和网格有明确的清理流程。
 
@@ -142,6 +143,7 @@ python ./Tools/Review-Scene-Captures-v17.py
 | `OfficeDeskReactions.cs` | 真实变化形成的短反应、视线与菜单等待、姿态恢复和位置声音 |
 | `ReplyTurnRun.cs` / `ReplyTurnText.cs` | 回话时的实际收件情况、已写好答复的资源取舍与双语文字 |
 | `DispatchReceiptView.cs` | 送达后的收件纸、已收与待交接印记 |
+| `DispatchDraftEditor.cs` / `DispatchDraftText.cs` / `ComposerToolFocus.cs` | 两份临时草稿、八步撤销、交换、禁用卡牌查看与已知付款 |
 | `StoryRun.cs` / `StoryCaseText.cs` | 实际行动触发的场景变化、冻结的事件与地点、两位人物的双语反应和后记 |
 | `CaseDeckRun.cs` / `CaseDeckSave.cs` | 九选五、场间换牌、连携、具体任务与新版存档校验 |
 | `CaseDeckPanel.cs` / `CaseDeckUIBuilder.cs` / `CaseDeckText.cs` | 选牌入口、五张手牌、三场对白与双语反馈 |

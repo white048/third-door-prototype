@@ -151,6 +151,7 @@ public class CorrespondenceFolio : MonoBehaviour
         if(packetProof&&packetTool==DispatchTool.Handoff&&preview.ConsentRenewed)proofPermission.text=NarrativeText.L("交回任务时，再问收信人自己的那一项。\n另一人的安排仍须另外询问本人。","While handing back the task, ask the recipient about their own part again.\nAsk the other person separately about theirs.");
         if(packetProof&&(packetFirst==DispatchFragment.Guess||packetSecond==DispatchFragment.Guess))proofPermission.text=(privateWords?proofPermission.text+"\n":"")+NarrativeText.L("这句保证是你补的，没有向本人核对。","You added this promise. The speaker hasn't confirmed it.");
         proofDelta.text=packetProof?DispatchText.ToolDetail(packetTool):CorrespondenceText.Delta(preview);
+        if(packetProof&&run.ResponsiveDeck)proofDelta.text=DispatchDraftText.Payment(run,item,packetTool,preview);
         if(actionProof)
         {
             proofRoute.text=NarrativeText.Speaker(proofContext)+NarrativeText.L(" / 当面说清"," / ASK IN PERSON");

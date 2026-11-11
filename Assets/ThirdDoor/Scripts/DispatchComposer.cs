@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using static NarrativeText;
 
 // The same finite deck is used here and in door replies. Opening a draft spends nothing.
-public class DispatchComposer : MonoBehaviour
+public partial class DispatchComposer : MonoBehaviour
 {
     private GameObject panel;
     private CorrespondenceFolio folio;
@@ -27,9 +27,9 @@ public class DispatchComposer : MonoBehaviour
         panel=root;folio=f;player=p;parts=fragments;tools=cards;send=submit;close=back;clear=reset;
         title=heading;actor=recipient;progress=status;words=packet;cost=price;response=reaction;help=instructions;
         for(int i=0;i<4;i++){var part=(DispatchFragment)(i+1);parts[i].onClick.AddListener(()=>Toggle(part));}
-        for(int i=0;i<tools.Length;i++){var card=(DispatchTool)i;tools[i].onClick.AddListener(()=>{tool=card;Refresh();});}
+        for(int i=0;i<tools.Length;i++){var card=(DispatchTool)i;tools[i].onClick.AddListener(()=>SelectTool(card));}
         send.onClick.AddListener(SubmitOrFollow);
-        close.onClick.AddListener(Close);clear.onClick.AddListener(()=>{first=second=DispatchFragment.None;Refresh();});
+        close.onClick.AddListener(Close);clear.onClick.AddListener(ClearDraftOrder);
         panel.SetActive(false);
     }
     public void ConfigureReceipt(DispatchReceiptView view,Button reply)
@@ -51,22 +51,32 @@ public class DispatchComposer : MonoBehaviour
     public void Show(int voice)
     {
         source=voice;first=second=DispatchFragment.None;tool=DispatchTool.None;last=null;
+        OpenDraft();
         panel.SetActive(true);Refresh();
     }
-    public void Close(){if(panel!=null)panel.SetActive(false);folio.CloseProof();}
+    public void Close(){inspectedTool=-1;if(panel!=null)panel.SetActive(false);folio.CloseProof();}
     private void Toggle(DispatchFragment part)
     {
+        if(ModernDraft&&first!=part&&second!=part&&first!=DispatchFragment.None&&second!=DispatchFragment.None)
+        {draftNotice=1;Refresh();return;}
+        BeforeDraftChange();
         if(first==part){first=second;second=DispatchFragment.None;}
         else if(second==part)second=DispatchFragment.None;
         else if(first==DispatchFragment.None)first=part;
         else if(second==DispatchFragment.None)second=part;
         else {first=second;second=part;}
+        SaveDraft();
         Refresh();
     }
     public void Resolved(CorrespondenceEvent result)
-    {last=result;first=second=DispatchFragment.None;tool=DispatchTool.None;Refresh();}
+    {last=result;first=second=DispatchFragment.None;tool=DispatchTool.None;ResetDraft();Refresh();}
     private void Update()
-    {if(IsOpen&&(revision!=GameStateManager.Instance.Run.Revision||language!=LocalizationManager.Current))Refresh();}
+    {
+        if(!IsOpen)return;
+        if(revision!=GameStateManager.Instance.Run.Revision||language!=LocalizationManager.Current)Refresh();
+        if(ModernDraft&&!folio.ProofOpen&&!ExhibitionHUD.Paused)
+        {if(Input.GetKeyDown(KeyCode.X))SwapDraft();else if(Input.GetKeyDown(KeyCode.Backspace))UndoDraft();}
+    }
     private static void Style(Button b,bool selected)
     {
         var c=b.colors;c.normalColor=selected?ExhibitionDesign.Red:ExhibitionDesign.Ink;c.selectedColor=c.normalColor;c.highlightedColor=Color.Lerp(c.normalColor,ExhibitionDesign.Red,.25f);b.colors=c;
@@ -100,7 +110,7 @@ public class DispatchComposer : MonoBehaviour
             var t=(DispatchTool)i;bool visible=!received&&(run.DeckRules?(i==0||run.InDeck(t)):i<7);tools[i].gameObject.SetActive(visible);if(!visible)continue;
             if(run.DeckRules)
             {
-                var rect=tools[i].GetComponent<RectTransform>();rect.anchoredPosition=new Vector2(35+(visibleTool%3)*275,-590-(visibleTool/3)*62);rect.sizeDelta=new Vector2(260,52);
+                var rect=tools[i].GetComponent<RectTransform>();rect.anchoredPosition=new Vector2(35+(visibleTool%3)*275,-(run.ResponsiveDeck?570:590)-(visibleTool/3)*62);rect.sizeDelta=new Vector2(260,52);
                 var label=tools[i].GetComponentInChildren<ExhibitionText>();label.rectTransform.sizeDelta=new Vector2(232,52);visibleTool++;
             }
             tools[i].interactable=run.CanUseDispatchTool(source,t);
@@ -149,5 +159,6 @@ public class DispatchComposer : MonoBehaviour
             {words.text=L("本人那一格还没确认。先恢复余力，再回来问。","Their own box is still unconfirmed. Recover some BREATH before asking.");send.GetComponentInChildren<ExhibitionText>().text=L("当面确认需要 1 余力","ASKING IN PERSON NEEDS 1 BREATH");}
         }
         else clear.interactable=true;
+        PresentDraft(run,m,preview,received);
     }
 }

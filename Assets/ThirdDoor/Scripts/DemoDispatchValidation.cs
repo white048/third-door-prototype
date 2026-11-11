@@ -29,6 +29,13 @@ public partial class DemoValidation
         Click("Dispatch tool / "+tool);yield return null;
         Check(composer.First==first&&composer.Second==second&&composer.Tool==tool,"click order becomes spoken order and retains the selected tool");
         string before=JsonUtility.ToJson(state.Run.ExportSave());
+        if(OfficeDraftProbe&&first!=DispatchFragment.None&&second!=DispatchFragment.None)
+        {
+            Click("Swap dispatch order");yield return null;
+            Check(composer.First==second&&composer.Second==first,"draft swap exchanges exactly the two selected pieces");
+            Click("Undo dispatch draft");yield return null;
+            Check(composer.First==first&&composer.Second==second&&composer.Tool==tool&&JsonUtility.ToJson(state.Run.ExportSave())==before,"undo restores this draft without rewinding any heard words or resources");
+        }
         LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated composer");LocalizationManager.ToggleLanguage();yield return null;
         Check(composer.First==first&&composer.Second==second&&composer.Tool==tool&&JsonUtility.ToJson(state.Run.ExportSave())==before,"translation preserves the exact draft and all model fields");
         yield return Shot(shot+"-composer");CheckTextLayout("composer");
@@ -36,6 +43,7 @@ public partial class DemoValidation
         if(state.Run.TunedDeck&&state.Run.Phase==2&&tool==DispatchTool.Handoff)
             Check(GameObject.Find("Proof actual words").GetComponent<ExhibitionText>().text.Contains(NarrativeText.L("现在可以确认吗","confirm your own part now")),"handoff confirmation is an explicit spoken question in the proof");
         CheckTextLayout("packet proof");Click("Cancel dispatch proof");yield return null;
+        if(OfficeDraftProbe)Check(composer.First==first&&composer.Second==second&&composer.Tool==tool,"proof cancellation retains the exact editable draft");
         Check(!folio.ProofOpen&&composer.IsOpen&&JsonUtility.ToJson(state.Run.ExportSave())==before,"cancelling a packet spends neither a card nor an attempt");
         Click("Proof composed packet");yield return null;yield return Shot(shot+"-proof");
         int count=state.Run.Correspondence.Count;Click("Confirm dispatch proof");yield return null;

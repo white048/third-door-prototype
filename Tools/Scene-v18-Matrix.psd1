@@ -1,0 +1,16 @@
+@{
+    Cases=@(
+        @{Name='v18-office-draft-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v18-office-draft-aspect-en';Width=1280;Height=960;Fallback=$false}
+        @{Name='v18-office-paper-store-en';Width=1920;Height=1080;Fallback=$false}
+        @{Name='v18-office-task-contact-gap-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v18-office-partial-aspect-en';Width=1280;Height=960;Fallback=$false}
+        @{Name='v18-office-pencil-reply-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v18-office-misorder-room-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v18-office-ending-loop-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v18-office-resume-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v18-office-tour-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v8-dispatch-home-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v4-save-resume-en';Width=1600;Height=900;Fallback=$false}
+    )
+}

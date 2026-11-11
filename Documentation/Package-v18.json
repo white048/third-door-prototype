@@ -1,0 +1,23 @@
+{
+  "version": "18.0",
+  "sourceBaseCommit": "7f028eed3aed30a8a8119bb96aa1a33f44eb1629",
+  "sourceBranch": "codex/draft-editing-v18",
+  "archive": "TheThirdDoor_Constructivist_v18_Preview.zip",
+  "sha256": "F6423FA5DE1AC808BE7AFBC561D458EC1025BAB3E5373C854AF893A7CC92AC11",
+  "assemblySHA256": "0FAC5D69359BD4586F0C77842A68F1070006AA40D7E2BDD9F261C99B58B61DD0",
+  "bytes": 48307112,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 6675,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v18-office-ending-loop-en",
+    "passed": 862,
+    "assemblySHA256": "0FAC5D69359BD4586F0C77842A68F1070006AA40D7E2BDD9F261C99B58B61DD0",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v18-F6423FA5",
+    "cleanMachine": false
+  },
+  "previousV17ArchivePreserved": true
+}
