@@ -135,7 +135,7 @@ public class DialogueUI : MonoBehaviour
     {
         bool story=GameStateManager.Instance!=null&&GameStateManager.Instance.Run.StoryDeck;
         bool desk=deskNotes!=null;
-        lineText.fontSize=desk?24:story?26:28;lineText.rectTransform.sizeDelta=new Vector2(920,desk?390:story?160:120);
+        lineText.fontSize=desk?23:story?26:28;lineText.rectTransform.sizeDelta=new Vector2(920,desk?430:story?160:120);
         resultText.rectTransform.anchoredPosition=new Vector2(40,story?-285:-242);resultText.rectTransform.sizeDelta=new Vector2(920,story?210:240);
         for(int i=0;i<optionButtons.Length;i++)
         {

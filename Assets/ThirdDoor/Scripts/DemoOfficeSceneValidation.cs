@@ -22,14 +22,20 @@ public partial class DemoValidation
         var reader=hit?ray.collider.GetComponentInParent<OfficeDeskStation>():null;
         Check(reader!=null,"desk papers are reached by the actual interaction ray / "+voice);
         if(OfficeMotionProbe)yield return ProbeDeskMotion(voice,expected,played,suffix);
+        if(OfficePaperProbe)CheckPaperTrace(voice);
         yield return Shot("60-desk-"+voice+"-"+suffix);
         if(reader==null)yield break;
         string before=JsonUtility.ToJson(state.Run.ExportSave());reader.Interact(player);yield return null;yield return new WaitForEndOfFrame();
         Check(ui.IsDeskReading&&!player.ControlsEnabled,"desk paper opens its own readonly inventory instead of the card hand");CheckTextLayout("desk paper reader");
         if(OfficeMotionProbe)CheckDeskWords(voice);
         if(OfficeRecipientProbe)CheckRecipientDesk(voice);
+        int asideCount=0;float asideTime=0;
+        if(OfficePaperProbe){var aside=FindObjectOfType<OfficeAsideView>();asideCount=aside.ShownCount;asideTime=aside.Elapsed;Check(!aside.Visible,"desk reading hides the short aside instead of layering it over the paper");}
         LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated desk paper reader");if(OfficeMotionProbe)CheckDeskWords(voice);LocalizationManager.ToggleLanguage();yield return null;
-        yield return Shot("61-desk-read-"+voice+"-"+suffix);Click("Continue feedback");yield return null;
+        yield return Shot("61-desk-read-"+voice+"-"+suffix);
+        if(OfficePaperProbe)Check(FindObjectOfType<OfficeAsideView>().Elapsed==asideTime,"reading the desk leaves the hidden aside's remaining time intact");
+        Click("Continue feedback");yield return null;
+        if(OfficePaperProbe)Check(FindObjectOfType<OfficeAsideView>().ShownCount==asideCount,"opening and translating a desk cannot replay the character's aside");
         Check(player.ControlsEnabled&&JsonUtility.ToJson(state.Run.ExportSave())==before,"reading and translating a physical desk changes no letter, card or resource");
         if(OfficeMotionProbe){int now=office.ReactionsPlayed;yield return new WaitForSecondsRealtime(.12f);Check(office.ReactionsPlayed==now&&office.PendingReaction(voice)==DeskReaction.None,"rereading a settled desk cannot replay its gesture or sound");}
     }
@@ -52,6 +58,7 @@ public partial class DemoValidation
         yield return null;yield return new WaitForEndOfFrame();
         var scene=FindObjectOfType<OfficeScenography>();var r=state.Run;var view=FindObjectOfType<ExhibitionHUD>();
         Check(scene!=null&&scene.Visible,"work case has two distinct physical work bays");
+        if(OfficePaperProbe){CheckPaperTrace(0);CheckPaperTrace(1);if(r.Ended)Check(!FindObjectOfType<OfficeAsideView>().Visible,"a closed trip clears live character asides");}
         if(OfficeAftermathProbe)CheckAftermathState(phase);
         if(OfficeMotionProbe)Check(scene.DeskFoleyReady,"both work bays have positional paper, binder and graphite sounds");
         if(OfficeMotionProbe&&phase==-1&&scenario.Contains("tour"))ExportDeskAudio();

@@ -1,0 +1,18 @@
+@{
+    Cases=@(
+        @{Name='v19-office-trace-fast-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-split-trace-fast-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-partial-aspect-en';Width=1280;Height=960;Fallback=$false}
+        @{Name='v19-office-paper-store-en';Width=1920;Height=1080;Fallback=$false}
+        @{Name='v19-office-task-contact-gap-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-pencil-reply-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-misorder-room-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-partial-reverse-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-ending-loop-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-resume-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v19-office-tour-cn';Width=1280;Height=960;Fallback=$false}
+        @{Name='v18-office-draft-aspect-en';Width=1280;Height=960;Fallback=$false}
+        @{Name='v8-dispatch-home-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v4-save-resume-en';Width=1600;Height=900;Fallback=$false}
+    )
+}

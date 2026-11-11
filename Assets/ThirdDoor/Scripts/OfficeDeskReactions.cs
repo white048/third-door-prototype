@@ -49,6 +49,7 @@ public sealed partial class OfficeScenography
     {
         var state=GameStateManager.Instance;if(pagePose==null||state==null)return;var r=state.Run;
         bool reset=reactionRun!=r||reactionPhase!=r.Phase||reactionVisible!=Visible||reactionEnding!=r.Ending;
+        if(reset&&aside!=null)aside.Clear();
         if(reset||reactionRevision!=r.Revision)
         {
             if(reactionRun!=r)ReactionsPlayed=0;
@@ -83,6 +84,7 @@ public sealed partial class OfficeScenography
                 if(!WrittenVisible(v))cue&=~DeskReaction.Reply;if(!PencilCrossed(v))cue&=~DeskReaction.Correction;if(oldTask[v])cue&=~DeskReaction.ReturnedTask;
                 if(cue==DeskReaction.None)continue;
                 activeDesk[v]=lastDesk[v]=cue;deskTime[v]=0;ReactionsPlayed++;
+                PresentDeskAside(v,cue);
                 if((cue&DeskReaction.ReturnedTask)!=0)returnPose[v].Target.gameObject.SetActive(true);
                 int clip=(cue&DeskReaction.ReturnedTask)!=0?1:(cue&(DeskReaction.Correction|DeskReaction.Pencil))!=0?2:0;
                 deskAudio[v].PlayOneShot(deskClips[clip],.35f);
@@ -97,20 +99,29 @@ public sealed partial class OfficeScenography
             if((flags&DeskReaction.Question)!=0)PresentRecipientPushback(v,wave);
             if((flags&DeskReaction.ReturnedTask)!=0){var pose=returnPose[v];pose.Target.localPosition=pose.At+new Vector3(.12f*t,.08f*wave,-.26f*t);pose.Target.localRotation=pose.Rotation*Quaternion.Euler(0,-20*t,0);pose.Target.localScale=new Vector3(pose.Size.x*(1-.8f*t),pose.Size.y,pose.Size.z);}
             penPose[v].Target.localRotation=penPose[v].Rotation*Quaternion.Euler(0,(v==0?-7:11)*wave,0);
+            PresentTraceGesture(v,flags,wave,t);
             if(t>=1){ResetDeskPose(v);activeDesk[v]=DeskReaction.None;}
         }
     }
-    private bool CanPresentDesk(int voice)
+    internal bool CanPresentDesk(int voice)
     {
         if(!DeskWorldOpen())return false;
         var camera=reactionPlayer.PlayerCamera;var focus=desks[voice].position+Vector3.up*1.15f;var delta=focus-camera.transform.position;
         return delta.sqrMagnitude<25&&Vector3.Dot(camera.transform.forward,delta.normalized)>.84f&&!Physics.Linecast(camera.transform.position,focus,~0,QueryTriggerInteraction.Ignore);
     }
+    internal bool CanReadDeskAside(int voice)
+    {
+        if(!DeskWorldOpen())return false;
+        var camera=reactionPlayer.PlayerCamera;var delta=desks[voice].position+Vector3.up*1.15f-camera.transform.position;
+        // The gesture has already passed the visibility ray. Let its line remain readable
+        // while the player glances at the paper corner instead of requiring that exact ray again.
+        return delta.sqrMagnitude<25&&Vector3.Dot(camera.transform.forward,delta.normalized)>.70f;
+    }
     private bool DeskWorldOpen()=>reactionPlayer!=null&&reactionPlayer.ControlsEnabled&&!ExhibitionHUD.Paused&&!IntroSequence.IsActive&&!NarrativeNotebook.Open&&!reactionDialogue.IsDialogueOpen&&(!GameStateManager.Instance.Run.Ended||reactionHud.EndingFolded);
     private void ResetDeskPose(int v)
-    {foreach(var pose in pagePose[v])pose.Reset();replyPose[v].Reset();returnPose[v].Reset();returnPose[v].Target.gameObject.SetActive(false);notePose[v].Reset();crossPose[v].Reset();penPose[v].Reset();ResetRecipientPose(v);}
+    {foreach(var pose in pagePose[v])pose.Reset();replyPose[v].Reset();returnPose[v].Reset();returnPose[v].Target.gameObject.SetActive(false);notePose[v].Reset();crossPose[v].Reset();penPose[v].Reset();ResetRecipientPose(v);ResetTracePose(v);}
     private bool Settled(int v)
-    {return activeDesk[v]==DeskReaction.None&&pagePose[v][0].Settled&&pagePose[v][1].Settled&&replyPose[v].Settled&&returnPose[v].Settled&&!returnPose[v].Target.gameObject.activeSelf&&notePose[v].Settled&&crossPose[v].Settled&&penPose[v].Settled&&RecipientPoseSettled(v);}
+    {return activeDesk[v]==DeskReaction.None&&pagePose[v][0].Settled&&pagePose[v][1].Settled&&replyPose[v].Settled&&returnPose[v].Settled&&!returnPose[v].Target.gameObject.activeSelf&&notePose[v].Settled&&crossPose[v].Settled&&penPose[v].Settled&&RecipientPoseSettled(v)&&TracePoseSettled(v);}
     private static AudioClip MakeDeskSound(int kind)
     {
         const int rate=22050;int count=kind==1?2205:3969;var data=new float[count];var random=new System.Random(141+kind);float last=0,low=0;

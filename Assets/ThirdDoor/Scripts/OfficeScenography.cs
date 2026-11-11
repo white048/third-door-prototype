@@ -38,7 +38,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
     }
     private void LateUpdate()
     {
-        Refresh();RefreshAftermath();RefreshRecipientView();TickDeskReactions();if(!Visible)return;
+        Refresh();RefreshAftermath();RefreshRecipientView();RefreshPaperTraces();TickDeskReactions();if(!Visible)return;
         var at=lifted?new Vector3(.16f,.08f,-.24f):new Vector3(0,.18f,.12f);
         var angle=lifted?Quaternion.Euler(0,-18,0):Quaternion.identity;
         handset.localPosition=Vector3.Lerp(handset.localPosition,at,Time.deltaTime*6);
@@ -91,7 +91,8 @@ public sealed partial class OfficeScenography : MonoBehaviour
         if(GameStateManager.Instance.Run.Ended)objectLine=OfficeClosingText.Action(GameStateManager.Instance.Run,voice);
         string received=L("收件 / 来自 ","IN / FROM ")+StoryCaseText.Person(1-voice)+"\n"+ReceivedWords(voice,DispatchFragment.Fact)+"\n\n"+ReceivedWords(voice,DispatchFragment.Request);
         string pencil=PencilVisible(voice)?"\n\n"+(PencilCrossed(voice)?L("铅笔旁注：‘你保证’——已划去。","PENCIL NOTE: 'You guarantee it' — crossed out."):L("铅笔旁注：‘你保证’。","PENCIL NOTE: 'You guarantee it'.")):"";
-        return objectLine+"\n\n"+received+pencil;
+        string earlier=EarlierPaperWords(voice);
+        return objectLine+"\n\n"+received+pencil+(earlier.Length>0?"\n\n"+earlier:"");
     }
     public string ReceivedWords(int voice,DispatchFragment part)
     {

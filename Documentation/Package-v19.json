@@ -1,0 +1,23 @@
+{
+  "version": "19.0",
+  "sourceBaseCommit": "44d504a1a1b4f86fae035abf9af90e49b0b6d0a4",
+  "sourceBranch": "codex/paper-traces-v19",
+  "archive": "TheThirdDoor_Constructivist_v19_Preview.zip",
+  "sha256": "6A90A90D1DDDF52704FE270455CA61D011735A2431999BB9FE443F5199383E9A",
+  "assemblySHA256": "BFA3A5A55ABA201CE849CA8FB7EFB641D83F448172EB9A84A510271987311F5A",
+  "bytes": 53596723,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 9793,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v19-office-ending-loop-en",
+    "passed": 1049,
+    "assemblySHA256": "BFA3A5A55ABA201CE849CA8FB7EFB641D83F448172EB9A84A510271987311F5A",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v19-6A90A90D",
+    "cleanMachine": false
+  },
+  "previousV18ArchivePreserved": true
+}

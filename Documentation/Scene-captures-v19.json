@@ -1,0 +1,145 @@
+{
+  "version": "19.0",
+  "dateUTC": "2026-11-11T02:21:15.161255+00:00",
+  "assemblySHA256": "BFA3A5A55ABA201CE849CA8FB7EFB641D83F448172EB9A84A510271987311F5A",
+  "status": "Passed",
+  "method": "Decode current native captures; reject flat or near-black frames. Decode actual runtime clip exports; check signal, peak and endpoints. Selected pictures inspected visually. These checks do not measure perceived mix quality or enjoyment.",
+  "captures": [
+    {
+      "view": "Original-v19",
+      "capture": "v19-office-trace-fast-cn/70-desk-motion-1-original.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.13,
+      "nearBlackFraction": 0.01743,
+      "sha256": "5C7FD83A63FF116E956B2001CE99734A6F87AF45E415F3A52C193FA60615FE4A"
+    },
+    {
+      "view": "Half-v19",
+      "capture": "v19-office-split-trace-fast-en/70-desk-motion-1-held.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.134,
+      "nearBlackFraction": 0.01767,
+      "sha256": "DBC046AF61C75140F083700AC78B07171C4F552B712F7B7659106E2681FCF99D"
+    },
+    {
+      "view": "Supplement-v19",
+      "capture": "v19-office-split-trace-fast-en/70-desk-motion-1-joined.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.116,
+      "nearBlackFraction": 0.01749,
+      "sha256": "1AA97C1C2E1938081794AE83099440DB8AC8326EA2FA8A3FB8055E5F1ADE3EE4"
+    },
+    {
+      "view": "Fang-v19",
+      "capture": "v19-office-paper-store-en/70-desk-motion-0-1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "rgbStdDevMean": 66.873,
+      "nearBlackFraction": 0.0,
+      "sha256": "454754E8C577E48AC3683C69C56050201456A6F8C9BF52B3F294C41039F871FB"
+    },
+    {
+      "view": "OldCopy-v19",
+      "capture": "v19-office-paper-store-en/60-desk-1-1.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "rgbStdDevMean": 76.63,
+      "nearBlackFraction": 0.01739,
+      "sha256": "07B1D4FFCF8BADF3FE6536E70F7AFCBD10EFD13A184077B35FAD5020FB90819C"
+    },
+    {
+      "view": "Memory-v19",
+      "capture": "v19-office-partial-aspect-en/61-desk-read-1-3.png",
+      "size": [
+        1280,
+        960
+      ],
+      "rgbStdDevMean": 79.208,
+      "nearBlackFraction": 0.01666,
+      "sha256": "9D96E895F60B3BEDF228F368D4DD3D133F321EEA856968A1FCE6517B94A20402"
+    },
+    {
+      "view": "Assigned-v19",
+      "capture": "v19-office-task-contact-gap-en/70-desk-motion-1-assigned-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.603,
+      "nearBlackFraction": 0.01746,
+      "sha256": "1AFE90004D91CD86FF7252E5EDBB912FE13BECCE74B01D2B431750AF55A06754"
+    },
+    {
+      "view": "Returned-v19",
+      "capture": "v19-office-task-contact-gap-en/60-desk-1-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.579,
+      "nearBlackFraction": 0.01735,
+      "sha256": "F2431E273A59D7763F56795F32855DB2E612DB2C36494892203D1A9DD70803CE"
+    },
+    {
+      "view": "Corrected-v19",
+      "capture": "v19-office-pencil-reply-cn/60-desk-1-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.214,
+      "nearBlackFraction": 0.01733,
+      "sha256": "DFFAA551F4DC22111799CE5D42591B350F38684795F96D4EDF384E0249024B6A"
+    },
+    {
+      "view": "Closing-v19",
+      "capture": "v19-office-ending-loop-en/60-desk-1-3.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 71.727,
+      "nearBlackFraction": 0.01736,
+      "sha256": "B5C10094D6D84EB8D062E1C9559A62DA3E73CA95AEEDB67F3A7F8B2D0E67D5A5"
+    }
+  ],
+  "audio": [
+    {
+      "sound": "desk-paper",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.02806,
+      "peak": 0.17297,
+      "sha256": "5E3FFE7FD3E9FC7704FA5915FEEC3E33B285BB6A9548E2BE3DA8C2469457717D"
+    },
+    {
+      "sound": "desk-clip",
+      "frames": 2205,
+      "sampleRate": 22050,
+      "rms": 0.01169,
+      "peak": 0.04504,
+      "sha256": "A78B954A431B985F35FDD5AE20D339DF055801CA6275B28ADA5812D8D5980116"
+    },
+    {
+      "sound": "desk-pencil",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.04094,
+      "peak": 0.19513,
+      "sha256": "C0D36EAEB3B726D803F85F28B0543E6B0AD0165EFC0D52859904F08FDECAF8BD"
+    }
+  ]
+}

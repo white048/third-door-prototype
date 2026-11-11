@@ -39,6 +39,7 @@ public partial class DemoValidation
             Check(room.ActiveReaction(voice)!=DeskReaction.None||room.ReactionsPlayed>before,"looking at the actual work bay releases its pending response / "+label);
             Check((room.LastReaction(voice)&expected)==expected,"desk responds to the actual received words, reply, handoff or correction / "+label);
             yield return Shot("70-desk-motion-"+voice+"-"+label);
+            if(OfficePaperProbe)yield return ProbeActualAside(voice,expected);
             var hud=FindObjectOfType<ExhibitionHUD>();hud.SetPaused(true);float pausedAt=room.ReactionTime(voice);yield return new WaitForSecondsRealtime(.08f);
             Check(room.ReactionTime(voice)==pausedAt,"pause also freezes the current paper gesture");hud.SetPaused(false);
         }

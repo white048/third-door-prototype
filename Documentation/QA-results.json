@@ -1,20 +1,90 @@
 {
-  "version": "18.0",
-  "date": "2026-11-11T01:21:13.2266683Z",
+  "version": "19.0",
+  "date": "2026-11-11T02:22:10.7073127Z",
   "engine": "2022.3.62f3",
   "build": "Original Windows player resources with newly compiled project assembly",
   "runtimeCompilation": "Passed",
   "editorCodeCompilation": "Passed with pinned Unity references",
   "freshUnityBuild": "Not completed; inherited Windows preview player used",
-  "assemblySHA256": "0FAC5D69359BD4586F0C77842A68F1070006AA40D7E2BDD9F261C99B58B61DD0",
-  "nativePassed": 6675,
-  "nativeScenarioCount": 12,
+  "assemblySHA256": "BFA3A5A55ABA201CE849CA8FB7EFB641D83F448172EB9A84A510271987311F5A",
+  "nativePassed": 9793,
+  "nativeScenarioCount": 14,
   "cases": [
     {
-      "scenario": "v18-office-draft-cn",
-      "passed": 100,
+      "scenario": "v19-office-trace-fast-cn",
+      "passed": 146,
       "failed": 0,
       "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-split-trace-fast-en",
+      "passed": 266,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-partial-aspect-en",
+      "passed": 1272,
+      "failed": 0,
+      "resolution": "1280x960",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-paper-store-en",
+      "passed": 1043,
+      "failed": 0,
+      "resolution": "1920x1080",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-task-contact-gap-en",
+      "passed": 1324,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-pencil-reply-cn",
+      "passed": 1107,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-misorder-room-cn",
+      "passed": 1354,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-partial-reverse-cn",
+      "passed": 1272,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-ending-loop-en",
+      "passed": 1049,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-resume-en",
+      "passed": 457,
+      "failed": 0,
+      "resolution": "1600x900",
+      "missingArtFallback": false
+    },
+    {
+      "scenario": "v19-office-tour-cn",
+      "passed": 174,
+      "failed": 0,
+      "resolution": "1280x960",
       "missingArtFallback": false
     },
     {
@@ -22,62 +92,6 @@
       "passed": 100,
       "failed": 0,
       "resolution": "1280x960",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-paper-store-en",
-      "passed": 856,
-      "failed": 0,
-      "resolution": "1920x1080",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-task-contact-gap-en",
-      "passed": 1050,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-partial-aspect-en",
-      "passed": 1021,
-      "failed": 0,
-      "resolution": "1280x960",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-pencil-reply-cn",
-      "passed": 906,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-misorder-room-cn",
-      "passed": 1088,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-ending-loop-en",
-      "passed": 862,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-resume-en",
-      "passed": 364,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v18-office-tour-cn",
-      "passed": 99,
-      "failed": 0,
-      "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
@@ -171,7 +185,7 @@
     "newBitmapAssets": 0,
     "existingImages": 4,
     "reviewScreenshots": 10,
-    "changed": "Separate local drafts, bounded undo and swap, explicit third-piece replacement, disabled-card inspection, shared-card invalidation and known payment repeated on the proof; original constructivist paper layout retained",
+    "changed": "Actual one-pass original binding, separate-arrival clips and open paper corner; actual owner next-edit tabs; previous-trip pockets and readable handling history; event-triggered bilingual character asides with pause and restore suppression",
     "referenceCollectionDistributed": false
   },
   "reactions": {
@@ -188,7 +202,7 @@
     "foleyHasSpatialAttenuation": true,
     "newRules": 0
   },
-  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V18; new draft editing and payment presentation are checked natively",
+  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V19; new paper traces, earlier copies and character asides are checked natively",
   "aftermath": {
     "publicNoticeVariants": 6,
     "publicSheetIsNotReceipt": true,
@@ -245,5 +259,32 @@
     "newSaveFields": 0,
     "newRules": 0
   },
-  "scope": "Ten V18 native scenarios cover two focused draft lifecycle probes, quote and receipt, task and contact gap, partial replies, pencil guarantee, misordered correction, a coordinator ending, save continuation and room tour. Two additional regressions cover V8 family dispatch and old save continuation. Draft probes use actual UI rays and buttons, including disabled-card pointer events. One focused lifecycle check restores the real save via RestoreRun to test identical envelope IDs with a new run identity. New-scene envelopes are checked during full campaigns. Layout and glyph checks cover both languages, 4:3, 900p and 1080p. The unchanged V13 model and authored-story certificates are retained; new UI text is checked natively. Seven-ending coverage is retained from V17; this matrix reaches SharedTable and Loop. Counts include repeated assertions. No human playtest, fresh Unity BuildPipeline build, clean-machine test or Steam submission."
+  "paperTraces": {
+    "oneOriginalNeedsActualCheckedDelivery": true,
+    "splitClipsNeedSeparateActualArrivals": true,
+    "openCornerUsesLiveProgress": true,
+    "ownerTabNeedsActualHandoff": true,
+    "hybridTracesCoexist": true,
+    "previousTripUsesFrozenEnvelope": true,
+    "oldCopyCannotCompleteCurrentReceipt": true,
+    "restoredObjectsDoNotReplay": true,
+    "newSaveFields": 0,
+    "newRules": 0
+  },
+  "asides": {
+    "kinds": 12,
+    "voices": 2,
+    "languages": 2,
+    "durationSeconds": 5.5,
+    "trigger": "Actual visible desk gesture",
+    "noInputCapture": true,
+    "pauseAndReadingFreezeTime": true,
+    "turningAwayHides": true,
+    "newRecipientEventClearsOldLine": true,
+    "phaseEndingAndRestoreClear": true,
+    "readDoesNotReplay": true,
+    "sourceCheckCannotPretendRecipientHeard": true,
+    "typesettingCatalogueIsNotStoryEvidence": true
+  },
+  "scope": "Eleven V19 native scenarios cover two focused actual source-check/original/split/correction routes, full partial replies in both directions, original-and-receipt, task/contact-gap, pencilled guarantee, misordered correction, coordinator ending, save continuation and room tour. Three additional regressions cover V18 local drafts, V8 family dispatch and an old save. Character remarks, bindings, open corners, actual task ownership, previous-trip pockets and frozen replies are checked on real UI routes. Focused restore probes use the public RestoreRun API with real saved records. A separate bilingual rendering catalogue checks 12 aside kinds for both voices; it does not claim all 48 text variants occurred on actual journeys. Native layouts include 4:3, 900p and 1080p. The unchanged V13 model and authored-story certificates are retained; new presentation text is checked natively. Seven-ending coverage is retained from V17; this matrix reaches SharedTable and Loop. Counts include repeated state assertions. No human playtest, fresh Unity BuildPipeline build, clean-machine test or Steam submission."
 }
