@@ -22,10 +22,11 @@ public sealed partial class OfficeScenography
         for(int v=0;v<2;v++)
         {
             var cue=OfficeRecipientText.Cue(r,v);var memory=OfficeRecipientText.EarlierReply(r,v);
-            recipientSlips[v].SetActive(Visible&&(cue!=OfficeRecipientCue.None||memory!=null));
-            recipientHeads[v].text=OfficeRecipientText.Heading(cue);
-            recipientMemories[v].text=memory!=null?OfficeRecipientText.MemoryLabel(memory):v==0?"FANG LAN / RECEIVED SIDE":"HE CHUAN / RECEIVED SIDE";
+            recipientSlips[v].SetActive(Visible&&(r.Ended||cue!=OfficeRecipientCue.None||memory!=null));
+            recipientHeads[v].text=r.Ended?OfficeClosingText.Heading(r,v):OfficeRecipientText.Heading(cue);
+            recipientMemories[v].text=memory!=null?OfficeRecipientText.MemoryLabel(memory):r.Ended?OfficeClosingText.Footer(r,v):v==0?"FANG LAN / RECEIVED SIDE":"HE CHUAN / RECEIVED SIDE";
         }
+        RefreshClosingView(r);
     }
     private void ResetRecipientPose(int voice){if(recipientPoses!=null)recipientPoses[voice].Reset();}
     private bool RecipientPoseSettled(int voice)=>recipientPoses==null||recipientPoses[voice].Settled;
@@ -34,6 +35,7 @@ public sealed partial class OfficeScenography
     private string RecipientInventory(int voice)
     {
         var r=GameStateManager.Instance.Run;var m=r.MessageFrom(1-voice);var memory=OfficeRecipientText.EarlierReply(r,voice);
+        if(r.Ended)return ClosingInventory(voice);
         string words=OfficeRecipientText.Words(r,voice);
         string list=m!=null&&m.TaskActive?L("后续仍找你","FOLLOW-UP: YOU"):m!=null&&m.TaskHandedOff?L("清单已交回","LIST HANDED BACK"):L("没有代办清单","NO ASSIGNED LIST");
         string counts=L("收件 ","IN ")+IncomingPieces(voice)+" / 2  ·  "+list;

@@ -21,7 +21,7 @@ public sealed partial class OfficeScenography
     private DeskPose[] replyPose,returnPose,notePose,crossPose,penPose;
     private AudioSource[] deskAudio;private AudioClip[] deskClips;
     private RelationshipRun reactionRun;private int reactionPhase=-1,reactionRevision=-1;
-    private bool reactionVisible;private int reactionEvents;
+    private bool reactionVisible;private int reactionEvents;private RelationshipEnding reactionEnding;
     private PlayerController reactionPlayer;private DialogueUI reactionDialogue;private ExhibitionHUD reactionHud;
     public int ReactionsPlayed { get; private set; }
     public DeskReaction PendingReaction(int voice)=>pendingDesk[voice];
@@ -48,7 +48,7 @@ public sealed partial class OfficeScenography
     private void TickDeskReactions()
     {
         var state=GameStateManager.Instance;if(pagePose==null||state==null)return;var r=state.Run;
-        bool reset=reactionRun!=r||reactionPhase!=r.Phase||reactionVisible!=Visible;
+        bool reset=reactionRun!=r||reactionPhase!=r.Phase||reactionVisible!=Visible||reactionEnding!=r.Ending;
         if(reset||reactionRevision!=r.Revision)
         {
             if(reactionRun!=r)ReactionsPlayed=0;
@@ -58,6 +58,8 @@ public sealed partial class OfficeScenography
                 if(reset){ResetDeskPose(v);pendingDesk[v]=activeDesk[v]=lastDesk[v]=DeskReaction.None;deskAudio[v].Stop();}
                 else
                 {
+                    if((activeDesk[v]&DeskReaction.Question)!=0&&!OfficeRecipientText.PushesBack(OfficeRecipientText.LastAttempt(r,v)))
+                    {ResetDeskPose(v);activeDesk[v]=DeskReaction.None;deskAudio[v].Stop();}
                     for(int i=reactionEvents;i<r.Correspondence.Count;i++)
                     {var e=r.Correspondence[i];if(e.Phase==r.Phase&&e.Source==1-v&&OfficeRecipientText.PushesBack(e))pendingDesk[v]|=DeskReaction.Question;}
                     int added=bits&~oldPublic[v];if((added&1)!=0)pendingDesk[v]|=DeskReaction.Fact;if((added&2)!=0)pendingDesk[v]|=DeskReaction.Proposal;
@@ -68,7 +70,7 @@ public sealed partial class OfficeScenography
                 }
                 oldPublic[v]=bits;oldWritten[v]=WrittenVisible(v);oldTask[v]=m!=null&&m.TaskActive;oldPencil[v]=PencilVisible(v);oldCross[v]=PencilCrossed(v);oldAssumed[v]=m!=null&&m.Assumed;
             }
-            reactionRun=r;reactionPhase=r.Phase;reactionRevision=r.Revision;reactionVisible=Visible;reactionEvents=r.Correspondence.Count;
+            reactionRun=r;reactionPhase=r.Phase;reactionRevision=r.Revision;reactionVisible=Visible;reactionEnding=r.Ending;reactionEvents=r.Correspondence.Count;
         }
         if(!Visible)return;
         for(int v=0;v<2;v++)

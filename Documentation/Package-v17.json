@@ -1,0 +1,23 @@
+{
+  "version": "17.0",
+  "sourceBaseCommit": "94e84db3796b310f59021b8b7018b86f871fdfe7",
+  "sourceBranch": "codex/closing-scenes-v17",
+  "archive": "TheThirdDoor_Constructivist_v17_Preview.zip",
+  "sha256": "71D438C1A62E2E231F42C5C483AD838FC4EA5539E1E3B8B0951699BBC4260B5E",
+  "assemblySHA256": "802CD0E968CB3FB37173B31340A0811242626B6BB04719A7F011CABDA82573EB",
+  "bytes": 52585530,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 6646,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v17-office-ending-loop-en",
+    "passed": 837,
+    "assemblySHA256": "802CD0E968CB3FB37173B31340A0811242626B6BB04719A7F011CABDA82573EB",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v17-71D438C1",
+    "cleanMachine": false
+  },
+  "previousV16ArchivePreserved": true
+}

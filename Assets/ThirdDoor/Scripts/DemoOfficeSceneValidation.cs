@@ -58,7 +58,7 @@ public partial class DemoValidation
         Check(scene.BorrowedChairVisible==r.StoryAtDesk&&scene.ClutterVisible!=r.StoryAtDesk,"cleared desk and borrowed chair match the actual meeting location");
         Check(scene.ContactsVisible==(r.StoryAt(1)==StoryBeat.ContactSheet||r.CurrentStory==StoryBeat.DirectInvite),"contact papers appear only after the corresponding event");
         Check(scene.OriginalVisible==(r.StoryAt(1)==StoryBeat.DatedNotice||r.CurrentStory==StoryBeat.PostedPlan),"dated original follows the actual paper trail");
-        Check(scene.PhoneLifted==(r.CurrentStory==StoryBeat.DirectInvite),"telephone comes off its cradle only for the direct call");
+        Check(scene.PhoneLifted==OfficeClosingText.PhoneOut(r),"telephone follows the actual direct call or closing action");
         Check(scene.CordConnected,"both telephone cord endpoints remain attached after the receiver moves");
         Check(scene.TaskBands==r.CurrentTaskCount,"red task bands cannot silently reassign a handed-back list");
         for(int voice=0;voice<2;voice++)

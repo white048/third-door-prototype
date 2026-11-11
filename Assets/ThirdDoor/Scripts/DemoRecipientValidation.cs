@@ -6,6 +6,7 @@ public partial class DemoValidation
     private void CheckRecipientDesk(int voice)
     {
         var room=FindObjectOfType<OfficeScenography>();var r=state.Run;var incoming=r.MessageFrom(1-voice);var own=r.MessageFrom(voice);
+        if(r.Ended){CheckClosingDesk(voice);return;}
         Check(!room.RecipientSlipVisible(voice)||incoming!=null||OfficeRecipientText.EarlierReply(r,voice)!=null,"desk question needs actual receipt or a real earlier reply");
         if(incoming!=null&&incoming.PublicProgress==3&&!incoming.TaskActive&&!OfficeRecipientText.PushesBack(OfficeRecipientText.LastAttempt(r,voice)))Check(room.RecipientHeading(voice)!="FACT BOX OPEN"&&room.RecipientHeading(voice)!="PROPOSAL BOX OPEN","completed delivery removes the live missing-box question");
         if(own!=null&&(own.Turn==2||own.Turn==3||own.Turn==5))Check(room.RecipientMemory(voice)==OfficeRecipientText.MemoryLabel(own),"the margin keeps the actual context of this person's reply after later delivery");

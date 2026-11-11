@@ -15,5 +15,6 @@ public partial class SceneBootstrapper
             memories[v]=CasePrint("",slip,new Vector3(0,-.095f,-.022f),.066f,ExhibitionDesign.Red);
         }
         office.ConfigureRecipientView(slips,heads,memories);
+        BuildOfficeClosingView(desks[0].parent,office,desks,slips);
     }
 }

@@ -52,10 +52,18 @@ public partial class DemoValidation
         int lead=scenario.Contains("reverse")?1:0,reply=1-lead;bool pencil=scenario.Contains("pencil-reply");
         bool changedApproach=scenario.Contains("room-turn");
         bool plain=scenario.Contains("basic");
+        var expectedEnding=scenario.Contains("ending-plan")?RelationshipEnding.FalsePeace:scenario.Contains("ending-loop")?RelationshipEnding.Loop:scenario.Contains("ending-alliance")?RelationshipEnding.Alliance:RelationshipEnding.SharedTable;
+        bool continuing=expectedEnding!=RelationshipEnding.SharedTable;
         for(int phase=0;phase<3;phase++)
         {
             int playPreset=changedApproach&&phase>0?2:preset;
-            yield return RestAtBench(phase*2);yield return DeckTalk(lead,pencil&&phase==0?1:phase==0||scenario.Contains("misorder")&&phase==1?0:lead==0?1:2,preset);
+            if(r.CanRest&&!(continuing&&phase==2))yield return RestAtBench(phase*2);
+            int leadOption=pencil&&phase==0?1:phase==0||scenario.Contains("misorder")&&phase==1?0:lead==0?1:2;
+            if(continuing&&phase==2)leadOption=0;
+            if(phase==1&&expectedEnding==RelationshipEnding.FalsePeace)leadOption=0;
+            if(phase==1&&expectedEnding==RelationshipEnding.Alliance)leadOption=2;
+            yield return DeckTalk(lead,leadOption,preset);
+            if(continuing&&phase==2&&r.CanRest)yield return RestAtBench(phase*2+1);
             if(OfficeAftermathProbe)yield return ProbeEarlyAftermath(phase,lead);
             Check(r.MessageFrom(lead).Turn==1,"first speaker does not know words not delivered yet");
             yield return DeckOpen(lead);var first=StoryFirst(lead);
@@ -128,11 +136,12 @@ public partial class DemoValidation
                 FindObjectOfType<NarrativeNotebook>().ShowCorrespondence(reply);yield return null;Click("Envelope source / "+lead);yield return null;Click("Message action / Deliver");yield return null;
                 Check(FindObjectOfType<DispatchComposer>().IsOpen&&GameObject.Find("Received paper")!=null&&JsonUtility.ToJson(r.ExportSave())==beforeRead,"a delivered envelope reopens its receipt without replaying the delivery");CheckTextLayout("reopened received paper");
             }
-            if(!partial&&!contactGap&&!(pencil&&phase==0))yield return ResponsiveAnswer(reply,phase==2?(reply==0?1:2):0,ReplyTurn.Complete,false);
+            int replyOption=phase==2?(continuing?(expectedEnding==RelationshipEnding.Loop?2:0):reply==0?1:2):0;
+            if(!partial&&!contactGap&&!(pencil&&phase==0))yield return ResponsiveAnswer(reply,replyOption,ReplyTurn.Complete,false);
             else {FindObjectOfType<NarrativeNotebook>().Close();yield return null;}
             if(!partial&&!contactGap&&!(pencil&&phase==0))Check(r.MessageFrom(reply).SourceChecked,"a complete written reply is checked at the speaker");
             yield return StoryDeliver(reply,plain||changedApproach&&phase>0?DispatchTool.None:preset==1?DispatchTool.Listen:DispatchTool.Receipt,"50-reply-delivery",true);
-            if(phase==2&&r.CanReconfirmPlan(lead))
+            if(!continuing&&phase==2&&r.CanReconfirmPlan(lead))
             {
                 yield return ResponsiveConfirm(lead);
             }
@@ -141,12 +150,12 @@ public partial class DemoValidation
             if(OfficeSceneProbe)yield return ProbeOfficeScene(phase);
             yield return StoryBoard(phase);if(phase<2)yield return DeckNext(phase);
         }
-        Check(r.RedConsents&&r.BlueConsents,"both people actually answer for their own part");
+        if(!continuing)Check(r.RedConsents&&r.BlueConsents,"both people actually answer for their own part");
         if(scenario.Contains("partial"))Check(r.History[1].Turn==(lead==0?3:2)&&r.MessageFrom(reply).Turn==4,"early partial reply stays partial in history while later replies can be complete");
         if(pencil)Check(r.History[1].Turn==5,"earlier pencil question survives the later agreement");
-        yield return DeckApproach(2);exit.Interact(player);yield return null;Click("Option 2");yield return new WaitForSecondsRealtime(3.1f);
-        Check(r.Ending==RelationshipEnding.SharedTable&&ui.EndingVisible,"responsive three-scene route reaches an authored ending");
-        Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
+        yield return DeckApproach(2);exit.Interact(player);yield return null;Click(continuing?"Option 1":"Option 2");yield return new WaitForSecondsRealtime(3.1f);
+        Check(r.Ending==expectedEnding&&ui.EndingVisible,"responsive three-scene route reaches its actual authored ending: "+expectedEnding);
+        if(!continuing)Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
         if(OfficeSceneProbe)yield return ProbeOfficeScene(3);
         yield return Shot("51-reply-ending");CheckTextLayout("reply ending");LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated reply ending");LocalizationManager.ToggleLanguage();yield return null;
         yield return ProbeRibbon("52-replies");var restart=new GameObject("Responsive restart probe").AddComponent<DemoRestartValidation>();restart.Configure(output,checks);

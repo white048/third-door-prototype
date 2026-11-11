@@ -2,27 +2,27 @@
 
 一款关于传话的第一人称叙事策略试玩。你替两个人带话，要决定带哪两段、先说哪段，是否用掉一张卡，以及愿意替谁的安排担保。Unity 2022.3 URP，中文 / English。
 
-![第十六版工位追问](Documentation/Preview/OrderQuestion-v16.png)
+![第十七版本人确认框](Documentation/Preview/SignedChuan-v17.png)
 
-第十六版让人物把没接下的那一句留在工位。顺序不对、版本未核对或只收到一项，会留下不同的追问；实际失误还有一次短退纸动作。读纸时可以再看刚才的人物原话，决定下一趟带哪一句。
+第十七版补上最后一趟之后的房间。收起结局纸面，人物工位会留下实际收到的页、各自的本人确认和下一份消息的去向。两项都收到，自己的那格也可能还空着；一人的确认只勾一人的框。
 
-![补送后仍保留旧回话语境](Documentation/Preview/CompletedReply-v16.png)
+![提前离开后留下的一项](Documentation/Preview/LeftOne-v17.png)
 
-先听人物在信息不全时回话，后来再补送，当前收件会更新，先前答复的旁注保留原来的所知。下一场也会继续留下最近那份部分答复。清单尚未交回时，人物会追问下一次改稿或前台来电找谁。
+提前离开、双方接手、继续协调和耗尽保留不同收尾。笔盒、电话与长椅上的未完成信封跟随实际结局，历史答复继续保留当时所知。结局会收起进行中的追问；已经开始的退纸也能被实际补救取消。
 
 人物仍然回应你已经带到的内容。先送一句再听，与把两项送齐再听，会留下不同的答复。何川会说明回话时还没听到期限；方岚若已收到他报的两点半，就会采用这个时间，不再重复索要一个时间。
 
 完整来信可以在原纸背面收到本人答复。前两场直接带走这份答复，省去基础解释的余力；接下后续改动仍会留下负担。送齐的信会变成收件纸，可在这里继续听本人回话、交回任务或明确询问自己的那一项确认。旧句保留当时的所知，后来补送不会重写过去。
 
-[本版设计](Documentation/Design-Iteration-v16.txt)说明工位追问、短退纸与历史回话；[V15 场景后果](Documentation/Design-Iteration-v15.txt)和[V14 桌边反应](Documentation/Design-Iteration-v14.txt)保留地点、经手人、纸页和声音的对应。仍然九选五、三场、场间最多换一张，沿用 V12 规则和存档格式。
+[本版设计](Documentation/Design-Iteration-v17.txt)说明七种收尾、各自确认框与活动动作的收束；[V16 工位追问](Documentation/Design-Iteration-v16.txt)与[V15 场景后果](Documentation/Design-Iteration-v15.txt)保留前两版的说明。仍然九选五、三场、场间最多换一张，沿用 V12 规则和存档格式。
 
-[本版场景巡看](Documentation/SceneReview-v16.html)展示十张失误、补送前后和跨场记忆的实机图，并可试听三个桌面声；[V15 场景对照](Documentation/SceneReview-v15.html)保留。V10 的[牌组搜索](Documentation/BalanceStudy/index.html)继续作为历史记录，不代表当前玩家胜率。
+[本版场景巡看](Documentation/SceneReview-v17.html)对照十张七种收尾、本人确认和补救后的实机图，并可试听三个桌面声；[V16 场景对照](Documentation/SceneReview-v16.html)保留。V10 的[牌组搜索](Documentation/BalanceStudy/index.html)继续作为历史记录，不代表当前玩家胜率。
 
 ## 本地游玩
 
-运行 [PlayDemo.cmd](Builds/Constructivist-v16/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v16_Preview.zip`。V9–V15 目录与压缩包保留。
+运行 [PlayDemo.cmd](Builds/Constructivist-v17/PlayDemo.cmd) 或同目录的 `TheThirdDoor.exe`。便携包为 `Builds/TheThirdDoor_Constructivist_v17_Preview.zip`。V9–V16 目录与压缩包保留。
 
-[包记录](Documentation/Package-v16.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
+[包记录](Documentation/Package-v17.json)包含校验码和独立解压后的启动检查结果。试玩包是本地构建产物，不包含在源码仓库中。
 
 **体验新版请选择工作案例《事由的空白》，开始新局。** 继续 V9、V10、V11 存档会保留各自规则，不会在半局加入新规则；家人案例与更早存档也沿用各自规则。
 
@@ -70,9 +70,9 @@
 
 这是一个可从选牌走到结局的三场实验，尚需通过真人试玩判断选牌与遭遇变化是否带来重玩价值。没有随机抽牌、商店、职业树或地图成长。
 
-[工位追问设计](Documentation/Design-Iteration-v16.txt)与[试玩记录单](Documentation/Playtest-v16.txt)用于观察玩家能否从人物原话判断下一趟怎么说，以及是否分得清当前收件和历史回话。
+[收尾场景设计](Documentation/Design-Iteration-v17.txt)与[试玩记录单](Documentation/Playtest-v17.txt)用于观察玩家能否分清实际收件、本人确认与后续归属，以及是否愿意换一种方法再玩。
 
-[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[十五版报告](Documentation/QA-results-v15.json)、[十四版报告](Documentation/QA-results-v14.json)、[十三版报告](Documentation/QA-results-v13.json)、[十二版报告](Documentation/QA-results-v12.json)及更早报告保留此前矩阵。V16 沿用未改动规则的模型与叙事文本证书。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
+[检查报告](Documentation/QA-results.json)记录当前程序集、真实窗口矩阵与各套规则统计；[十六版报告](Documentation/QA-results-v16.json)、[十五版报告](Documentation/QA-results-v15.json)、[十四版报告](Documentation/QA-results-v14.json)、[十三版报告](Documentation/QA-results-v13.json)、[十二版报告](Documentation/QA-results-v12.json)及更早报告保留此前矩阵。V17 沿用未改动规则的模型与叙事文本证书。自动检查不能证明玩家觉得好玩。预览沿用原 Windows 播放器资源；全新 Unity 构建、干净机器验证、手柄全流程、玩家盲测及 Steam 提交仍待完成。
 
 ## 视觉与声音
 
@@ -100,7 +100,7 @@
 
 ```powershell
 # 重新编译预览，并检查编辑器代码
-./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v16
+./Tools/Build-Preview.ps1 -CheckEditor -OutputDirectory Builds/Constructivist-v17
 
 # 独立关系模型的随机、穷举与边界检查
 ./Tools/Test-Model.ps1
@@ -108,8 +108,8 @@
 # 实际模型路线对应的双语地点、联系人、保证与旧、新后记
 ./Tools/Test-Story-Text.ps1
 
-# 第十六版真实失误、补送前后、回话记忆、动作合并、动线和历史回归
-./Tools/Test-Scene-v16.ps1
+# 第十七版七种实际结局、本人框、收尾物件、动作收束、动线和历史回归
+./Tools/Test-Scene-v17.ps1
 
 # 重跑历史 V9/V10 牌组搜索，再生成离线报告；不含 V11 人物事件
 ./Tools/Explore-CaseDeck.ps1 -Output Documentation/BalanceStudy/V9-baseline -Width 192 -PreviousEdition
@@ -117,14 +117,14 @@
 python ./Tools/Build-Balance-Review.py
 
 # 仅在当前程序集的实机验收全部通过后生成预览包
-python ./Tools/Review-Scene-Captures-v16.py
-./Tools/Package-Scene-v16.ps1
+python ./Tools/Review-Scene-Captures-v17.py
+./Tools/Package-Scene-v17.ps1
 
-# 解压到新目录，再走完反向开口、两次真实失误后补救的路线
-./Tools/Test-Package-v16.ps1
+# 解压到新目录，再走完只有一人本人确认、仍保留协调角色的循环结局
+./Tools/Test-Package-v17.ps1
 ```
 
-构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十六版结果和截图在 `Builds/Constructivist-v16/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
+构建脚本先完成编译再更新播放器，编译失败会保留已有程序集。实机测试使用 CharacterController、物理射线、UI 射线和按钮事件，检查布局、结算、回退、结局、通行、真实场景切换、JSON 存档与损坏恢复。第十七版结果和截图在 `Builds/Constructivist-v17/QA/`；汇总在 `Documentation/QA-results.json`。测试存档使用隔离目录，不修改正常结局、语言与灵敏度记录。
 
 运行时目标限帧 60，并关闭本机窗口模式中导致长等待的垂直同步。界面启动时从本机字体烘焙完整双语 SDF 字库，避免出现新句子时丢失首字；两套不可变字库在本次应用会话中复用，重玩不会反复分配。程序化场景材质、纹理、字体和网格有明确的清理流程。
 

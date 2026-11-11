@@ -59,7 +59,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
         contacts.SetActive(r.StoryAt(1)==StoryBeat.ContactSheet||r.CurrentStory==StoryBeat.DirectInvite);
         printout.SetActive(r.StoryAtDesk&&r.Phase>=2);
         if(printoutLabel!=null)printoutLabel.text=r.Ending==RelationshipEnding.SharedTable?"CONFIRMED / 14:30":"REVIEW / 14:30";
-        lifted=r.CurrentStory==StoryBeat.DirectInvite;
+        lifted=OfficeClosingText.PhoneOut(r);
         int promised=0,corrected=0;
         foreach(var e in r.Correspondence)
         {if(e.Provisional||e.CorrectedAssumption)promised|=1<<(1-e.Source);if(e.CorrectedAssumption)corrected|=1<<(1-e.Source);}
@@ -88,6 +88,7 @@ public sealed partial class OfficeScenography : MonoBehaviour
         string objectLine=voice==0?(PhoneLifted?L("听筒放在座机旁，这通电话由方岚自己打。","The receiver rests beside the phone. Fang makes this call herself."):OriginalVisible?L("带日期的原件夹在回执后，杯子搁在一旁。","The dated original is clipped behind the receipt. The cup is beside it."):ContactsVisible?L("旧联系人表压在新版下面，新名字是方岚。","The old contact sheet is under the new one. The new name is Fang Lan."):L("咖啡压着纸角，红笔圈了三点送印。","Coffee holds a paper corner down. A red pen circles the three o'clock pickup."))
             :BorrowedChairVisible?L("桌面清出了位置，第二把椅子借来了。","The desk is cleared. A second chair has been borrowed."):L("第一段还在屏幕上，键盘旁摊着几张草稿。","The first paragraph is on the screen. Draft pages lie beside the keyboard.");
         objectLine=AftermathDeskLine(voice,objectLine);
+        if(GameStateManager.Instance.Run.Ended)objectLine=OfficeClosingText.Action(GameStateManager.Instance.Run,voice);
         string received=L("收件 / 来自 ","IN / FROM ")+StoryCaseText.Person(1-voice)+"\n"+ReceivedWords(voice,DispatchFragment.Fact)+"\n\n"+ReceivedWords(voice,DispatchFragment.Request);
         string pencil=PencilVisible(voice)?"\n\n"+(PencilCrossed(voice)?L("铅笔旁注：‘你保证’——已划去。","PENCIL NOTE: 'You guarantee it' — crossed out."):L("铅笔旁注：‘你保证’。","PENCIL NOTE: 'You guarantee it'.")):"";
         return objectLine+"\n\n"+received+pencil;

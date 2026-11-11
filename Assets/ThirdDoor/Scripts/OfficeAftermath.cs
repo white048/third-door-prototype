@@ -65,7 +65,7 @@ public sealed partial class OfficeScenography
         bool editionReceived=false;foreach(var m in r.Messages)if(m.Source==0&&m.Phase>0&&!m.AtDesk&&(m.PublicProgress&1)!=0)editionReceived=true;
         EditionTurnedOver=Visible&&editionRelated&&editionReceived;
         oldRoomCopy.SetActive(Visible&&editionRelated&&!EditionTurnedOver);blankRoomCopy.SetActive(Visible&&editionRelated&&EditionTurnedOver);
-        PenSetAside=Visible&&r.Phase==2&&r.HearingRoom(1,r.MessageFrom(0))==2;
+        PenSetAside=Visible&&(r.Ended?OfficeClosingText.PenAway(r):r.Phase==2&&r.HearingRoom(1,r.MessageFrom(0))==2);
         restingPen.localPosition=PenSetAside?new Vector3(.32f,1.09f,.35f):new Vector3(-.42f,1.123f,-.25f);
         if(monitorCaption!=null)monitorCaption.text=r.StoryAtDesk?"PARAGRAPH 01 / READY":"DRAFT 01";
     }

@@ -15,7 +15,7 @@ public partial class DemoValidation
         bool known=false;foreach(var m in r.Messages){if(m.Source==1&&(m.Story==(int)StoryBeat.ContactSheet||m.Story==(int)StoryBeat.DirectInvite))known=true;if(m.Source==0&&((m.Story==(int)StoryBeat.ContactSheet&&(m.PublicProgress&1)!=0)||(m.Story==(int)StoryBeat.DirectInvite&&(m.PublicProgress&2)!=0)))known=true;}
         bool related=r.StoryAt(1)==StoryBeat.ContactSheet||r.CurrentStory==StoryBeat.DirectInvite;
         Check(room.ContactFacingNew==(related&&known),"Chuan's front card needs a real received name or his own published new copy");
-        Check(room.PenSetAside==(r.Phase==2&&r.HearingRoom(1,r.MessageFrom(0))==2),"Chuan sets the pencil aside for the actual two-item window");
+        Check(room.PenSetAside==(r.Ended?OfficeClosingText.PenAway(r):r.Phase==2&&r.HearingRoom(1,r.MessageFrom(0))==2),"Chuan's pen follows the live hearing window or actual closing state");
         if(r.StoryAtDesk&&r.Phase>0)Check(room.ReadAftermath().Contains(NarrativeText.L("何川工位","Chuan's desk")),"later actions cannot silently move the desk review back to room B");
         for(int v=0;v<2;v++)Check(room.DoorCaption(v).Contains("CONFIRMED")== (r.Phase==2&&(v==0?r.RedConsents:r.BlueConsents)),"door note never confirms the other person's part / "+v);
     }

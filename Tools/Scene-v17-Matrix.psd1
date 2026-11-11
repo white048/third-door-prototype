@@ -1,0 +1,19 @@
+@{
+    Cases=@(
+        @{Name='v17-office-ending-plan-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-ending-loop-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-ending-alliance-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-end-empty-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-end-partial-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-end-boundary-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-end-tired-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-active-room-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-task-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-partial-aspect-en';Width=1280;Height=960;Fallback=$false}
+        @{Name='v17-office-paper-store-en';Width=1920;Height=1080;Fallback=$false}
+        @{Name='v17-office-resume-en';Width=1600;Height=900;Fallback=$false}
+        @{Name='v17-office-tour-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v8-dispatch-home-cn';Width=1600;Height=900;Fallback=$false}
+        @{Name='v4-save-resume-en';Width=1600;Height=900;Fallback=$false}
+    )
+}
