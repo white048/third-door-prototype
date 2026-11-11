@@ -25,6 +25,7 @@ public partial class DemoValidation
     {
         var r=state.Run;var c=view.Context;var m=r.MessageFrom(1-voice);var previous=OfficePaperTrace.Earlier(r,voice);
         Check(c.Phase==m.Phase&&c.Story==(StoryBeat)m.Story&&c.AtDesk==m.AtDesk&&c.Bits==m.PublicProgress,"remark captures the actual incoming envelope's scene, place and received items");
+        if(OfficeReplyProbe)Check(c.OwnReply==(r.MessageFrom(voice)==null?ReplyTurn.Legacy:(ReplyTurn)r.MessageFrom(voice).Turn),"remark captures this speaker's actual frozen reply context");
         Check(c.PriorSplit==(previous.HasPaper&&previous.Split)&&c.PriorQuoted==(previous.HasPaper&&previous.Quoted&&!previous.Split&&previous.Bits==3),"a remembered method belongs to this recipient's previous real paper");
         string before=JsonUtility.ToJson(r.ExportSave());var hud=FindObjectOfType<ExhibitionHUD>();bool quiet=hud.QuietView;
         if(quiet)hud.ToggleWorldView();yield return null;

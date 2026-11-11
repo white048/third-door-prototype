@@ -5,6 +5,24 @@ public static partial class OfficeContextualAsideText
     public static string Words(OfficeAsideContext c)
     {
         if(c==null)return "";bool f=c.Voice==0;
+        if(c.Kind==OfficeAsideKind.EarlyReply)
+        {
+            if(c.OwnReply==ReplyTurn.Pencilled)return f?L("保证那句先留着问号。我回自己的两项，不替他落款。","I'll leave a question beside that guarantee. Here are my two items; his signature stays off it.")
+                :L("问号留在纸角。我先给自己的答复，保证是谁说的还得问。","The question stays in the corner. I'll give my reply; I still need to know who made that guarantee.");
+            if(c.Phase>0)return c.OwnReply==ReplyTurn.Fact
+                ?(f?L("我刚才回话时只有事实那句。旧回话留着，安排另夹。","I had only the fact when I replied. I'll keep that reply and clip the proposal separately."):L("刚才回的是我自己这边的。那时只有事实，安排还没来。","That reply was my side of it. I had only the fact then; no proposal yet."))
+                :(f?L("刚才只有安排，我先回了自己这份。事实那格当时还空着。","I replied with my part after hearing only the proposal. The fact box was still empty then."):L("刚才回话时事实还空着。我把当时那份留在这边。","The fact box was empty when I replied. I'll keep that earlier copy here."));
+            if(c.OwnReply==ReplyTurn.Fact)return f?L("能交的那句到了，评审还没说。我先把自己这份回给你。","I have his delivery item, but no review proposal. I'll give you my part first.")
+                :L("期限听到了，评审还没来。我先回这一点和两点半，另一格留着。","I've heard the deadline, but no review proposal. I'll offer one and 2:30, leaving that box open.");
+            return f?L("安排先收下，能交的那句还空着。我先回自己这份。","I'll keep the proposal; his delivery item is still missing. Here's my part for now.")
+                :L("评审那句先放这儿。送印期限没来，我先回自己能定的。","I'll leave the review proposal here. No pickup deadline yet; I'll reply with what I can settle.");
+        }
+        bool early=c.OwnReply==ReplyTurn.Fact||c.OwnReply==ReplyTurn.Proposal||c.OwnReply==ReplyTurn.Pencilled;
+        if(early&&(c.Kind==OfficeAsideKind.Joined||c.Kind==OfficeAsideKind.Corrected))
+            return c.OwnReply==ReplyTurn.Pencilled?(f?L("原话补来了。问过保证的旧页留着，这两项另夹。","The actual words are here. I'll keep the earlier question about the guarantee and clip these separately.")
+                    :L("保证那句划掉，刚才的问号不擦。新到的两项夹在后面。","Cross out the guarantee; keep my earlier question. The two actual items go behind it."))
+                :f?L("补页收到了。刚才先回的那份不改，这张夹在后面。","Here's the supplement. My earlier reply stays as it was; I'll clip this behind it.")
+                    :L("缺的那项到了。我刚才回话时还没听到，这张另夹。","The missing item is here. I hadn't heard it when I replied; I'll clip it separately.");
         if(c.Kind==OfficeAsideKind.Half)
         {
             if(c.Story==StoryBeat.ContactSheet&&c.Voice==1&&c.Bits==2)

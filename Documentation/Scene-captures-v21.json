@@ -1,0 +1,145 @@
+{
+  "version": "21.0",
+  "dateUTC": "2026-11-11T12:06:59.899815+00:00",
+  "assemblySHA256": "5E2F2EBE648691243813046184E64FA782828B2272C4FFFB08238B800713DA57",
+  "status": "Passed",
+  "method": "Decode current native captures; reject flat or near-black frames. Decode actual runtime clip exports; check signal, peak and endpoints. Selected pictures inspected visually. These checks do not measure perceived mix quality or enjoyment.",
+  "captures": [
+    {
+      "view": "EarlyWork-v21",
+      "capture": "v21-office-partial-early-final-en/60-desk-1-spoken-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 75.692,
+      "nearBlackFraction": 0.01776,
+      "sha256": "183B268641DBABC163B9A4BD9E1F89AFB513A7BA378930EC7C3396FD91AAA7F8"
+    },
+    {
+      "view": "EarlyWords-v21",
+      "capture": "v21-office-partial-early-final-en/83-reply-read-1-spoken-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 80.018,
+      "nearBlackFraction": 0.00724,
+      "sha256": "A55DC3DC0E1836938EE10F224865B8B9A2541563488927FEB6B4CEC12DB421F8"
+    },
+    {
+      "view": "LaterWork-v21",
+      "capture": "v21-office-partial-early-final-en/60-desk-1-after-supplement.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.607,
+      "nearBlackFraction": 0.01713,
+      "sha256": "7CB69843EE5F4E0ABEC4AE08B46B449C4AED0D465906FE33F9C808F962D4BD11"
+    },
+    {
+      "view": "LaterWords-v21",
+      "capture": "v21-office-partial-early-final-en/83-reply-read-1-after-supplement.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 80.752,
+      "nearBlackFraction": 0.00705,
+      "sha256": "E0BAE0A9AB7EB8C23FC48C5EE83C0537F80B6B97BCD23D7916A2E82E0F0A593C"
+    },
+    {
+      "view": "FangReply-v21",
+      "capture": "v21-office-partial-reverse-cn/83-reply-read-0-spoken-0.png",
+      "size": [
+        1280,
+        960
+      ],
+      "rgbStdDevMean": 63.563,
+      "nearBlackFraction": 0.0,
+      "sha256": "4D6522DC4BBA0188A5DA8EB5D82745FE800BF303C70A1CE2ED87A522B7E504CE"
+    },
+    {
+      "view": "PencilReply-v21",
+      "capture": "v21-office-pencil-reply-cn/83-reply-read-1-spoken-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 79.922,
+      "nearBlackFraction": 0.00731,
+      "sha256": "6B36AB897D9BA1F4435BAC2963F480C767BAA64CD9601DB304290FC50B619EA3"
+    },
+    {
+      "view": "PencilLater-v21",
+      "capture": "v21-office-pencil-reply-cn/60-desk-1-0.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 75.892,
+      "nearBlackFraction": 0.01727,
+      "sha256": "BD3BA47268F982C9C01B8A9F45B0E137469E8AA7976F719A48C44D7B53ED7C99"
+    },
+    {
+      "view": "CompleteWork-v21",
+      "capture": "v21-office-room-quote-cn/60-desk-1-spoken-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.655,
+      "nearBlackFraction": 0.0172,
+      "sha256": "BF77E39B5F0B2EC65022BCF622BC4737815FDFBB1379379D18119B71493516C5"
+    },
+    {
+      "view": "CompleteWords-v21",
+      "capture": "v21-office-room-quote-cn/83-reply-read-1-spoken-1.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 80.757,
+      "nearBlackFraction": 0.00707,
+      "sha256": "43A0F92139ADC9792D3FAD4235CEE81C453EF0C94B1560E219BF49085E081601"
+    },
+    {
+      "view": "Closing-v21",
+      "capture": "v21-office-ending-loop-en/60-desk-1-3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "rgbStdDevMean": 71.107,
+      "nearBlackFraction": 0.01738,
+      "sha256": "24E417A6E6FD74AF15C68E1DD29F31149E9D76288B013B00D77E42C18C5CD2FA"
+    }
+  ],
+  "audio": [
+    {
+      "sound": "desk-paper",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.02806,
+      "peak": 0.17297,
+      "sha256": "5E3FFE7FD3E9FC7704FA5915FEEC3E33B285BB6A9548E2BE3DA8C2469457717D"
+    },
+    {
+      "sound": "desk-clip",
+      "frames": 2205,
+      "sampleRate": 22050,
+      "rms": 0.01169,
+      "peak": 0.04504,
+      "sha256": "A78B954A431B985F35FDD5AE20D339DF055801CA6275B28ADA5812D8D5980116"
+    },
+    {
+      "sound": "desk-pencil",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.04094,
+      "peak": 0.19513,
+      "sha256": "C0D36EAEB3B726D803F85F28B0543E6B0AD0165EFC0D52859904F08FDECAF8BD"
+    }
+  ]
+}

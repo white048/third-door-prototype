@@ -33,6 +33,7 @@ public partial class DemoValidation
         if(OfficePaperProbe){var aside=FindObjectOfType<OfficeAsideView>();asideCount=aside.ShownCount;asideTime=aside.Elapsed;Check(!aside.Visible,"desk reading hides the short aside instead of layering it over the paper");}
         LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated desk paper reader");if(OfficeMotionProbe)CheckDeskWords(voice);LocalizationManager.ToggleLanguage();yield return null;
         yield return Shot("61-desk-read-"+voice+"-"+suffix);
+        if(OfficeReplyProbe)yield return ProbeReplyReading(voice,suffix);
         if(OfficePaperProbe)Check(FindObjectOfType<OfficeAsideView>().Elapsed==asideTime,"reading the desk leaves the hidden aside's remaining time intact");
         Click("Continue feedback");yield return null;
         if(OfficePaperProbe)Check(FindObjectOfType<OfficeAsideView>().ShownCount==asideCount,"opening and translating a desk cannot replay the character's aside");

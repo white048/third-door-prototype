@@ -15,7 +15,9 @@ public sealed class OfficeDeskStation : Interactable
     public override void Interact(PlayerController p)
     {
         if(!CanInteract(p))return;var stage=FindObjectOfType<OfficeScenography>();
-        FindObjectOfType<DialogueUI>().ShowDeskReading(()=>StoryCaseText.Speaker(voice)+L(" / 桌面"," / DESK"),()=>stage.Describe(voice),()=>stage.Inventory(voice));
+        var run=GameStateManager.Instance.Run;var reply=OfficeReplyRecord.Capture(run,voice);
+        FindObjectOfType<DialogueUI>().ShowDeskReading(()=>StoryCaseText.Speaker(voice)+L(" / 桌面"," / DESK"),()=>stage.Describe(voice),()=>stage.Inventory(voice),
+            reply==null?(System.Func<string>)null:()=>reply.Words,reply==null?(System.Func<string>)null:()=>reply.Notes(run));
         AudioManager.Instance?.Play(GameSound.ChoiceClick,.2f);
     }
 }

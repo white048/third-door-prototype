@@ -1,102 +1,74 @@
 {
-  "version": "20.0",
-  "date": "2026-11-11T10:28:57.7867366Z",
+  "version": "21.0",
+  "date": "2026-11-11T12:08:05.6703339Z",
   "engine": "2022.3.62f3",
   "build": "Original Windows player resources with newly compiled project assembly",
   "runtimeCompilation": "Passed",
   "editorCodeCompilation": "Passed with pinned Unity references",
   "freshUnityBuild": "Not completed; inherited Windows preview player used",
-  "assemblySHA256": "045C78F6490D8B9F59F9ED4E7C829F9BF07711F23A4C07C0F7C780107A6C182C",
-  "nativePassed": 13483,
-  "nativeScenarioCount": 16,
+  "assemblySHA256": "5E2F2EBE648691243813046184E64FA782828B2272C4FFFB08238B800713DA57",
+  "nativePassed": 12757,
+  "nativeScenarioCount": 12,
   "cases": [
     {
-      "scenario": "v20-office-trace-fast-cn",
-      "passed": 159,
+      "scenario": "v21-office-pencil-reply-cn",
+      "passed": 1451,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-split-trace-fast-en",
-      "passed": 293,
+      "scenario": "v21-office-task-contact-gap-en",
+      "passed": 1736,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-room-quote-cn",
-      "passed": 1182,
+      "scenario": "v21-office-partial-early-final-en",
+      "passed": 1804,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-quote-turn-en",
-      "passed": 1256,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v20-office-partial-aspect-en",
-      "passed": 1379,
+      "scenario": "v21-office-partial-reverse-cn",
+      "passed": 1681,
       "failed": 0,
       "resolution": "1280x960",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-task-contact-gap-en",
-      "passed": 1436,
+      "scenario": "v21-office-room-quote-cn",
+      "passed": 1421,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-task-reverse-cn",
-      "passed": 1326,
+      "scenario": "v21-office-quote-turn-en",
+      "passed": 1498,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-pencil-reply-cn",
-      "passed": 1192,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v20-office-misorder-room-cn",
-      "passed": 1469,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v20-office-basic-en",
-      "passed": 1132,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v20-office-ending-loop-en",
-      "passed": 1127,
+      "scenario": "v21-office-ending-loop-en",
+      "passed": 1363,
       "failed": 0,
       "resolution": "1920x1080",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-resume-en",
-      "passed": 499,
+      "scenario": "v21-office-resume-en",
+      "passed": 655,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v20-office-tour-cn",
-      "passed": 704,
+      "scenario": "v21-office-tour-cn",
+      "passed": 819,
       "failed": 0,
       "resolution": "1280x960",
       "missingArtFallback": false
@@ -199,7 +171,7 @@
     "newBitmapAssets": 0,
     "existingImages": 4,
     "reviewScreenshots": 10,
-    "changed": "Captured scene- and recipient-specific remarks; acknowledged real changes between original and split delivery; cup clears a completed unassigned corner; lamp turns to actual partial paper or active task and returns to the draft; resource readout yields to readable character words",
+    "changed": "Actual early replies retain heard-item windows; later supplements clip separately; desk reader flips to frozen public reply words; early answer and later supplement have their own character remarks; reply boards have actual desk clamps",
     "referenceCollectionDistributed": false
   },
   "reactions": {
@@ -216,7 +188,7 @@
     "foleyHasSpatialAttenuation": true,
     "newRules": 0
   },
-  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V20; new contextual remarks, working poses and HUD coexistence are checked natively",
+  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V21; new contextual remarks, reply dockets, flip reader, working poses and HUD coexistence are checked natively",
   "aftermath": {
     "publicNoticeVariants": 6,
     "publicSheetIsNotReceipt": true,
@@ -286,7 +258,7 @@
     "newRules": 0
   },
   "asides": {
-    "kinds": 12,
+    "kinds": 13,
     "voices": 2,
     "languages": 2,
     "durationSeconds": 5.5,
@@ -301,7 +273,7 @@
     "typesettingCatalogueIsNotStoryEvidence": true
   },
   "contextualReactions": {
-    "capture": "Incoming envelope stamp, actual received bits and this recipient previous paper",
+    "capture": "Incoming envelope stamp, actual received bits, this recipient previous paper and the speaker frozen reply context",
     "immutableAfterGesture": true,
     "languageKeepsContext": true,
     "priorMethodUsesActualArrivals": true,
@@ -309,7 +281,7 @@
     "realMidRunSwitches": 2,
     "deskLocationPersists": true,
     "storyStamps": 11,
-    "renderingCatalogueCases": 568,
+    "renderingCatalogueCases": 676,
     "catalogueIsNotPlotEvidence": true
   },
   "workingPoses": {
@@ -329,5 +301,22 @@
     "inputNotCaptured": true,
     "expandedViewPreservesEntireRun": true
   },
-  "scope": "Thirteen V20 native scenarios cover two focused source-check/original/split routes; both real one-card strategy switches; partial replies; tasks in both directions with contact supplements; pencilled guarantee and correction; wrong-order correction; basic delivery without a core combo; coordinator ending; save continuation; and room tour. Three regressions cover V18 local drafts, V8 family dispatch and an old save. Actual UI, rays, proofs, captured contexts, local prior methods, cup and lamp endpoints, tabletop bounds, pause, translation, HUD coexistence and restore suppression are checked. Focused restoration uses RestoreRun with actual saved data. The separate 568-case bilingual rendering catalogue includes 11 story stamps, both people and remembered-method/desk combinations; it does not claim every text variant occurred in play. Native resolutions include 4:3, 900p and 1080p. Unchanged V13 model and authored-story certificates are retained; new presentation text is checked natively. Seven-ending coverage is retained from V17; this matrix reaches SharedTable and Loop. Counts include repeated assertions. No human blind test, fresh Unity BuildPipeline build, clean-machine test or Steam submission."
+  "replyAfterimages": {
+    "requiresActualHeardReply": true,
+    "frozenPublicWordsOnly": true,
+    "laterSupplementSeparate": true,
+    "pencilledQuestionIsNotHeardItems": true,
+    "questionGlyphHasReadableWorldSize": true,
+    "laterLeafClearsActualTabletop": true,
+    "readerFlipUsesActualButton": true,
+    "translationKeepsSide": true,
+    "pauseBlocksHiddenFlip": true,
+    "readingIsReadOnly": true,
+    "lateSupplementCannotConfirm": true,
+    "actualFinalReconfirmation": true,
+    "continueRebuildsWithoutReplay": true,
+    "newRules": 0,
+    "newSaveFields": 0
+  },
+  "scope": "Nine V21 scenarios cover an early reply in the first and final scenes, actual later personal confirmation, the reverse direction at 4:3, contact supplements and handoff, a pencilled guarantee and correction, both real one-card strategy switches, coordinator closing at 1080p, real Continue, and room tour. Three regressions cover local drafts, family dispatch and an old save. Physical reply windows and separate later leaves use actual records; a real desk flip button reads only frozen public fragments. Translation, pause, full-save invariance, motion and restore are checked. The retained 568-case rendering catalogue plus 108 new reply-context samples are typesetting checks, not fabricated plot occurrences. Core model and authored-story certificates remain from V13. Counts include repeated assertions. No human blind test, fresh Unity BuildPipeline build, clean-machine check or Steam submission."
 }

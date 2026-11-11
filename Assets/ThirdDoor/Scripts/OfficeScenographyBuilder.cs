@@ -79,6 +79,7 @@ public partial class SceneBootstrapper
         BuildOfficeRecipientView(office,desks);
         BuildOfficePaperTraces(visible,office,desks);
         office.ConfigureWorkingProps(workCup,workLamp);
+        BuildOfficeReplyView(office,desks);
     }
     private GameObject OfficeBox(string name,Transform parent,Vector3 at,Vector3 size,Material material,bool solid)
     {var box=LocalBox(name,parent,at,size,material);if(!solid)StripColliders(box);return box;}

@@ -19,6 +19,7 @@ public partial class DemoValidation
         if(expected==ReplyTurn.Complete&&state.Run.Phase<2&&option==0&&!state.Run.History[state.Run.History.Count-1].UnderPressure)Check(state.Run.Capacity==breath,"carrying an already written reply saves the explanation step");
         Check(state.Run.MessageFrom(voice).Turn==(int)expected&&state.Run.History[state.Run.History.Count-1].Turn==(int)expected,"reply and conversation record freeze the same actual context");
         Check(ui.AwaitingContinue,"answer waits to be read");CheckTextLayout("responsive feedback");Click("Continue feedback");yield return null;
+        if(OfficeReplyProbe)yield return ReadDesk(voice,"spoken-"+state.Run.Phase);
     }
     private IEnumerator ResponsiveHandoff(int source,bool card)
     {
@@ -71,7 +72,7 @@ public partial class DemoValidation
             yield return DeckOpen(lead);var first=StoryFirst(lead);
             if(OfficeDraftProbe)Check(FindObjectOfType<DispatchComposer>().First==DispatchFragment.None
                 &&FindObjectOfType<DispatchComposer>().Tool==DispatchTool.None&&FindObjectOfType<DispatchComposer>().DraftUndoCount==0,"a new scene's envelope starts without an old local draft or undo history");
-            bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1);
+            bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1)||(scenario.Contains("early-final")&&phase==2);
             bool contactGap=scenario.Contains("contact-gap")&&phase==1;
             if(OfficeRecipientProbe&&(scenario.Contains("misorder")&&phase<2||scenario.Contains("coalesced")&&phase==0))yield return ProbeRecipientPushback(lead,first,phase);
             if(pencil&&(phase==0||scenario.Contains("repeat")&&phase==1))
@@ -108,7 +109,7 @@ public partial class DemoValidation
                 if(OfficeSceneProbe)yield return InspectDeliveredDesk(lead,"partial-"+phase);
                 if(partial)
                 {
-                    yield return ResponsiveAnswer(reply,0,first==DispatchFragment.Fact?ReplyTurn.Fact:ReplyTurn.Proposal,true);
+                    yield return ResponsiveAnswer(reply,phase==2?(reply==0?1:2):0,first==DispatchFragment.Fact?ReplyTurn.Fact:ReplyTurn.Proposal,true);
                     if(OfficeRecipientProbe)yield return ProbeRecipientMemory(reply,"before-supplement");
                     if(scenario.Contains("resume"))
                     {var resume=new GameObject("Responsive Continue probe").AddComponent<DemoCaseDeckResumeValidation>();resume.Configure(output,checks);yield break;}
@@ -116,6 +117,8 @@ public partial class DemoValidation
                 }
                 yield return ComposePacket(StoryOther(first),DispatchFragment.None,DispatchTool.Reframe,"44-second-item");
                 if(OfficeRecipientProbe&&partial)yield return ProbeRecipientMemory(reply,"after-supplement");
+                if(OfficeReplyProbe&&partial&&phase==2)
+                {Check(r.PendingPlanConfirmation(reply),"late supplement does not silently confirm the early respondent's own box");yield return ResponsiveConfirm(reply);}
             }
             else
             {
@@ -155,11 +158,16 @@ public partial class DemoValidation
             yield return StoryBoard(phase);if(phase<2)yield return DeckNext(phase);
         }
         if(!continuing)Check(r.RedConsents&&r.BlueConsents,"both people actually answer for their own part");
-        if(scenario.Contains("partial"))Check(r.History[1].Turn==(lead==0?3:2)&&r.MessageFrom(reply).Turn==4,"early partial reply stays partial in history while later replies can be complete");
+        if(scenario.Contains("partial"))Check(r.History[1].Turn==(lead==0?3:2)&&r.MessageFrom(reply).Turn==(scenario.Contains("early-final")?(lead==0?3:2):4),"early partial reply stays partial in history while later replies keep their own context");
         if(pencil)Check(r.History[1].Turn==5,"earlier pencil question survives the later agreement");
         yield return DeckApproach(2);exit.Interact(player);yield return null;Click(continuing?"Option 1":"Option 2");yield return new WaitForSecondsRealtime(3.1f);
         Check(r.Ending==expectedEnding&&ui.EndingVisible,"responsive three-scene route reaches its actual authored ending: "+expectedEnding);
-        if(!continuing)Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
+        if(!continuing&&r.WrittenReplies>=2)Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
+        if(scenario.Contains("early-final"))
+        {
+            int asked=0;foreach(var e in r.Correspondence)if(e.Phase==2&&e.Action==MessageAction.Reconfirm)asked++;
+            Check(asked==2&&r.MessageFrom(reply).Turn!=(int)ReplyTurn.Complete,"both actual final confirmations preserve the earlier incomplete reply rather than forging a written one");
+        }
         if(OfficeSceneProbe)yield return ProbeOfficeScene(3);
         yield return Shot("51-reply-ending");CheckTextLayout("reply ending");LocalizationManager.ToggleLanguage();yield return null;CheckTextLayout("translated reply ending");LocalizationManager.ToggleLanguage();yield return null;
         yield return ProbeRibbon("52-replies");var restart=new GameObject("Responsive restart probe").AddComponent<DemoRestartValidation>();restart.Configure(output,checks);

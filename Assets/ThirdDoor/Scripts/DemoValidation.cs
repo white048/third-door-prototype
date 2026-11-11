@@ -24,7 +24,8 @@ public partial class DemoValidation : MonoBehaviour
     private bool OfficeClosingProbe=>scenario.StartsWith("v17-")||OfficeDraftProbe;
     private bool OfficeDraftProbe=>scenario.StartsWith("v18-")||OfficePaperProbe;
     private bool OfficePaperProbe=>scenario.StartsWith("v19-")||OfficeWorkProbe;
-    private bool OfficeWorkProbe=>scenario.StartsWith("v20-");
+    private bool OfficeWorkProbe=>scenario.StartsWith("v20-")||OfficeReplyProbe;
+    private bool OfficeReplyProbe=>scenario.StartsWith("v21-");
     public static void AttachIfRequested(GameObject root)
     {
         if(attached)return;

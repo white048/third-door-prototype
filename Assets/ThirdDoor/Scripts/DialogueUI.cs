@@ -24,8 +24,13 @@ public class DialogueUI : MonoBehaviour
     private bool choosing, awaitingContinue;
     private System.Func<string> reflectionSpeaker,reflectionLine;
     private System.Func<string> deskNotes;
+    private System.Func<string> deskReverseLine,deskReverseNotes;
+    private Button deskFlip;
+    public bool DeskReverse {get;private set;}
+    public bool CanFlipDesk=>IsDeskReading&&deskReverseLine!=null;
     public bool IsDeskReading=>IsDialogueOpen&&IsReflection&&deskNotes!=null;
-    public string DeskReadingNotes=>deskNotes!=null?deskNotes():"";
+    public string DeskReadingNotes=>DeskReverse&&deskReverseNotes!=null?deskReverseNotes():deskNotes!=null?deskNotes():"";
+    public string DeskReadingLine=>lineText.text;
     public bool IsDialogueOpen => dialogueGroup != null && dialogueGroup.alpha > .01f;
     public bool IsChoosing => IsDialogueOpen && choosing;
     public bool AwaitingContinue => IsDialogueOpen && awaitingContinue;
@@ -117,10 +122,17 @@ public class DialogueUI : MonoBehaviour
     }
     public void ShowArtwork(Texture2D artwork,System.Func<string> speaker,System.Func<string> line)
     {deskNotes=null;ReflectionArtwork=artwork;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
-    public void ShowDeskReading(System.Func<string> speaker,System.Func<string> line,System.Func<string> notes)
-    {deskNotes=notes;ReflectionArtwork=null;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
+    public void ConfigureDeskFlip(Button button){deskFlip=button;button.onClick.AddListener(FlipDesk);button.gameObject.SetActive(false);}
+    public void ShowDeskReading(System.Func<string> speaker,System.Func<string> line,System.Func<string> notes,System.Func<string> reverseLine=null,System.Func<string> reverseNotes=null)
+    {deskNotes=notes;deskReverseLine=reverseLine;deskReverseNotes=reverseNotes;DeskReverse=false;ReflectionArtwork=null;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
+    public void FlipDesk()
+    {
+        if(!CanFlipDesk||ExhibitionHUD.Paused||NarrativeNotebook.Open)return;
+        DeskReverse=!DeskReverse;RefreshLanguage();AudioManager.Instance?.Play(GameSound.ChoiceClick,.18f);
+    }
     private void ShowReflection()
     {
+        if(deskNotes==null){deskReverseLine=deskReverseNotes=null;DeskReverse=false;}
         ApplyStoryLayout();
         choosing = false; awaitingContinue = true;
         currentActor = DialogueActor.ExitDoor;
@@ -171,6 +183,7 @@ public class DialogueUI : MonoBehaviour
     }
     private void ShowContinue()
     {
+        if(deskFlip!=null){deskFlip.gameObject.SetActive(CanFlipDesk);deskFlip.GetComponentInChildren<ExhibitionText>().text=DeskReverse?NarrativeText.L("回到收件面","BACK TO RECEIVED SIDE"):NarrativeText.L("翻看当时的回话","TURN TO THE EARLIER REPLY");}
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(true);
@@ -214,7 +227,7 @@ public class DialogueUI : MonoBehaviour
         if(IsReflection)
         {
             if(reflectionSpeaker!=null)speakerText.text=reflectionSpeaker();
-            if(reflectionLine!=null)lineText.text=reflectionLine();
+            if(reflectionLine!=null)lineText.text=DeskReverse&&deskReverseLine!=null?deskReverseLine():reflectionLine();
             ShowContinue();return;
         }
         if(IsFinalDecision)
@@ -239,6 +252,8 @@ public class DialogueUI : MonoBehaviour
         choosing = awaitingContinue = false;
         ReflectionArtwork=null;
         deskNotes=null;
+        deskReverseLine=deskReverseNotes=null;DeskReverse=false;
+        if(deskFlip!=null)deskFlip.gameObject.SetActive(false);
         if (continueButton != null) continueButton.gameObject.SetActive(false);
     }
 }

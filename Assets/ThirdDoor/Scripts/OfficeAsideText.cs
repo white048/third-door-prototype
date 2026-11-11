@@ -1,6 +1,6 @@
 using static NarrativeText;
 
-public enum OfficeAsideKind { None,Order,Edition,Question,Half,Joined,Original,Paired,Assigned,Returned,Promise,Corrected,Reply }
+public enum OfficeAsideKind { None,Order,Edition,Question,Half,Joined,Original,Paired,Assigned,Returned,Promise,Corrected,Reply,EarlyReply }
 
 public static class OfficeAsideText
 {
@@ -13,6 +13,7 @@ public static class OfficeAsideText
         if((flags&DeskReaction.Pencil)!=0&&trace.Pencil)return OfficeAsideKind.Promise;
         if((flags&(DeskReaction.Fact|DeskReaction.Proposal))!=0)
             return trace.Assigned?OfficeAsideKind.Assigned:trace.Bits!=3?OfficeAsideKind.Half:trace.Split?OfficeAsideKind.Joined:trace.Quoted?OfficeAsideKind.Original:OfficeAsideKind.Paired;
+        if((flags&DeskReaction.EarlyReply)!=0)return OfficeAsideKind.EarlyReply;
         return (flags&DeskReaction.Reply)!=0?OfficeAsideKind.Reply:OfficeAsideKind.None;
     }
     public static string Words(OfficeAsideKind kind,int voice)
