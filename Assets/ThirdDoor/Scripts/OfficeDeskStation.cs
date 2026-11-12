@@ -16,8 +16,10 @@ public sealed class OfficeDeskStation : Interactable
     {
         if(!CanInteract(p))return;var stage=FindObjectOfType<OfficeScenography>();
         var run=GameStateManager.Instance.Run;var reply=OfficeReplyRecord.Capture(run,voice);
+        var answer=OfficeOwnAnswerRecord.Capture(run,voice);if(answer!=null&&!answer.HasAnswer)answer=null;
         FindObjectOfType<DialogueUI>().ShowDeskReading(()=>StoryCaseText.Speaker(voice)+L(" / 桌面"," / DESK"),()=>stage.Describe(voice),()=>stage.Inventory(voice),
-            reply==null?(System.Func<string>)null:()=>reply.Words,reply==null?(System.Func<string>)null:()=>reply.Notes(run));
+            reply==null?(System.Func<string>)null:()=>reply.Words,reply==null?(System.Func<string>)null:()=>reply.Notes(run),
+            answer==null?(System.Func<string>)null:()=>answer.Words,answer==null?(System.Func<string>)null:()=>answer.Notes);
         AudioManager.Instance?.Play(GameSound.ChoiceClick,.2f);
     }
 }

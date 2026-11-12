@@ -21,7 +21,7 @@ public partial class SceneBootstrapper
         Block(c,"Masthead",new Vector2(36,30),new Vector2(1848,58),Paper);
         Block(c,"Red registration",new Vector2(36,30),new Vector2(8,58),Red);
         Type(c,"Exhibition name","THE THIRD DOOR",new Vector2(62,38),new Vector2(340,42),30,Ink);
-        var edition=Type(c,"Edition","THE REVERSE SIDE   /   021",new Vector2(1310,46),new Vector2(540,30),18,Ink);
+        var edition=Type(c,"Edition","IN THEIR OWN HAND   /   022",new Vector2(1310,46),new Vector2(540,30),18,Ink);
         edition.alignment=TextAnchor.UpperRight;
         var footer=Block(c,"Footer paper",new Vector2(36,1010),new Vector2(1848,70),Paper);
         Bottom(footer.rectTransform);
@@ -78,6 +78,8 @@ public partial class SceneBootstrapper
         dialogueUI.ConfigureFeedback(next,delta,hint);
         var flip=Button(panel.transform,"Flip desk reply","",new Vector2(1030,550),new Vector2(465,50),Ink,Paper,chineseUiFont);
         flip.GetComponentInChildren<ExhibitionText>().fontSize=21;dialogueUI.ConfigureDeskFlip(flip);
+        var ownAnswer=Button(panel.transform,"Read own answer","",new Vector2(1270,550),new Vector2(225,50),Red,Paper,chineseUiFont);
+        ownAnswer.GetComponentInChildren<ExhibitionText>().fontSize=20;dialogueUI.ConfigureOwnAnswerButton(ownAnswer);
         BuildNarrativeCards(panel.transform,dialogueUI);
         BuildArtworkReflection(panel.transform,dialogueUI);
         canvasGO.AddComponent<InteractionPrompt>().Configure(player,prompt,promptPaper.gameObject);

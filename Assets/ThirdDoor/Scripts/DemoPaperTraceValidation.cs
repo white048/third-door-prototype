@@ -8,6 +8,7 @@ public partial class DemoValidation
         var r=state.Run;var room=FindObjectOfType<OfficeScenography>();var m=r.MessageFrom(1-voice);
         if(OfficeWorkProbe)CheckWorkingState(voice);
         if(OfficeReplyProbe)CheckReplyView(voice);
+        if(OfficeOwnAnswerProbe)CheckOwnAnswerView(voice);
         int arrivals=0;bool quoted=false;
         foreach(var e in r.Correspondence)if(m!=null&&e.MessageId==m.Id&&e.Packet&&(e.PublicAfter&~e.PublicBefore)!=0)
         {arrivals++;if(e.Combo==DispatchCombo.CheckedQuote)quoted=true;}
@@ -43,7 +44,7 @@ public partial class DemoValidation
     }
     private IEnumerator ProbeAsideTypesetting()
     {
-        if(OfficeWorkProbe){yield return ProbeContextTypesetting();if(OfficeReplyProbe)yield return ProbeReplyTypesetting();yield break;}
+        if(OfficeWorkProbe){yield return ProbeContextTypesetting();if(OfficeReplyProbe)yield return ProbeReplyTypesetting();if(OfficeOwnAnswerProbe)yield return ProbeOwnAnswerTypesetting();yield break;}
         var view=FindObjectOfType<OfficeAsideView>();var panel=view.GetComponent<CanvasGroup>();var label=GameObject.Find("Office aside words").GetComponent<ExhibitionText>();
         string saved=JsonUtility.ToJson(state.Run.ExportSave());int count=view.ShownCount;
         // A rendering catalogue, not a fabricated event in the journey.

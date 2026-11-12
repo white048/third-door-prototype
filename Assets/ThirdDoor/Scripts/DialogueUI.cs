@@ -25,11 +25,15 @@ public class DialogueUI : MonoBehaviour
     private System.Func<string> reflectionSpeaker,reflectionLine;
     private System.Func<string> deskNotes;
     private System.Func<string> deskReverseLine,deskReverseNotes;
+    private System.Func<string> deskOwnLine,deskOwnNotes;
     private Button deskFlip;
+    private Button deskOwnButton;
+    public bool DeskOwnAnswer {get;private set;}
+    public bool CanReadOwnAnswer=>IsDeskReading&&deskOwnLine!=null;
     public bool DeskReverse {get;private set;}
     public bool CanFlipDesk=>IsDeskReading&&deskReverseLine!=null;
     public bool IsDeskReading=>IsDialogueOpen&&IsReflection&&deskNotes!=null;
-    public string DeskReadingNotes=>DeskReverse&&deskReverseNotes!=null?deskReverseNotes():deskNotes!=null?deskNotes():"";
+    public string DeskReadingNotes=>DeskOwnAnswer&&deskOwnNotes!=null?deskOwnNotes():DeskReverse&&deskReverseNotes!=null?deskReverseNotes():deskNotes!=null?deskNotes():"";
     public string DeskReadingLine=>lineText.text;
     public bool IsDialogueOpen => dialogueGroup != null && dialogueGroup.alpha > .01f;
     public bool IsChoosing => IsDialogueOpen && choosing;
@@ -123,16 +127,19 @@ public class DialogueUI : MonoBehaviour
     public void ShowArtwork(Texture2D artwork,System.Func<string> speaker,System.Func<string> line)
     {deskNotes=null;ReflectionArtwork=artwork;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
     public void ConfigureDeskFlip(Button button){deskFlip=button;button.onClick.AddListener(FlipDesk);button.gameObject.SetActive(false);}
-    public void ShowDeskReading(System.Func<string> speaker,System.Func<string> line,System.Func<string> notes,System.Func<string> reverseLine=null,System.Func<string> reverseNotes=null)
-    {deskNotes=notes;deskReverseLine=reverseLine;deskReverseNotes=reverseNotes;DeskReverse=false;ReflectionArtwork=null;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
+    public void ConfigureOwnAnswerButton(Button button){deskOwnButton=button;button.onClick.AddListener(ToggleOwnAnswer);button.gameObject.SetActive(false);}
+    public void ShowDeskReading(System.Func<string> speaker,System.Func<string> line,System.Func<string> notes,System.Func<string> reverseLine=null,System.Func<string> reverseNotes=null,System.Func<string> ownLine=null,System.Func<string> ownNotes=null)
+    {deskNotes=notes;deskReverseLine=reverseLine;deskReverseNotes=reverseNotes;deskOwnLine=ownLine;deskOwnNotes=ownNotes;DeskOwnAnswer=DeskReverse=false;ReflectionArtwork=null;reflectionSpeaker=speaker;reflectionLine=line;ShowReflection();}
+    public void ToggleOwnAnswer()
+    {if(!CanReadOwnAnswer||ExhibitionHUD.Paused||NarrativeNotebook.Open)return;DeskOwnAnswer=!DeskOwnAnswer;RefreshLanguage();AudioManager.Instance?.Play(GameSound.ChoiceClick,.18f);}
     public void FlipDesk()
     {
-        if(!CanFlipDesk||ExhibitionHUD.Paused||NarrativeNotebook.Open)return;
+        if(!CanFlipDesk||DeskOwnAnswer||ExhibitionHUD.Paused||NarrativeNotebook.Open)return;
         DeskReverse=!DeskReverse;RefreshLanguage();AudioManager.Instance?.Play(GameSound.ChoiceClick,.18f);
     }
     private void ShowReflection()
     {
-        if(deskNotes==null){deskReverseLine=deskReverseNotes=null;DeskReverse=false;}
+        if(deskNotes==null){deskReverseLine=deskReverseNotes=deskOwnLine=deskOwnNotes=null;DeskOwnAnswer=DeskReverse=false;}
         ApplyStoryLayout();
         choosing = false; awaitingContinue = true;
         currentActor = DialogueActor.ExitDoor;
@@ -183,7 +190,18 @@ public class DialogueUI : MonoBehaviour
     }
     private void ShowContinue()
     {
-        if(deskFlip!=null){deskFlip.gameObject.SetActive(CanFlipDesk);deskFlip.GetComponentInChildren<ExhibitionText>().text=DeskReverse?NarrativeText.L("回到收件面","BACK TO RECEIVED SIDE"):NarrativeText.L("翻看当时的回话","TURN TO THE EARLIER REPLY");}
+        if(deskFlip!=null)
+        {
+            deskFlip.gameObject.SetActive(CanFlipDesk&&!DeskOwnAnswer);float width=CanReadOwnAnswer?225:465;deskFlip.GetComponent<RectTransform>().sizeDelta=new Vector2(width,50);deskFlip.GetComponentInChildren<ExhibitionText>().rectTransform.sizeDelta=new Vector2(width-48,50);
+            deskFlip.GetComponentInChildren<ExhibitionText>().text=CanReadOwnAnswer?(DeskReverse?NarrativeText.L("收件面","RECEIVED SIDE"):NarrativeText.L("回话纸背","EARLIER REPLY")):(DeskReverse?NarrativeText.L("回到收件面","BACK TO RECEIVED SIDE"):NarrativeText.L("翻看当时的回话","TURN TO THE EARLIER REPLY"));
+        }
+        if(deskOwnButton!=null)
+        {
+            deskOwnButton.gameObject.SetActive(CanReadOwnAnswer);var rect=deskOwnButton.GetComponent<RectTransform>();bool wide=DeskOwnAnswer||!CanFlipDesk;
+            rect.anchoredPosition=new Vector2(wide?1030:1270,-550);rect.sizeDelta=new Vector2(wide?465:225,50);
+            deskOwnButton.GetComponentInChildren<ExhibitionText>().rectTransform.sizeDelta=new Vector2((wide?465:225)-48,50);
+            deskOwnButton.GetComponentInChildren<ExhibitionText>().text=DeskOwnAnswer?NarrativeText.L("回到刚才的纸面","BACK TO THE PAPER"):NarrativeText.L("本人确认","THEIR OWN ANSWER");
+        }
         if (continueButton != null)
         {
             continueButton.gameObject.SetActive(true);
@@ -227,7 +245,7 @@ public class DialogueUI : MonoBehaviour
         if(IsReflection)
         {
             if(reflectionSpeaker!=null)speakerText.text=reflectionSpeaker();
-            if(reflectionLine!=null)lineText.text=DeskReverse&&deskReverseLine!=null?deskReverseLine():reflectionLine();
+            if(reflectionLine!=null)lineText.text=DeskOwnAnswer&&deskOwnLine!=null?deskOwnLine():DeskReverse&&deskReverseLine!=null?deskReverseLine():reflectionLine();
             ShowContinue();return;
         }
         if(IsFinalDecision)
@@ -253,6 +271,7 @@ public class DialogueUI : MonoBehaviour
         ReflectionArtwork=null;
         deskNotes=null;
         deskReverseLine=deskReverseNotes=null;DeskReverse=false;
+        deskOwnLine=deskOwnNotes=null;DeskOwnAnswer=false;if(deskOwnButton!=null)deskOwnButton.gameObject.SetActive(false);
         if(deskFlip!=null)deskFlip.gameObject.SetActive(false);
         if (continueButton != null) continueButton.gameObject.SetActive(false);
     }

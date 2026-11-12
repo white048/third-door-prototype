@@ -37,5 +37,6 @@ public partial class SceneBootstrapper
             extras[v]=CasePrint("",extra,new Vector3(0,-.008f,-.013f),.037f,Ink);
         }
         office.ConfigureReplyView(roots,addenda,questions,windows,heads,captions,extras);
+        BuildOfficeOwnAnswers(office,desks,roots);
     }
 }

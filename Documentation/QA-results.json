@@ -1,74 +1,60 @@
 {
-  "version": "21.0",
-  "date": "2026-11-11T12:08:05.6703339Z",
+  "version": "22.0",
+  "date": "2026-11-12T10:57:33.8563674Z",
   "engine": "2022.3.62f3",
   "build": "Original Windows player resources with newly compiled project assembly",
   "runtimeCompilation": "Passed",
   "editorCodeCompilation": "Passed with pinned Unity references",
   "freshUnityBuild": "Not completed; inherited Windows preview player used",
-  "assemblySHA256": "5E2F2EBE648691243813046184E64FA782828B2272C4FFFB08238B800713DA57",
-  "nativePassed": 12757,
-  "nativeScenarioCount": 12,
+  "assemblySHA256": "FC3D39A2641F95F25628B11012B62778A569A4148956B10E3E49FAAE595EE5ED",
+  "nativePassed": 11810,
+  "nativeScenarioCount": 10,
   "cases": [
     {
-      "scenario": "v21-office-pencil-reply-cn",
-      "passed": 1451,
+      "scenario": "v22-office-task-handoff-own-en",
+      "passed": 1991,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v21-office-task-contact-gap-en",
-      "passed": 1736,
+      "scenario": "v22-office-room-quote-cn",
+      "passed": 1606,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v21-office-partial-early-final-en",
-      "passed": 1804,
+      "scenario": "v22-office-partial-early-final-en",
+      "passed": 2083,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v21-office-partial-reverse-cn",
-      "passed": 1681,
+      "scenario": "v22-office-partial-reverse-early-final-cn",
+      "passed": 2093,
       "failed": 0,
       "resolution": "1280x960",
       "missingArtFallback": false
     },
     {
-      "scenario": "v21-office-room-quote-cn",
-      "passed": 1421,
+      "scenario": "v22-office-partial-early-final-own-continue-en",
+      "passed": 1373,
       "failed": 0,
       "resolution": "1600x900",
       "missingArtFallback": false
     },
     {
-      "scenario": "v21-office-quote-turn-en",
-      "passed": 1498,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v21-office-ending-loop-en",
-      "passed": 1363,
+      "scenario": "v22-office-ending-loop-en",
+      "passed": 1465,
       "failed": 0,
       "resolution": "1920x1080",
       "missingArtFallback": false
     },
     {
-      "scenario": "v21-office-resume-en",
-      "passed": 655,
-      "failed": 0,
-      "resolution": "1600x900",
-      "missingArtFallback": false
-    },
-    {
-      "scenario": "v21-office-tour-cn",
-      "passed": 819,
+      "scenario": "v22-office-tour-cn",
+      "passed": 870,
       "failed": 0,
       "resolution": "1280x960",
       "missingArtFallback": false
@@ -171,11 +157,11 @@
     "newBitmapAssets": 0,
     "existingImages": 4,
     "reviewScreenshots": 10,
-    "changed": "Actual early replies retain heard-item windows; later supplements clip separately; desk reader flips to frozen public reply words; early answer and later supplement have their own character remarks; reply boards have actual desk clamps",
+    "changed": "Independent own-answer leaf after actual personal consent; direct, separate and handoff confirmation provenance; Fang stamp and Chuan leaf gesture; own-answer reading beside preserved earlier reply; unsigned closing keeps a blank mark",
     "referenceCollectionDistributed": false
   },
   "reactions": {
-    "kinds": 7,
+    "kinds": 9,
     "maximumDurationSeconds": 0.85,
     "onlyWhenDeskVisible": true,
     "coalescedBehindUI": true,
@@ -188,7 +174,7 @@
     "foleyHasSpatialAttenuation": true,
     "newRules": 0
   },
-  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V21; new contextual remarks, reply dockets, flip reader, working poses and HUD coexistence are checked natively",
+  "modelCertificate": "Retained V13 certificate; model and narrative rule sources are unchanged in V14 through V22; new contextual remarks, own-answer provenance and reading, reply dockets, working poses and HUD coexistence are checked natively",
   "aftermath": {
     "publicNoticeVariants": 6,
     "publicSheetIsNotReceipt": true,
@@ -258,7 +244,7 @@
     "newRules": 0
   },
   "asides": {
-    "kinds": 13,
+    "kinds": 14,
     "voices": 2,
     "languages": 2,
     "durationSeconds": 5.5,
@@ -278,10 +264,10 @@
     "languageKeepsContext": true,
     "priorMethodUsesActualArrivals": true,
     "presetNamesIgnored": true,
-    "realMidRunSwitches": 2,
+    "realMidRunSwitches": 1,
     "deskLocationPersists": true,
     "storyStamps": 11,
-    "renderingCatalogueCases": 676,
+    "renderingCatalogueCases": 716,
     "catalogueIsNotPlotEvidence": true
   },
   "workingPoses": {
@@ -318,5 +304,24 @@
     "newRules": 0,
     "newSaveFields": 0
   },
-  "scope": "Nine V21 scenarios cover an early reply in the first and final scenes, actual later personal confirmation, the reverse direction at 4:3, contact supplements and handoff, a pencilled guarantee and correction, both real one-card strategy switches, coordinator closing at 1080p, real Continue, and room tour. Three regressions cover local drafts, family dispatch and an old save. Physical reply windows and separate later leaves use actual records; a real desk flip button reads only frozen public fragments. Translation, pause, full-save invariance, motion and restore are checked. The retained 568-case rendering catalogue plus 108 new reply-context samples are typesetting checks, not fabricated plot occurrences. Core model and authored-story certificates remain from V13. Counts include repeated assertions. No human blind test, fresh Unity BuildPipeline build, clean-machine check or Steam submission."
+  "ownAnswers": {
+    "requiresActualConsent": true,
+    "proofFromConversationOrCorrespondence": true,
+    "handoffTargetsRecipient": true,
+    "actualProvenanceMethods": 3,
+    "waitingIsUnsigned": true,
+    "firstSpeakerNeedsNoEarlierReplyBoard": true,
+    "earlierReplyPreserved": true,
+    "readOnlyOwnPage": true,
+    "translationKeepsPage": true,
+    "pauseBlocksHiddenButton": true,
+    "returnsToEarlierSelectedSide": true,
+    "visibleGestureOnly": true,
+    "continuedOwnAnswerNeedsNoReplay": true,
+    "closedBlankPageHasNoLivePrompt": true,
+    "newRules": 0,
+    "newSaveFields": 0,
+    "compatibilityRemarkSamplesAreNotPlotEvidence": true
+  },
+  "scope": "Seven V22 scenarios cover direct own answers, separate confirmation after an early reply, the reverse direction at 4:3, actual combined handoff and own-part question, one real between-scene swap, coordinator closing at 1080p, real Continue after one final answer, and room tour. Three regressions cover local drafts, family dispatch and an old save. Current own-page ink is compared with the real per-person consent flag and an actual conversation or correspondence witness. Real buttons open the separate own-answer page and return to the selected incoming or earlier-reply side. Complete-save invariance, translation, pause and restored suppression are checked. The Continue reader uses the real desk station and own-answer button after actual title Continue; its entry camera is not used as a claim of a new walk. The retained 676-sample catalogue plus 40 own-answer samples are rendering checks; restored/withdrawn compatibility wording is not claimed as a newly reached plot route. Core model and authored-story certificates remain from V13. Counts include repeated assertions. No human blind test, fresh Unity BuildPipeline build, clean-machine check or Steam submission."
 }

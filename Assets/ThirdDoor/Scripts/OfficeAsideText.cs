@@ -1,12 +1,13 @@
 using static NarrativeText;
 
-public enum OfficeAsideKind { None,Order,Edition,Question,Half,Joined,Original,Paired,Assigned,Returned,Promise,Corrected,Reply,EarlyReply }
+public enum OfficeAsideKind { None,Order,Edition,Question,Half,Joined,Original,Paired,Assigned,Returned,Promise,Corrected,Reply,EarlyReply,OwnAnswer }
 
 public static class OfficeAsideText
 {
     public static OfficeAsideKind Kind(DeskReaction flags,OfficePaperTrace trace)
     {
         var e=trace.Last;
+        if((flags&DeskReaction.OwnAnswer)!=0)return OfficeAsideKind.OwnAnswer;
         if((flags&DeskReaction.ReturnedTask)!=0&&trace.Returned)return OfficeAsideKind.Returned;
         if((flags&DeskReaction.Correction)!=0&&trace.Corrected&&!trace.Pencil)return OfficeAsideKind.Corrected;
         if((flags&DeskReaction.Question)!=0&&OfficeRecipientText.PushesBack(e))return e.CheckMissing?OfficeAsideKind.Edition:e.PriorityMiss?OfficeAsideKind.Order:OfficeAsideKind.Question;

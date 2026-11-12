@@ -1,0 +1,14 @@
+@{
+ Cases=@(
+  @{Name='v22-office-task-handoff-own-en';Width=1600;Height=900;Fallback=$false}
+  @{Name='v22-office-room-quote-cn';Width=1600;Height=900;Fallback=$false}
+  @{Name='v22-office-partial-early-final-en';Width=1600;Height=900;Fallback=$false}
+  @{Name='v22-office-partial-reverse-early-final-cn';Width=1280;Height=960;Fallback=$false}
+  @{Name='v22-office-partial-early-final-own-continue-en';Width=1600;Height=900;Fallback=$false}
+  @{Name='v22-office-ending-loop-en';Width=1920;Height=1080;Fallback=$false}
+  @{Name='v22-office-tour-cn';Width=1280;Height=960;Fallback=$false}
+  @{Name='v18-office-draft-aspect-en';Width=1280;Height=960;Fallback=$false}
+  @{Name='v8-dispatch-home-cn';Width=1600;Height=900;Fallback=$false}
+  @{Name='v4-save-resume-en';Width=1600;Height=900;Fallback=$false}
+ )
+}

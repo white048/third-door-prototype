@@ -5,6 +5,14 @@ public static partial class OfficeContextualAsideText
     public static string Words(OfficeAsideContext c)
     {
         if(c==null)return "";bool f=c.Voice==0;
+        if(c.Kind==OfficeAsideKind.OwnAnswer)
+        {
+            if(c.OwnAnswer==OfficeOwnAnswerKind.Withdrawn)return f?L("旧确认先划掉，别拿这份继续发。","Cross out the old confirmation. Leave this copy out of the next mailing."):L("这份先划住。旧签字不算我现在的答复。","Cross this one out for now. The old mark isn't my current answer.");
+            if(c.OwnAnswer==OfficeOwnAnswerKind.WithHandoff)return f?L("清单归我，这格也由我确认。邀请我自己发。","The list is back with me, and I confirm my part. I'll send the invite myself."):L("清单留下。这一格我刚才答了：一点上传，两点半到。","Leave the list here. My answer is on this page: upload at one, there at 2:30.");
+            if(c.OwnAnswer==OfficeOwnAnswerKind.AskedAgain)return f?L("这次问的是我自己这格。邀请我发，先回的那份留着。","This time you asked about my part. I'll send the invite; keep the earlier reply."):L("两项齐了，这次我确认自己的安排。旧回话不改，另留这张。","Both items are here. I confirm my part now. Keep the earlier reply; this gets its own page.");
+            if(c.OwnAnswer==OfficeOwnAnswerKind.Restored)return f?L("之前那份确认还留着。新的改动直接找我。","I'll keep my earlier confirmation. Send new changes directly to me."):L("原来答过的那份还算数。后面的回信我自己写。","My earlier answer still stands. I'll write the next reply myself.");
+            return f?L("两项都到了。邀请这格我确认，自己的名字我来写。","Both items arrived. I confirm the invite; I'll put my own name here."):L("一点上传、两点半到。我写在自己这张上，别和收件混。","Upload at one, there at 2:30. I'll put it on my own page; keep it separate from the incoming copy.");
+        }
         if(c.Kind==OfficeAsideKind.EarlyReply)
         {
             if(c.OwnReply==ReplyTurn.Pencilled)return f?L("保证那句先留着问号。我回自己的两项，不替他落款。","I'll leave a question beside that guarantee. Here are my two items; his signature stays off it.")

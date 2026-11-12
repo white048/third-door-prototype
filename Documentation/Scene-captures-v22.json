@@ -1,0 +1,145 @@
+{
+  "version": "22.0",
+  "dateUTC": "2026-11-12T10:56:22.718207+00:00",
+  "assemblySHA256": "FC3D39A2641F95F25628B11012B62778A569A4148956B10E3E49FAAE595EE5ED",
+  "status": "Passed",
+  "method": "Decode current native captures; reject flat or near-black frames. Decode actual runtime clip exports; check signal, peak and endpoints. Selected pictures inspected visually. These checks do not measure perceived mix quality or enjoyment.",
+  "captures": [
+    {
+      "view": "Waiting-v22",
+      "capture": "v22-office-partial-early-final-en/60-desk-1-after-supplement.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.759,
+      "nearBlackFraction": 0.01708,
+      "sha256": "6611FCC6F8EF9694E45291D39081ABF971F169EA73387E2A19A3A37A76077AE9"
+    },
+    {
+      "view": "ChuanOwn-v22",
+      "capture": "v22-office-partial-early-final-en/60-desk-1-confirmed-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.729,
+      "nearBlackFraction": 0.01708,
+      "sha256": "6AC842BDE14CEBCC94D762A62CCDA0D9FA4B120432D1A1EF6AD9CC7A56229DF0"
+    },
+    {
+      "view": "ChuanAnswer-v22",
+      "capture": "v22-office-partial-early-final-en/90-own-answer-1-confirmed-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 80.403,
+      "nearBlackFraction": 0.00704,
+      "sha256": "02CB127B1F2652E474DED8F406BFD4084B3DD8BC7D247A895EA4CBF2A36D9DF2"
+    },
+    {
+      "view": "FangOwn-v22",
+      "capture": "v22-office-partial-early-final-en/70-desk-motion-0-confirmed-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 66.361,
+      "nearBlackFraction": 0.0,
+      "sha256": "1BDD829BE84905816ABFE2D53E5CC053C0794B2493C2400CDBCBF9D9B08B3C8F"
+    },
+    {
+      "view": "FangAnswer-v22",
+      "capture": "v22-office-partial-early-final-en/90-own-answer-0-confirmed-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 57.043,
+      "nearBlackFraction": 0.0,
+      "sha256": "114C9CAD5B075297CE547C00558886491EEF0413A99AD4AD913B59BA5BA24FAC"
+    },
+    {
+      "view": "Spoken-v22",
+      "capture": "v22-office-room-quote-cn/60-desk-1-spoken-2.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 76.51,
+      "nearBlackFraction": 0.01738,
+      "sha256": "38CD6C864013CB08F33A1FEE579AC9B1897C241E6A333C6470CB34039E2694A2"
+    },
+    {
+      "view": "Handoff-v22",
+      "capture": "v22-office-task-handoff-own-en/90-own-answer-1-handoff-own.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 79.69,
+      "nearBlackFraction": 0.00706,
+      "sha256": "E041A08D4D70CC4526EF3C16BB63ED0C6D236419129C7EAD7AD368A72341F18B"
+    },
+    {
+      "view": "Reverse-v22",
+      "capture": "v22-office-partial-reverse-early-final-cn/90-own-answer-0-confirmed-2.png",
+      "size": [
+        1280,
+        960
+      ],
+      "rgbStdDevMean": 63.333,
+      "nearBlackFraction": 0.0,
+      "sha256": "8D0D68A0DE372AA029987A6E8CFEFFC01F33D0C2B6D5F8E642FF36F4E50B043C"
+    },
+    {
+      "view": "Continue-v22",
+      "capture": "v22-office-partial-early-final-own-continue-en/93-own-continued.png",
+      "size": [
+        1600,
+        900
+      ],
+      "rgbStdDevMean": 55.292,
+      "nearBlackFraction": 0.0,
+      "sha256": "4701101A3C2F1D0A9701281D08DDC2D757292AAF1E95507F5B7104340E7E8D94"
+    },
+    {
+      "view": "Unsigned-v22",
+      "capture": "v22-office-ending-loop-en/60-desk-0-3.png",
+      "size": [
+        1920,
+        1080
+      ],
+      "rgbStdDevMean": 72.383,
+      "nearBlackFraction": 0.0,
+      "sha256": "68F17370C6C7BE7C3EBE96D91E975AE3317B2B35FF74AD52F1E3431BD2A72DB6"
+    }
+  ],
+  "audio": [
+    {
+      "sound": "desk-paper",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.02806,
+      "peak": 0.17297,
+      "sha256": "5E3FFE7FD3E9FC7704FA5915FEEC3E33B285BB6A9548E2BE3DA8C2469457717D"
+    },
+    {
+      "sound": "desk-clip",
+      "frames": 2205,
+      "sampleRate": 22050,
+      "rms": 0.01169,
+      "peak": 0.04504,
+      "sha256": "A78B954A431B985F35FDD5AE20D339DF055801CA6275B28ADA5812D8D5980116"
+    },
+    {
+      "sound": "desk-pencil",
+      "frames": 3969,
+      "sampleRate": 22050,
+      "rms": 0.04094,
+      "peak": 0.19513,
+      "sha256": "C0D36EAEB3B726D803F85F28B0543E6B0AD0165EFC0D52859904F08FDECAF8BD"
+    }
+  ]
+}

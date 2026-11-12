@@ -45,6 +45,14 @@ public partial class DemoValidation
         Check((voice==0?r.BlueConsents:r.RedConsents)==other,"this answer never changes the other person's consent");
         string after=JsonUtility.ToJson(r.ExportSave());folio.ConfirmProof();Check(JsonUtility.ToJson(r.ExportSave())==after,"a stale confirmation cannot ask a second time");
         CheckTextLayout("own answer on receipt");yield return Shot("47-own-answer");
+        if(OfficeOwnAnswerProbe)
+        {
+            FindObjectOfType<NarrativeNotebook>().Close();yield return null;yield return ReadDesk(voice,"confirmed-"+r.Phase);
+            Check(OfficeOwnAnswerRecord.Capture(r,voice).Kind==OfficeOwnAnswerKind.AskedAgain,"separate own-part question is filed as this person's actual later answer");
+            if(scenario.Contains("own-continue")&&!(r.RedConsents&&r.BlueConsents))
+            {var probe=new GameObject("Own answer Continue probe").AddComponent<DemoOwnContinueValidation>();probe.Configure(output,checks,voice);yield return new WaitForSecondsRealtime(10);yield break;}
+            yield return DeckOpen(1-voice);
+        }
     }
     private IEnumerator RunResponsiveDemo()
     {
@@ -73,7 +81,7 @@ public partial class DemoValidation
             if(OfficeDraftProbe)Check(FindObjectOfType<DispatchComposer>().First==DispatchFragment.None
                 &&FindObjectOfType<DispatchComposer>().Tool==DispatchTool.None&&FindObjectOfType<DispatchComposer>().DraftUndoCount==0,"a new scene's envelope starts without an old local draft or undo history");
             bool partial=(scenario.Contains("partial")&&phase==0)||(scenario.Contains("resume")&&phase==1)||(scenario.Contains("early-final")&&phase==2);
-            bool contactGap=scenario.Contains("contact-gap")&&phase==1;
+            bool contactGap=scenario.Contains("contact-gap")&&phase==1||scenario.Contains("handoff-own")&&phase==2;
             if(OfficeRecipientProbe&&(scenario.Contains("misorder")&&phase<2||scenario.Contains("coalesced")&&phase==0))yield return ProbeRecipientPushback(lead,first,phase);
             if(pencil&&(phase==0||scenario.Contains("repeat")&&phase==1))
             {
@@ -126,14 +134,16 @@ public partial class DemoValidation
                 if(contactGap)
                 {
                     yield return InspectDeliveredDesk(lead,"contact-gap");
-                    yield return ResponsiveAnswer(reply,0,ReplyTurn.Proposal,true);
+                    yield return ResponsiveAnswer(reply,phase==2?(reply==0?1:2):0,phase==2?ReplyTurn.Fact:ReplyTurn.Proposal,true);
                     yield return ProbeRecipientMemory(reply,"before-supplement");yield return DeckOpen(lead);
                     yield return ComposePacket(first,DispatchFragment.None,DispatchTool.None,"44-contact-name");
                     yield return ProbeRecipientMemory(reply,"after-supplement");
                 }
                 if(OfficeSceneProbe&&!contactGap)yield return InspectDeliveredDesk(lead,"assigned-"+phase);
                 yield return ResponsiveHandoff(lead,!scenario.Contains("uncarded")&&!changedApproach);
-                if(phase==2)Check(!(reply==0?r.RedConsents:r.BlueConsents),"returning a task before the person speaks cannot invent their consent");
+                if(phase==2)Check(scenario.Contains("handoff-own")?(reply==0?r.RedConsents:r.BlueConsents):!(reply==0?r.RedConsents:r.BlueConsents),"handoff answers only a real earlier own-part question; an unheard person is not confirmed");
+                if(OfficeOwnAnswerProbe&&scenario.Contains("handoff-own")&&phase==2)
+                {Check(OfficeOwnAnswerRecord.Capture(r,reply).Kind==OfficeOwnAnswerKind.WithHandoff,"handoff confirmation belongs to the recipient, not the letter's source");FindObjectOfType<NarrativeNotebook>().Close();yield return null;yield return ReadDesk(reply,"handoff-own");yield return DeckOpen(lead);}
             }
             Check(r.PublicPlanVerified(lead)&&GameObject.Find("Received paper")!=null,"full delivery becomes a readable receipt instead of an empty draft");
             CheckTextLayout("received paper");yield return Shot("49-received-"+phase);
@@ -163,7 +173,7 @@ public partial class DemoValidation
         yield return DeckApproach(2);exit.Interact(player);yield return null;Click(continuing?"Option 1":"Option 2");yield return new WaitForSecondsRealtime(3.1f);
         Check(r.Ending==expectedEnding&&ui.EndingVisible,"responsive three-scene route reaches its actual authored ending: "+expectedEnding);
         if(!continuing&&r.WrittenReplies>=2)Check(StoryCaseText.Ending(r).Contains(NarrativeText.L("纸背","back")),"written replies survive into the ending");
-        if(scenario.Contains("early-final"))
+        if(scenario.Contains("early-final")&&!scenario.Contains("own-continue"))
         {
             int asked=0;foreach(var e in r.Correspondence)if(e.Phase==2&&e.Action==MessageAction.Reconfirm)asked++;
             Check(asked==2&&r.MessageFrom(reply).Turn!=(int)ReplyTurn.Complete,"both actual final confirmations preserve the earlier incomplete reply rather than forging a written one");

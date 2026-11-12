@@ -1,0 +1,23 @@
+{
+  "version": "22.0",
+  "sourceBaseCommit": "2eec909967cb13aed6a06c777f537b9e93702922",
+  "sourceBranch": "codex/own-answers-v22",
+  "archive": "TheThirdDoor_Constructivist_v22_Preview.zip",
+  "sha256": "5B81905A9CA22B41E03B3E1CA460D052BF52828D390F4C631CA145DF1F71389B",
+  "assemblySHA256": "FC3D39A2641F95F25628B11012B62778A569A4148956B10E3E49FAAE595EE5ED",
+  "bytes": 51356403,
+  "zipEntryChecksumsVerified": true,
+  "verifiedEntries": 21,
+  "nativePassed": 11810,
+  "modelPassed": 573301,
+  "extractedSmokeTest": {
+    "status": "Passed",
+    "scenario": "v22-office-ending-loop-en",
+    "passed": 1465,
+    "assemblySHA256": "FC3D39A2641F95F25628B11012B62778A569A4148956B10E3E49FAAE595EE5ED",
+    "allFourImagesMatchSource": true,
+    "freshExtractionDirectory": "Builds/PackageSmoke-v22-5B81905A",
+    "cleanMachine": false
+  },
+  "previousV21ArchivePreserved": true
+}
